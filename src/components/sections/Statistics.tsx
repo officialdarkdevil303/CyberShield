@@ -155,49 +155,52 @@ export const Statistics: React.FC = () => {
     <section
       id="statistics"
       ref={sectionRef}
-      className="relative py-24 bg-cyber-void border-y border-cyan-500/20 cyber-grid-bg"
+      className="relative py-20 bg-cyber-void border-b border-cyber-border cyber-grid-dots"
     >
-      {/* Background Volumetric Glows */}
-      <div className="absolute top-1/3 left-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 right-0 w-80 h-80 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10"
+        style={{
+          opacity: hasAnimated ? 1 : 0,
+          transform: hasAnimated ? 'translateY(0)' : 'translateY(20px)',
+          transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
+        }}
+      >
         <SectionHeader
-          badge="Real-World Threat Intelligence"
+          badge="REAL-WORLD THREAT INTELLIGENCE"
           title="CYBER THREAT TELEMETRY & METRICS"
-          subtitle="Real-world statistics aggregated from authoritative cybersecurity studies (IBM Cost of Breach, Verizon DBIR, CISA, and SonicWall). Explore verified metrics, industry financial benchmarks, attack vector distributions, and calculate your exposure."
-          glowColor="cyan"
+          subtitle="Real-world statistics aggregated from authoritative cybersecurity studies (IBM Cost of Breach, Verizon DBIR, CISA, and SonicWall). Explore verified metrics, industry financial benchmarks, and calculate your exposure."
+          badgeVariant="blue"
         />
 
         {/* 1. LIVE SESSION THREAT CLOCK & TELEMETRY STREAM */}
-        <div className="mb-10 rounded-2xl bg-cyber-navy/80 border border-cyan-500/30 p-4 sm:p-6 glass-panel shadow-2xl">
+        <div className="rounded-xl bg-cyber-card border border-cyber-border p-4 sm:p-5 shadow-depth-2 transition-all duration-300 hover:border-sec-blue/30 hover:shadow-neon-blue">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             {/* Live Session Counter */}
-            <div className="md:col-span-6 flex flex-wrap items-center gap-4 sm:gap-6 border-b md:border-b-0 md:border-r border-slate-800 pb-4 md:pb-0 md:pr-6">
+            <div className="md:col-span-6 flex flex-wrap items-center gap-4 sm:gap-6 border-b md:border-b-0 md:border-r border-cyber-border pb-4 md:pb-0 md:pr-6">
               <div className="flex items-center gap-2.5">
-                <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-rose-500" />
+                <span className="relative flex h-2.5 w-2.5">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sec-red opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-sec-red" />
                 </span>
-                <span className="text-xs font-mono font-bold text-slate-300 tracking-wider">
-                  SESSION THREAT CLOCK
+                <span className="text-xs font-mono font-bold text-cyber-light tracking-wider">
+                  SESSION CLOCK
                 </span>
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="text-2xl sm:text-3xl font-display font-extrabold text-cyan-400">
+                <span className="text-xl sm:text-2xl font-display font-extrabold text-sec-blue">
                   {liveAttacksLaunched}
                 </span>
-                <span className="text-[11px] font-mono text-slate-400 leading-tight">
-                  Attacks launched globally<br />since you opened page
+                <span className="text-[11px] font-mono text-cyber-muted leading-tight">
+                  Attacks launched globally<br />since page load
                 </span>
               </div>
 
-              <div className="flex items-baseline gap-2 pl-2 sm:pl-4 border-l border-slate-800">
-                <span className="text-2xl sm:text-3xl font-display font-extrabold text-purple-400">
+              <div className="flex items-baseline gap-2 pl-2 sm:pl-4 border-l border-cyber-border">
+                <span className="text-xl sm:text-2xl font-display font-extrabold text-purple-400">
                   +{liveMalwareDetected}
                 </span>
-                <span className="text-[11px] font-mono text-slate-400 leading-tight">
+                <span className="text-[11px] font-mono text-cyber-muted leading-tight">
                   New malware payloads<br />compiled worldwide
                 </span>
               </div>
@@ -205,34 +208,34 @@ export const Statistics: React.FC = () => {
 
             {/* Simulated Live Global Telemetry Marquee */}
             <div className="md:col-span-6 flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 shrink-0">
-                <Radio className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-                <span className="hidden sm:inline">LIVE TELEMETRY:</span>
+              <div className="flex items-center gap-2 text-xs font-mono text-sec-blue shrink-0">
+                <Radio className="w-3.5 h-3.5 text-sec-blue animate-pulse" />
+                <span className="hidden sm:inline">TELEMETRY:</span>
               </div>
 
               <div className="flex-1 overflow-hidden">
-                <div className="flex items-center gap-2 text-xs font-mono text-slate-200 animate-fadeIn truncate">
+                <div className="flex items-center gap-2 text-xs font-mono text-cyber-light animate-fadeIn truncate">
                   <span
                     className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
                       simulatedTelemetryEvents[activeTelemetryIndex].severity === 'CRIT'
-                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        ? 'bg-sec-red/15 text-sec-red border border-sec-red/30'
                         : simulatedTelemetryEvents[activeTelemetryIndex].severity === 'HIGH'
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                        : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                        ? 'bg-sec-amber/15 text-sec-amber border border-sec-amber/30'
+                        : 'bg-sec-blue/15 text-sec-blue border border-sec-blue/30'
                     }`}
                   >
                     {simulatedTelemetryEvents[activeTelemetryIndex].severity}
                   </span>
-                  <span className="font-semibold text-white truncate">
+                  <span className="font-semibold text-cyber-light truncate">
                     {simulatedTelemetryEvents[activeTelemetryIndex].eventType}
                   </span>
-                  <span className="text-slate-400 text-[11px] hidden sm:inline truncate">
+                  <span className="text-cyber-muted text-[11px] hidden sm:inline truncate">
                     &bull; Target: {simulatedTelemetryEvents[activeTelemetryIndex].targetSector}
                   </span>
                 </div>
               </div>
 
-              <span className="text-[10px] font-mono text-slate-500 shrink-0">
+              <span className="text-[10px] font-mono text-cyber-dim shrink-0">
                 {simulatedTelemetryEvents[activeTelemetryIndex].timestamp}
               </span>
             </div>
@@ -240,7 +243,7 @@ export const Statistics: React.FC = () => {
         </div>
 
         {/* 2. CATEGORY SELECTOR TABS */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-1.5 mb-8">
           {statisticsCategories.map((cat) => {
             const isActive = activeTab === cat.id;
             return (
@@ -251,96 +254,82 @@ export const Statistics: React.FC = () => {
                   setActiveTab(cat.id as typeof activeTab);
                 }}
                 onMouseEnter={() => playSound('hover')}
-                className={`px-4 sm:px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all flex items-center gap-2 border ${
+                className={`px-4 py-2 rounded-lg font-mono text-xs sm:text-sm font-bold transition-all flex items-center gap-2 border cursor-pointer ${
                   isActive
-                    ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-neon-cyan scale-105'
-                    : 'bg-cyber-navy/80 text-slate-300 border-slate-700 hover:border-cyan-500/40 hover:text-white'
+                    ? 'bg-sec-blue text-white border-sec-blue shadow-xs'
+                    : 'bg-cyber-surface text-cyber-muted border-cyber-border hover:border-sec-blue/40 hover:text-cyber-light'
                 }`}
               >
-                {cat.id === 'global' && <Globe className="w-4 h-4" />}
-                {cat.id === 'industry' && <DollarSign className="w-4 h-4" />}
-                {cat.id === 'vectors' && <Crosshair className="w-4 h-4" />}
-                {cat.id === 'ransomware' && <ShieldAlert className="w-4 h-4" />}
-                {cat.id === 'defense' && <ShieldCheck className="w-4 h-4" />}
+                {cat.id === 'global' && <Globe className="w-3.5 h-3.5" />}
+                {cat.id === 'industry' && <DollarSign className="w-3.5 h-3.5" />}
+                {cat.id === 'vectors' && <Crosshair className="w-3.5 h-3.5" />}
+                {cat.id === 'ransomware' && <ShieldAlert className="w-3.5 h-3.5" />}
+                {cat.id === 'defense' && <ShieldCheck className="w-3.5 h-3.5" />}
                 <span>{cat.label}</span>
               </button>
             );
           })}
         </div>
 
+
+        {/* 3. TAB CONTENT VIEWS */}
+
         {/* 3. TAB CONTENT VIEWS */}
 
         {/* TAB 1: GLOBAL THREAT VELOCITY */}
         {activeTab === 'global' && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="space-y-6 animate-fadeIn">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
               {globalStatMetrics.map((item) => {
                 const Icon = getMetricIcon(item.id);
                 return (
                   <div
                     key={item.id}
-                    className="relative rounded-2xl bg-cyber-navy/70 border border-slate-700/80 p-6 glass-panel glass-panel-hover flex flex-col justify-between group transition-all duration-300 hover:border-cyan-400/50 hover:shadow-[0_0_25px_rgba(0,240,255,0.15)]"
+                    className="relative rounded-xl bg-cyber-card border border-cyber-border p-6 shadow-sec-card flex flex-col justify-between group transition-all duration-200 hover:border-sec-blue/40"
                   >
-                    {/* Top Accent Gradient Line */}
-                    <div
-                      className={`absolute top-0 left-6 right-6 h-0.5 rounded-full ${
-                        item.color === 'rose'
-                          ? 'bg-rose-400'
-                          : item.color === 'purple'
-                          ? 'bg-purple-400'
-                          : item.color === 'amber'
-                          ? 'bg-amber-400'
-                          : item.color === 'blue'
-                          ? 'bg-blue-400'
-                          : item.color === 'emerald'
-                          ? 'bg-emerald-400'
-                          : 'bg-cyan-400'
-                      } opacity-40 group-hover:opacity-100 transition-opacity`}
-                    />
-
                     <div>
                       <div className="flex items-center justify-between mb-4">
                         <div
-                          className={`w-12 h-12 rounded-xl flex items-center justify-center ${
+                          className={`w-10 h-10 rounded-lg flex items-center justify-center ${
                             item.color === 'rose'
-                              ? 'bg-rose-500/10 text-rose-400 border border-rose-500/30'
+                              ? 'bg-sec-red/10 text-sec-red border border-sec-red/20'
                               : item.color === 'purple'
-                              ? 'bg-purple-500/10 text-purple-400 border border-purple-500/30'
+                              ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20'
                               : item.color === 'amber'
-                              ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
+                              ? 'bg-sec-amber/10 text-sec-amber border border-sec-amber/20'
                               : item.color === 'blue'
-                              ? 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
+                              ? 'bg-sec-blue/10 text-sec-blue border border-sec-blue/20'
                               : item.color === 'emerald'
-                              ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30'
-                              : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                              ? 'bg-sec-green/10 text-sec-green border border-sec-green/20'
+                              : 'bg-sec-blue/10 text-sec-blue border border-sec-blue/20'
                           }`}
                         >
-                          <Icon className="w-6 h-6" />
+                          <Icon className="w-5 h-5" />
                         </div>
 
-                        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-slate-900/90 border border-slate-800 text-[10px] font-mono text-slate-300">
-                          {item.trendDirection === 'up' && <TrendingUp className="w-3 h-3 text-rose-400" />}
-                          {item.trendDirection === 'down' && <TrendingDown className="w-3 h-3 text-emerald-400" />}
-                          {item.trendDirection === 'neutral' && <Activity className="w-3 h-3 text-cyan-400" />}
+                        <div className="flex items-center gap-1.5 px-2 py-0.5 rounded bg-cyber-surface border border-cyber-border text-[10px] font-mono text-cyber-muted">
+                          {item.trendDirection === 'up' && <TrendingUp className="w-3 h-3 text-sec-red" />}
+                          {item.trendDirection === 'down' && <TrendingDown className="w-3 h-3 text-sec-green" />}
+                          {item.trendDirection === 'neutral' && <Activity className="w-3 h-3 text-sec-blue" />}
                           <span>{item.trend}</span>
                         </div>
                       </div>
 
-                      <div className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight group-hover:text-cyan-300 transition-colors">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-cyber-light tracking-tight">
                         {item.value}
                       </div>
 
-                      <div className="text-sm font-semibold text-slate-200 mt-1.5 font-display">
+                      <div className="text-sm font-semibold text-cyber-light mt-1 font-display">
                         {item.label}
                       </div>
 
-                      <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                      <p className="text-xs text-cyber-muted mt-2 leading-relaxed font-sans">
                         {item.subtitle}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-slate-500">
+                    <div className="mt-5 pt-4 border-t border-cyber-border flex items-center justify-between">
+                      <span className="text-[11px] font-mono text-cyber-dim">
                         {item.deepDive.source}
                       </span>
 
@@ -350,7 +339,7 @@ export const Statistics: React.FC = () => {
                           setSelectedMetric(item);
                         }}
                         onMouseEnter={() => playSound('hover')}
-                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-sec-blue hover:text-blue-400 transition-colors cursor-pointer"
                       >
                         <span>Deep Dive</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -365,25 +354,25 @@ export const Statistics: React.FC = () => {
 
         {/* TAB 2: INDUSTRY BREACH COSTS */}
         {activeTab === 'industry' && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="rounded-2xl bg-cyber-navy/90 border border-amber-500/30 p-6 sm:p-8 glass-panel shadow-2xl">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-5 mb-6">
+          <div className="space-y-6 animate-fadeIn">
+            <div className="rounded-xl bg-cyber-card border border-cyber-border p-6 sm:p-7 shadow-sec-card">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-cyber-border pb-4 mb-5">
                 <div>
-                  <h3 className="text-xl font-display font-bold text-white flex items-center gap-2">
-                    <DollarSign className="w-5 h-5 text-amber-400" />
+                  <h3 className="text-lg sm:text-xl font-display font-bold text-cyber-light flex items-center gap-2">
+                    <DollarSign className="w-5 h-5 text-sec-amber" />
                     Global Average Breach Cost by Industry Sector
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                    Benchmark financials including forensic discovery, regulatory fines, customer compensation, and downtime losses (Source: IBM Cost of a Data Breach Report 2024).
+                  <p className="text-xs text-cyber-muted mt-0.5 font-sans">
+                    Benchmark financials including forensic discovery, regulatory fines, and downtime losses (IBM 2024).
                   </p>
                 </div>
-                <div className="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 font-mono text-xs font-bold shrink-0 self-start sm:self-auto">
+                <div className="px-2.5 py-1 rounded bg-sec-amber/10 border border-sec-amber/20 text-sec-amber font-mono text-xs font-bold shrink-0 self-start sm:self-auto">
                   GLOBAL AVG: $4.88M
                 </div>
               </div>
 
               {/* Comparative Horizontal Bar Charts */}
-              <div className="space-y-5">
+              <div className="space-y-4">
                 {industryCostsData.map((item, idx) => {
                   const percentageWidth = Math.min(100, (item.avgCostMillion / 11.5) * 100);
                   return (
@@ -393,37 +382,36 @@ export const Statistics: React.FC = () => {
                           <span
                             className={`px-1.5 py-0.5 rounded text-[9px] font-bold ${
                               item.riskRating === 'CRITICAL'
-                                ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                                ? 'bg-sec-red/10 text-sec-red border border-sec-red/20'
                                 : item.riskRating === 'HIGH'
-                                ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                                : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                                ? 'bg-sec-amber/10 text-sec-amber border border-sec-amber/20'
+                                : 'bg-sec-blue/10 text-sec-blue border border-sec-blue/20'
                             }`}
                           >
                             {item.riskRating}
                           </span>
-                          <span className="font-bold text-white group-hover:text-cyan-300 transition-colors">
+                          <span className="font-bold text-cyber-light">
                             {item.sector}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-3">
-                          <span className="text-slate-400 text-[11px] hidden md:inline truncate max-w-sm">
+                          <span className="text-cyber-dim text-[11px] hidden md:inline truncate max-w-sm">
                             {item.primaryThreat}
                           </span>
-                          <span className="text-sm font-bold text-white font-display">
+                          <span className="text-xs font-bold text-cyber-light font-display">
                             {item.costDisplay}
                           </span>
                         </div>
                       </div>
 
                       {/* Progress Bar Container */}
-                      <div className="h-3 w-full bg-slate-900/90 rounded-full overflow-hidden p-0.5 border border-slate-800">
+                      <div className="h-2 w-full bg-cyber-surface rounded-full overflow-hidden border border-cyber-border">
                         <div
-                          className="h-full rounded-full transition-all duration-1000 ease-out shadow-sm"
+                          className="h-full rounded-full transition-all duration-700 ease-out"
                           style={{
                             width: `${percentageWidth}%`,
-                            backgroundColor: item.color,
-                            boxShadow: `0 0 10px ${item.color}66`
+                            backgroundColor: item.color
                           }}
                         />
                       </div>
@@ -433,10 +421,10 @@ export const Statistics: React.FC = () => {
               </div>
 
               {/* Callout insight */}
-              <div className="mt-8 p-4 rounded-xl bg-slate-900/70 border border-slate-800 flex items-start gap-3 text-xs text-slate-300">
-                <Zap className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="mt-6 p-3.5 rounded-lg bg-cyber-surface border border-cyber-border flex items-start gap-2.5 text-xs text-cyber-muted font-sans">
+                <Zap className="w-4 h-4 text-sec-blue shrink-0 mt-0.5" />
                 <p>
-                  <strong>Why Healthcare tops the chart ($10.93M):</strong> Protected Health Information (PHI) is non-perishable (unlike credit cards, which can be canceled). Attackers extort hospitals with operational downtime that threatens patient lives, leading to higher compliance fines and ransom pressure.
+                  <strong className="text-cyber-light">Why Healthcare tops the chart ($10.93M):</strong> Protected Health Information (PHI) is non-perishable. Attackers extort hospitals with operational downtime that threatens patient lives, leading to higher compliance fines and ransom pressure.
                 </p>
               </div>
             </div>
@@ -445,37 +433,37 @@ export const Statistics: React.FC = () => {
 
         {/* TAB 3: ATTACK VECTORS & INFILTRATION */}
         {activeTab === 'vectors' && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <div className="space-y-6 animate-fadeIn">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {/* Left Column: Vector Distribution Breakdown */}
-              <div className="lg:col-span-7 rounded-2xl bg-cyber-navy/90 border border-purple-500/30 p-6 sm:p-8 glass-panel shadow-2xl space-y-6">
-                <div className="border-b border-slate-800 pb-4">
-                  <h3 className="text-xl font-display font-bold text-white flex items-center gap-2">
+              <div className="lg:col-span-7 rounded-xl bg-cyber-card border border-cyber-border p-6 shadow-sec-card space-y-5">
+                <div className="border-b border-cyber-border pb-3">
+                  <h3 className="text-base sm:text-lg font-display font-bold text-cyber-light flex items-center gap-2">
                     <Crosshair className="w-5 h-5 text-purple-400" />
                     Primary Initial Attack Vectors & Infiltration Methods
                   </h3>
-                  <p className="text-xs text-slate-400 mt-1">
+                  <p className="text-xs text-cyber-muted mt-0.5 font-sans">
                     How threat actors successfully breached enterprise and personal perimeters.
                   </p>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-3.5">
                   {attackVectorsData.map((vec, idx) => (
                     <div
                       key={idx}
-                      className="p-4 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-purple-500/40 transition-all space-y-2"
+                      className="p-3.5 rounded-lg bg-cyber-surface border border-cyber-border space-y-2"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-display font-bold text-sm text-white">
+                        <span className="font-display font-bold text-xs sm:text-sm text-cyber-light">
                           {vec.name}
                         </span>
-                        <span className="font-mono font-extrabold text-base text-purple-400">
+                        <span className="font-mono font-extrabold text-sm text-purple-400">
                           {vec.percentage}%
                         </span>
                       </div>
 
                       {/* Percentage gauge */}
-                      <div className="h-2 w-full bg-slate-950 rounded-full overflow-hidden">
+                      <div className="h-1.5 w-full bg-cyber-card rounded-full overflow-hidden">
                         <div
                           className="h-full rounded-full"
                           style={{
@@ -485,13 +473,13 @@ export const Statistics: React.FC = () => {
                         />
                       </div>
 
-                      <p className="text-xs text-slate-400 leading-relaxed">
+                      <p className="text-xs text-cyber-muted leading-relaxed font-sans">
                         {vec.description}
                       </p>
 
-                      <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-1 border-t border-slate-800/60">
-                        <span>Avg Cost: <strong className="text-slate-200">{vec.avgBreachCost}</strong></span>
-                        <span>Dwell Time: <strong className="text-slate-200">{vec.meanTimeToIdentifyDays} days</strong></span>
+                      <div className="flex items-center justify-between text-[11px] font-mono text-cyber-dim pt-1 border-t border-cyber-border">
+                        <span>Avg Cost: <strong className="text-cyber-light">{vec.avgBreachCost}</strong></span>
+                        <span>Dwell Time: <strong className="text-cyber-light">{vec.meanTimeToIdentifyDays} days</strong></span>
                       </div>
                     </div>
                   ))}
@@ -499,29 +487,29 @@ export const Statistics: React.FC = () => {
               </div>
 
               {/* Right Column: Key Takeaway Cards */}
-              <div className="lg:col-span-5 space-y-5 flex flex-col justify-between">
-                <div className="rounded-2xl bg-cyber-navy/90 border border-cyan-500/30 p-6 glass-panel space-y-4">
-                  <div className="flex items-center gap-2 text-cyan-400 font-mono text-xs font-bold">
+              <div className="lg:col-span-5 space-y-4 flex flex-col justify-between">
+                <div className="rounded-xl bg-cyber-card border border-cyber-border p-5 shadow-sec-card space-y-3">
+                  <div className="flex items-center gap-2 text-sec-blue font-mono text-xs font-bold">
                     <ShieldAlert className="w-4 h-4" />
                     CRITICAL VECTOR INSIGHT
                   </div>
-                  <h4 className="text-lg font-display font-bold text-white">
+                  <h4 className="text-sm sm:text-base font-display font-bold text-cyber-light">
                     Compromised Credentials Cause Longest Dwell Time (328 Days)
                   </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-cyber-muted leading-relaxed font-sans">
                     When attackers log in using legitimate stolen passwords, security software sees normal user activity. Without behavioral anomaly detection and phishing-resistant MFA, attackers roam undetected for nearly an entire calendar year.
                   </p>
                 </div>
 
-                <div className="rounded-2xl bg-cyber-navy/90 border border-emerald-500/30 p-6 glass-panel space-y-4">
-                  <div className="flex items-center gap-2 text-emerald-400 font-mono text-xs font-bold">
+                <div className="rounded-xl bg-cyber-card border border-cyber-border p-5 shadow-sec-card space-y-3">
+                  <div className="flex items-center gap-2 text-sec-green font-mono text-xs font-bold">
                     <CheckCircle2 className="w-4 h-4" />
                     THE FIRST LINE OF DEFENSE
                   </div>
-                  <h4 className="text-lg font-display font-bold text-white">
+                  <h4 className="text-sm sm:text-base font-display font-bold text-cyber-light">
                     Top 2 Vectors Account for 65% of All Intrusions
                   </h4>
-                  <p className="text-xs text-slate-300 leading-relaxed">
+                  <p className="text-xs text-cyber-muted leading-relaxed font-sans">
                     Enforcing FIDO2 Multi-Factor Authentication and deploying automated anti-phishing filters instantly neutralizes the two biggest initial access methods used by ransomware groups worldwide.
                   </p>
                 </div>
@@ -532,40 +520,40 @@ export const Statistics: React.FC = () => {
 
         {/* TAB 4: RANSOMWARE & EXTORTION */}
         {activeTab === 'ransomware' && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="space-y-6 animate-fadeIn">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {ransomwareStatsData.map((item) => {
                 const Icon = getMetricIcon(item.id);
                 return (
                   <div
                     key={item.id}
-                    className="relative rounded-2xl bg-cyber-navy/70 border border-rose-500/30 p-6 glass-panel glass-panel-hover flex flex-col justify-between group transition-all duration-300 hover:border-rose-400/60 hover:shadow-[0_0_25px_rgba(239,68,68,0.2)]"
+                    className="relative rounded-xl bg-cyber-card border border-cyber-border p-5 shadow-sec-card flex flex-col justify-between group transition-all duration-200 hover:border-sec-red/40"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-12 h-12 rounded-xl bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center justify-center">
-                          <Icon className="w-6 h-6" />
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="w-10 h-10 rounded-lg bg-sec-red/10 text-sec-red border border-sec-red/20 flex items-center justify-center">
+                          <Icon className="w-5 h-5" />
                         </div>
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sec-red/10 text-sec-red border border-sec-red/20">
                           EXTORTION
                         </span>
                       </div>
 
-                      <div className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight group-hover:text-rose-300 transition-colors">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-cyber-light tracking-tight">
                         {item.value}
                       </div>
 
-                      <div className="text-sm font-semibold text-slate-200 mt-1.5 font-display">
+                      <div className="text-xs sm:text-sm font-semibold text-cyber-light mt-1 font-display">
                         {item.label}
                       </div>
 
-                      <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                      <p className="text-xs text-cyber-muted mt-1.5 leading-relaxed font-sans">
                         {item.subtitle}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-slate-500">
+                    <div className="mt-4 pt-3 border-t border-cyber-border flex items-center justify-between">
+                      <span className="text-[11px] font-mono text-cyber-dim">
                         {item.deepDive.source}
                       </span>
                       <button
@@ -574,7 +562,7 @@ export const Statistics: React.FC = () => {
                           setSelectedMetric(item);
                         }}
                         onMouseEnter={() => playSound('hover')}
-                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-rose-400 hover:text-rose-300 transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-sec-red hover:text-red-400 transition-colors cursor-pointer"
                       >
                         <span>Deep Dive</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -589,40 +577,40 @@ export const Statistics: React.FC = () => {
 
         {/* TAB 5: DEFENSIVE ROI & CONTAINMENT */}
         {activeTab === 'defense' && (
-          <div className="space-y-8 animate-fadeIn">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="space-y-6 animate-fadeIn">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {defenseRoiData.map((item) => {
                 const Icon = getMetricIcon(item.id);
                 return (
                   <div
                     key={item.id}
-                    className="relative rounded-2xl bg-cyber-navy/70 border border-emerald-500/30 p-6 glass-panel glass-panel-hover flex flex-col justify-between group transition-all duration-300 hover:border-emerald-400/60 hover:shadow-[0_0_25px_rgba(16,185,129,0.2)]"
+                    className="relative rounded-xl bg-cyber-card border border-cyber-border p-5 shadow-sec-card flex flex-col justify-between group transition-all duration-200 hover:border-sec-green/40"
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
-                          <Icon className="w-6 h-6" />
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="w-10 h-10 rounded-lg bg-sec-green/10 text-sec-green border border-sec-green/20 flex items-center justify-center">
+                          <Icon className="w-5 h-5" />
                         </div>
-                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-sec-green/10 text-sec-green border border-sec-green/20">
                           PROVEN ROI
                         </span>
                       </div>
 
-                      <div className="text-3xl sm:text-4xl font-display font-extrabold text-white tracking-tight group-hover:text-emerald-300 transition-colors">
+                      <div className="text-2xl sm:text-3xl font-display font-extrabold text-cyber-light tracking-tight">
                         {item.value}
                       </div>
 
-                      <div className="text-sm font-semibold text-slate-200 mt-1.5 font-display">
+                      <div className="text-xs sm:text-sm font-semibold text-cyber-light mt-1 font-display">
                         {item.label}
                       </div>
 
-                      <p className="text-xs text-slate-400 mt-2 leading-relaxed">
+                      <p className="text-xs text-cyber-muted mt-1.5 leading-relaxed font-sans">
                         {item.subtitle}
                       </p>
                     </div>
 
-                    <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
-                      <span className="text-[11px] font-mono text-slate-500">
+                    <div className="mt-4 pt-3 border-t border-cyber-border flex items-center justify-between">
+                      <span className="text-[11px] font-mono text-cyber-dim">
                         {item.deepDive.source}
                       </span>
                       <button
@@ -631,7 +619,7 @@ export const Statistics: React.FC = () => {
                           setSelectedMetric(item);
                         }}
                         onMouseEnter={() => playSound('hover')}
-                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-emerald-400 hover:text-emerald-300 transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-mono font-bold text-sec-green hover:text-emerald-400 transition-colors cursor-pointer"
                       >
                         <span>Deep Dive</span>
                         <ChevronRight className="w-3.5 h-3.5" />
@@ -645,31 +633,31 @@ export const Statistics: React.FC = () => {
         )}
 
         {/* 4. INTERACTIVE BREACH IMPACT & COST CALCULATOR */}
-        <div className="mt-16 rounded-3xl bg-cyber-navy/90 border border-cyan-500/40 p-6 sm:p-10 glass-panel shadow-2xl">
-          <div className="border-b border-cyan-500/20 pb-6 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="mt-12 rounded-xl bg-cyber-card border border-cyber-border p-6 sm:p-8 shadow-sec-card">
+          <div className="border-b border-cyber-border pb-4 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-mono font-bold mb-2">
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md bg-sec-blue/10 border border-sec-blue/20 text-sec-blue text-xs font-mono font-bold mb-2">
                 <Calculator className="w-3.5 h-3.5" />
                 INTERACTIVE ESTIMATOR
               </div>
-              <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+              <h3 className="text-xl sm:text-2xl font-display font-extrabold text-cyber-light">
                 Personal & Organizational Breach Risk Calculator
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">
+              <p className="text-xs text-cyber-muted mt-0.5 max-w-2xl font-sans">
                 Select your entity profile and current security vulnerabilities to calculate estimated incident financial exposure and containment downtime based on industry averages.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
             {/* Left: Configuration Inputs */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 space-y-5">
               {/* 1. Entity Profile Selector */}
               <div>
-                <label className="block text-xs font-mono font-bold text-cyan-300 uppercase tracking-wider mb-3">
+                <label className="block text-xs font-mono font-bold text-sec-blue uppercase tracking-wider mb-2.5">
                   Step 1: Select Entity Type
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {entityProfiles.map((profile) => (
                     <button
                       key={profile.id}
@@ -678,16 +666,16 @@ export const Statistics: React.FC = () => {
                         setSelectedProfileId(profile.id);
                       }}
                       onMouseEnter={() => playSound('hover')}
-                      className={`p-3.5 rounded-xl text-left border transition-all ${
+                      className={`p-3 rounded-lg text-left border transition-all cursor-pointer ${
                         selectedProfileId === profile.id
-                          ? 'bg-cyan-500/20 border-cyan-400 text-white shadow-neon-cyan/20'
-                          : 'bg-slate-900/80 border-slate-800 text-slate-400 hover:border-slate-700 hover:text-slate-200'
+                          ? 'bg-sec-blue/15 border-sec-blue text-cyber-light'
+                          : 'bg-cyber-surface border-cyber-border text-cyber-muted hover:border-cyber-border/80'
                       }`}
                     >
-                      <div className="text-xs font-bold font-display text-white">
+                      <div className="text-xs font-bold font-display text-cyber-light">
                         {profile.name}
                       </div>
-                      <p className="text-[11px] text-slate-400 mt-1">
+                      <p className="text-[11px] text-cyber-dim mt-0.5">
                         {profile.description}
                       </p>
                     </button>
@@ -697,10 +685,10 @@ export const Statistics: React.FC = () => {
 
               {/* 2. Active Risk Factors Checkboxes */}
               <div>
-                <label className="block text-xs font-mono font-bold text-cyan-300 uppercase tracking-wider mb-3">
+                <label className="block text-xs font-mono font-bold text-sec-blue uppercase tracking-wider mb-2.5">
                   Step 2: Select Unaddressed Risk Factors & Bad Habits
                 </label>
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   {riskFactors.map((factor) => {
                     const isChecked = selectedRiskFactorIds.includes(factor.id);
                     return (
@@ -708,26 +696,26 @@ export const Statistics: React.FC = () => {
                         key={factor.id}
                         onClick={() => toggleRiskFactor(factor.id)}
                         onMouseEnter={() => playSound('hover')}
-                        className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-start gap-3 ${
+                        className={`p-3 rounded-lg border cursor-pointer transition-all flex items-start gap-3 ${
                           isChecked
-                            ? 'bg-rose-950/30 border-rose-500/50 text-white'
-                            : 'bg-slate-900/60 border-slate-800 text-slate-400 hover:border-slate-700'
+                            ? 'bg-sec-red/10 border-sec-red/40 text-cyber-light'
+                            : 'bg-cyber-surface border-cyber-border text-cyber-muted hover:border-cyber-border/80'
                         }`}
                       >
                         <div
-                          className={`w-5 h-5 rounded-md flex items-center justify-center shrink-0 mt-0.5 border ${
+                          className={`w-4 h-4 rounded flex items-center justify-center shrink-0 mt-0.5 border ${
                             isChecked
-                              ? 'bg-rose-500 border-rose-400 text-slate-950'
-                              : 'bg-slate-950 border-slate-700'
+                              ? 'bg-sec-red border-sec-red text-white'
+                              : 'bg-cyber-card border-cyber-border'
                           }`}
                         >
-                          {isChecked && <CheckCircle2 className="w-3.5 h-3.5 stroke-[3]" />}
+                          {isChecked && <CheckCircle2 className="w-3 h-3 stroke-[3]" />}
                         </div>
                         <div>
-                          <div className="text-xs font-bold text-slate-200">
+                          <div className="text-xs font-bold text-cyber-light">
                             {factor.name}
                           </div>
-                          <p className="text-[11px] text-slate-400 mt-0.5">
+                          <p className="text-[11px] text-cyber-muted mt-0.5 font-sans">
                             {factor.description}
                           </p>
                         </div>
@@ -739,40 +727,40 @@ export const Statistics: React.FC = () => {
             </div>
 
             {/* Right: Real-time Exposure Dashboard */}
-            <div className="lg:col-span-5 rounded-2xl bg-slate-950/90 border border-cyan-500/30 p-6 sm:p-8 space-y-6 shadow-2xl sticky top-28">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <span className="text-xs font-mono font-bold text-cyan-400">
+            <div className="lg:col-span-5 rounded-xl bg-cyber-surface border border-cyber-border p-5 sm:p-6 space-y-5 shadow-sec-card sticky top-28">
+              <div className="flex items-center justify-between border-b border-cyber-border pb-3">
+                <span className="text-xs font-mono font-bold text-sec-blue">
                   CALCULATED EXPOSURE
                 </span>
-                <span className="text-[10px] font-mono text-slate-500">
+                <span className="text-[10px] font-mono text-cyber-dim">
                   REAL-TIME BENCHMARK
                 </span>
               </div>
 
               {/* Exposure Index Score Bar */}
               <div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono text-slate-300">Vulnerability Index:</span>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-mono text-cyber-muted">Vulnerability Index:</span>
                   <span
-                    className={`font-mono font-extrabold text-sm ${
+                    className={`font-mono font-extrabold text-xs ${
                       riskIndexScore > 70
-                        ? 'text-rose-400'
+                        ? 'text-sec-red'
                         : riskIndexScore > 40
-                        ? 'text-amber-400'
-                        : 'text-emerald-400'
+                        ? 'text-sec-amber'
+                        : 'text-sec-green'
                     }`}
                   >
                     {riskIndexScore}/100 ({riskIndexScore > 70 ? 'CRITICAL RISK' : riskIndexScore > 40 ? 'ELEVATED RISK' : 'LOW RISK'})
                   </span>
                 </div>
-                <div className="h-3 w-full bg-slate-900 rounded-full overflow-hidden border border-slate-800">
+                <div className="h-2 w-full bg-cyber-card rounded-full overflow-hidden border border-cyber-border">
                   <div
                     className={`h-full rounded-full transition-all duration-500 ${
                       riskIndexScore > 70
-                        ? 'bg-rose-500 shadow-[0_0_10px_#ef4444]'
+                        ? 'bg-sec-red'
                         : riskIndexScore > 40
-                        ? 'bg-amber-500 shadow-[0_0_10px_#f59e0b]'
-                        : 'bg-emerald-500 shadow-[0_0_10px_#10b981]'
+                        ? 'bg-sec-amber'
+                        : 'bg-sec-green'
                     }`}
                     style={{ width: `${riskIndexScore}%` }}
                   />
@@ -780,38 +768,38 @@ export const Statistics: React.FC = () => {
               </div>
 
               {/* Estimated Financial Exposure */}
-              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                <span className="text-[11px] font-mono text-slate-400 block mb-1">
+              <div className="p-3.5 rounded-lg bg-cyber-card border border-cyber-border">
+                <span className="text-[11px] font-mono text-cyber-dim block mb-1">
                   Estimated Breach Financial Impact:
                 </span>
-                <div className="text-3xl sm:text-4xl font-display font-extrabold text-white">
+                <div className="text-2xl sm:text-3xl font-display font-extrabold text-cyber-light">
                   ${estimatedCost.toLocaleString()}
                 </div>
-                <span className="text-[10px] font-mono text-slate-500 mt-1 block">
+                <span className="text-[10px] font-mono text-cyber-dim mt-1 block">
                   Forensic investigation, identity restoration, and lost productivity
                 </span>
               </div>
 
               {/* Estimated Downtime */}
-              <div className="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
-                <span className="text-[11px] font-mono text-slate-400 block mb-1">
+              <div className="p-3.5 rounded-lg bg-cyber-card border border-cyber-border">
+                <span className="text-[11px] font-mono text-cyber-dim block mb-1">
                   Estimated Recovery Downtime:
                 </span>
-                <div className="text-2xl sm:text-3xl font-display font-extrabold text-cyan-400">
+                <div className="text-xl sm:text-2xl font-display font-extrabold text-sec-blue">
                   ~{totalDowntime} Days
                 </div>
-                <span className="text-[10px] font-mono text-slate-500 mt-1 block">
+                <span className="text-[10px] font-mono text-cyber-dim mt-1 block">
                   Time required to sanitize devices, rotate credentials, and verify integrity
                 </span>
               </div>
 
               {/* Immediate Recommended Defensive Priority */}
-              <div className="p-4 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-xs text-slate-300 space-y-2">
-                <div className="flex items-center gap-1.5 font-bold text-cyan-300 font-mono">
-                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
+              <div className="p-3.5 rounded-lg bg-sec-blue/10 border border-sec-blue/20 text-xs text-cyber-muted space-y-1.5 font-sans">
+                <div className="flex items-center gap-1.5 font-bold text-sec-blue font-mono">
+                  <ShieldCheck className="w-4 h-4 text-sec-blue" />
                   Top Mitigation Priority:
                 </div>
-                <p className="text-[11px] leading-relaxed text-slate-300">
+                <p className="text-[11px] leading-relaxed text-cyber-muted">
                   {selectedRiskFactorIds.includes('no-mfa')
                     ? 'Deploy hardware FIDO2 or TOTP authenticator app Multi-Factor Authentication immediately. This single step eliminates 99.2% of credential spray risk.'
                     : selectedRiskFactorIds.includes('no-backups')
@@ -825,9 +813,9 @@ export const Statistics: React.FC = () => {
 
         {/* 5. METRIC DEEP-DIVE MODAL */}
         {selectedMetric && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs animate-fadeIn">
             <div
-              className="relative w-full max-w-2xl rounded-2xl bg-cyber-navy border border-cyan-500/50 p-6 sm:p-8 shadow-2xl glass-panel space-y-6 max-h-[90vh] overflow-y-auto"
+              className="relative w-full max-w-2xl rounded-xl bg-cyber-card border border-cyber-border p-6 sm:p-7 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto"
               role="dialog"
               aria-modal="true"
             >
@@ -837,61 +825,61 @@ export const Statistics: React.FC = () => {
                   playSound('pop');
                   setSelectedMetric(null);
                 }}
-                className="absolute top-5 right-5 w-8 h-8 rounded-lg bg-slate-900 border border-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+                className="absolute top-4 right-4 w-7 h-7 rounded-md bg-cyber-surface border border-cyber-border text-cyber-muted hover:text-cyber-light flex items-center justify-center transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
 
               {/* Header */}
-              <div className="border-b border-slate-800 pb-4 pr-10">
+              <div className="border-b border-cyber-border pb-3 pr-8">
                 <div className="flex items-center gap-2">
                   <span
                     className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold ${
                       selectedMetric.deepDive.severity === 'CRITICAL'
-                        ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                        ? 'bg-sec-red/10 text-sec-red border border-sec-red/20'
                         : selectedMetric.deepDive.severity === 'HIGH'
-                        ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                        ? 'bg-sec-amber/10 text-sec-amber border border-sec-amber/20'
+                        : 'bg-sec-green/10 text-sec-green border border-sec-green/20'
                     }`}
                   >
                     {selectedMetric.deepDive.severity}
                   </span>
-                  <span className="text-xs font-mono text-slate-400">
+                  <span className="text-xs font-mono text-cyber-dim">
                     Source: {selectedMetric.deepDive.source} ({selectedMetric.deepDive.sourceYear})
                   </span>
                 </div>
 
-                <h3 className="text-2xl font-display font-extrabold text-white mt-2">
+                <h3 className="text-xl font-display font-extrabold text-cyber-light mt-1.5">
                   {selectedMetric.label} ({selectedMetric.value})
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 mt-1">
+                <p className="text-xs text-cyber-muted mt-0.5 font-sans">
                   {selectedMetric.subtitle}
                 </p>
               </div>
 
               {/* Root Cause Forensic Analysis */}
-              <div className="space-y-2">
-                <h4 className="text-xs font-mono font-bold text-cyan-400 flex items-center gap-1.5">
+              <div className="space-y-1.5">
+                <h4 className="text-xs font-mono font-bold text-sec-blue flex items-center gap-1.5">
                   <FileText className="w-3.5 h-3.5" />
                   ROOT CAUSE FORENSIC ANALYSIS
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-950/60 p-3.5 rounded-xl border border-slate-800">
+                <p className="text-xs text-cyber-muted leading-relaxed bg-cyber-surface p-3 rounded-lg border border-cyber-border font-sans">
                   {selectedMetric.deepDive.rootCause}
                 </p>
               </div>
 
               {/* MITRE ATT&CK Mapping */}
               {selectedMetric.deepDive.mitreMapping && (
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <h4 className="text-xs font-mono font-bold text-purple-400 flex items-center gap-1.5">
                     <Crosshair className="w-3.5 h-3.5" />
                     MITRE ATT&CK MAPPING
                   </h4>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {selectedMetric.deepDive.mitreMapping.map((mitre, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-lg bg-purple-950/40 border border-purple-500/40 text-purple-300 font-mono text-xs font-bold"
+                        className="px-2 py-0.5 rounded bg-purple-500/10 border border-purple-500/20 text-purple-400 font-mono text-xs font-bold"
                       >
                         {mitre}
                       </span>
@@ -901,24 +889,24 @@ export const Statistics: React.FC = () => {
               )}
 
               {/* Key Insight */}
-              <div className="p-3.5 rounded-xl bg-cyan-950/30 border border-cyan-500/30 text-xs sm:text-sm text-cyan-200">
-                <strong>Key Takeaway: </strong>
+              <div className="p-3 rounded-lg bg-sec-blue/10 border border-sec-blue/20 text-xs text-cyber-muted font-sans">
+                <strong className="text-cyber-light font-mono">Key Takeaway: </strong>
                 {selectedMetric.deepDive.keyInsight}
               </div>
 
               {/* Actionable Countermeasure Checklist */}
               <div className="space-y-2">
-                <h4 className="text-xs font-mono font-bold text-emerald-400 flex items-center gap-1.5">
+                <h4 className="text-xs font-mono font-bold text-sec-green flex items-center gap-1.5">
                   <ShieldCheck className="w-3.5 h-3.5" />
                   RECOMMENDED DEFENSIVE COUNTERMEASURES
                 </h4>
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   {selectedMetric.deepDive.countermeasures.map((action, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 flex items-start gap-2.5 text-xs text-slate-200"
+                      className="p-2.5 rounded-lg bg-cyber-surface border border-cyber-border flex items-start gap-2 text-xs text-cyber-muted font-sans"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <CheckCircle2 className="w-4 h-4 text-sec-green shrink-0 mt-0.5" />
                       <span>{action}</span>
                     </div>
                   ))}
@@ -929,13 +917,14 @@ export const Statistics: React.FC = () => {
         )}
 
         {/* 6. Informational Disclaimer */}
-        <div className="mt-12 p-4 rounded-xl bg-slate-900/60 border border-slate-800 flex items-start sm:items-center gap-3 text-xs text-slate-400 max-w-4xl mx-auto">
-          <Info className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5 sm:mt-0" />
+        <div className="p-3.5 rounded-lg bg-cyber-surface border border-cyber-border flex items-start sm:items-center gap-2.5 text-xs text-cyber-dim max-w-4xl mx-auto font-sans">
+          <Info className="w-4 h-4 text-sec-blue shrink-0 mt-0.5 sm:mt-0" />
           <p>
-            <strong>Educational & Telemetry Attribution:</strong> Metrics are curated from authoritative industry cybersecurity studies, including the IBM Security Cost of a Data Breach Report 2024, Verizon Data Breach Investigations Report (DBIR), CISA National Threat Assessments, Sophos State of Ransomware, and AV-TEST Institute malware telemetry.
+            <strong>Educational & Telemetry Attribution:</strong> Metrics are curated from authoritative industry cybersecurity studies (IBM Cost of a Data Breach, Verizon DBIR, CISA, and AV-TEST Institute).
           </p>
         </div>
       </div>
     </section>
   );
 };
+

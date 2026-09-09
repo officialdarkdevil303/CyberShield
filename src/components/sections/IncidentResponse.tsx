@@ -13,7 +13,7 @@ export const IncidentResponse: React.FC = () => {
       case 'ShieldOff': return <ShieldOff className="w-6 h-6 text-rose-400" />;
       case 'KeyRound': return <KeyRound className="w-6 h-6 text-amber-400" />;
       case 'CheckCircle2': return <CheckCircle2 className="w-6 h-6 text-emerald-400" />;
-      case 'FileSearch': return <FileSearch className="w-6 h-6 text-cyan-400" />;
+      case 'FileSearch': return <FileSearch className="w-6 h-6 text-blue-400" />;
       case 'AlertOctagon': return <AlertOctagon className="w-6 h-6 text-rose-400" />;
       case 'RefreshCw': return <RefreshCw className="w-6 h-6 text-blue-400" />;
       case 'Eye': return <Eye className="w-6 h-6 text-purple-400" />;

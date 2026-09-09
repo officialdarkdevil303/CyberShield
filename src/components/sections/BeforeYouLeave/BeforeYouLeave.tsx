@@ -13,15 +13,15 @@ export const BeforeYouLeave: React.FC = () => {
   };
 
   return (
-    <section className="relative py-24 bg-gradient-to-b from-cyber-void via-cyber-dark to-cyber-void border-t border-cyan-500/20 overflow-hidden">
+    <section className="relative py-24 bg-gradient-to-b from-cyber-void via-cyber-dark to-cyber-void border-t border-blue-500/20 overflow-hidden">
       {/* Background Center Glowing Cyber Shield Visual */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20 transform scale-125">
         <GlowingShield size="hero" />
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-8">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-300 backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-xs font-mono text-blue-300 backdrop-blur-md">
+          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
           <span className="font-bold tracking-wider">FINAL DEFENSE CHECKPOINT</span>
         </div>
 
@@ -39,7 +39,7 @@ export const BeforeYouLeave: React.FC = () => {
           <button
             onClick={() => handleScroll('#threat-analyzer')}
             onMouseEnter={() => playSound('hover')}
-            className="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-cyan-500 bg-size-200 text-slate-950 font-display font-extrabold text-sm tracking-wide shadow-neon-cyan hover:shadow-neon-cyan-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-4 rounded-xl bg-gradient-to-r from-blue-500 via-blue-600 to-blue-500 bg-size-200 text-slate-950 font-display font-extrabold text-sm tracking-wide shadow-neon-blue hover:shadow-neon-blue-lg transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
           >
             <Globe className="w-4 h-4 text-slate-950" />
             <span>SCAN IT (URL SCANNER)</span>
@@ -58,7 +58,7 @@ export const BeforeYouLeave: React.FC = () => {
           <button
             onClick={() => handleScroll('#attack-simulator')}
             onMouseEnter={() => playSound('hover')}
-            className="w-full sm:w-auto px-7 py-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 hover:border-cyan-400 transition-all glass-panel transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
+            className="w-full sm:w-auto px-7 py-4 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white font-semibold text-sm border border-slate-700 hover:border-blue-400 transition-all glass-panel transform hover:-translate-y-0.5 flex items-center justify-center gap-2"
           >
             <BookOpen className="w-4 h-4 text-emerald-400" />
             <span>LEARN HOW (SIMULATOR)</span>

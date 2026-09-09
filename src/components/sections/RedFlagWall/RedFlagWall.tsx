@@ -22,7 +22,7 @@ export const RedFlagWall: React.FC = () => {
         return 'bg-purple-500/20 text-purple-300 border-purple-500/40';
       case 'HIGH DECEPTION':
       default:
-        return 'bg-cyan-500/20 text-cyan-300 border-cyan-500/40';
+        return 'bg-blue-500/20 text-blue-300 border-blue-500/40';
     }
   };
 
@@ -97,7 +97,7 @@ export const RedFlagWall: React.FC = () => {
                       </p>
 
                       <div className="p-2.5 rounded-lg bg-black/40 border border-white/10 text-[11px] text-slate-300 font-sans">
-                        <strong className="text-cyan-300 font-mono block">Attacker Goal:</strong>
+                        <strong className="text-blue-300 font-mono block">Attacker Goal:</strong>
                         {item.behindTheScenes}
                       </div>
                     </div>

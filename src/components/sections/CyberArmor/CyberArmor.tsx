@@ -21,8 +21,8 @@ const ARMOR_LAYERS: ArmorLayer[] = [
     name: 'LAYER 01: STRONG PASSWORDS',
     category: 'Credential Layer',
     icon: Lock,
-    color: 'border-cyan-400 text-cyan-300 bg-cyan-950/40',
-    glowHex: '#00f0ff',
+    color: 'border-blue-400 text-blue-300 bg-blue-950/40',
+    glowHex: '#38bdf8',
     description: 'Unique 16+ character passphrases stored in an encrypted password manager.',
     defensiveImpact: 'Blocks brute force and credential stuffing cascade.'
   },
@@ -105,22 +105,23 @@ export const CyberArmor: React.FC = () => {
   const isFullyArmored = equippedCount === ARMOR_LAYERS.length;
 
   return (
-    <section id="cyber-armor" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-cyan-500/20 preserve-3d">
+    <section id="cyber-armor" className="editorial-light-section relative py-24 border-b border-black/10 preserve-3d">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         <SectionHeader
           badge="LAYERED DEFENSE METAPHOR"
           title="BUILD YOUR CYBER ARMOR"
           subtitle="Cybersecurity is not a single product—it is a layered suit of armor. Activate each defensive layer to fortify your digital silhouette against threats."
           glowColor="cyan"
+          theme="light"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Column: Visual 3D Cyber Armor Stack Silhouette */}
-          <div className="lg:col-span-5 rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 p-8 glass-panel shadow-2xl flex flex-col items-center justify-center relative min-h-[480px] overflow-hidden preserve-3d">
+          <div className="lg:col-span-5 rounded-2xl bg-[#E8E6DF] border border-black/10 p-8 shadow-sm flex flex-col items-center justify-center relative min-h-[480px] overflow-hidden preserve-3d">
             {/* Ambient Multi-Layer Radial Glow */}
             <div className={`absolute w-80 h-80 rounded-full transition-all duration-700 blur-3xl pointer-events-none ${
               isFullyArmored
-                ? 'bg-cyan-500/35 ring-8 ring-emerald-400/30 animate-pulse'
+                ? 'bg-blue-500/35 ring-8 ring-emerald-400/30 animate-pulse'
                 : 'bg-purple-500/15'
             }`} />
 
@@ -141,7 +142,7 @@ export const CyberArmor: React.FC = () => {
                       key={layer.id}
                       className={`absolute w-36 h-44 rounded-2xl border-2 transition-all duration-500 flex items-center justify-center ${
                         isEquipped
-                          ? 'border-cyan-400/80 bg-cyan-950/60 shadow-[0_0_20px_rgba(0,240,255,0.4)] backdrop-blur-sm'
+                          ? 'border-blue-400/80 bg-blue-950/60 shadow-[0_0_20px_rgba(0,240,255,0.4)] backdrop-blur-sm'
                           : 'border-slate-800/80 bg-slate-950/40 opacity-30'
                       }`}
                       style={{
@@ -160,7 +161,7 @@ export const CyberArmor: React.FC = () => {
                 <div className="relative z-20 flex flex-col items-center justify-center">
                   <Shield className={`w-16 h-16 transition-all duration-500 ${
                     isFullyArmored
-                      ? 'text-cyan-300 drop-shadow-[0_0_20px_#00f0ff] animate-pulse'
+                      ? 'text-blue-300 drop-shadow-[0_0_15px_rgba(56,189,248,0.6)] animate-pulse'
                       : 'text-slate-500'
                   }`} />
                 </div>
@@ -168,7 +169,7 @@ export const CyberArmor: React.FC = () => {
 
               {/* Status Banner */}
               <div className="text-center space-y-1">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-mono text-cyan-300">
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] font-mono text-blue-300">
                   <Zap className="w-3.5 h-3.5 text-amber-400" />
                   <span>ARMOR INTEGRITY: {Math.round((equippedCount / ARMOR_LAYERS.length) * 100)}%</span>
                 </div>
@@ -187,7 +188,7 @@ export const CyberArmor: React.FC = () => {
               <div className="flex items-center gap-2 pt-1">
                 <button
                   onClick={equipAll}
-                  className="px-3.5 py-1.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40 text-xs font-mono font-bold transition-all shadow-sm"
+                  className="px-3.5 py-1.5 rounded-xl bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/40 text-xs font-mono font-bold transition-all shadow-sm"
                 >
                   Equip All Layers
                 </button>
@@ -238,7 +239,7 @@ export const CyberArmor: React.FC = () => {
                         <p className="text-xs text-slate-300 font-sans mt-1 leading-snug">
                           {layer.description}
                         </p>
-                        <div className="text-[10px] font-mono text-cyan-300 mt-1.5">
+                        <div className="text-[10px] font-mono text-blue-300 mt-1.5">
                           Defensive Impact: {layer.defensiveImpact}
                         </div>
                       </div>

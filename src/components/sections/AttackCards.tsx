@@ -43,9 +43,9 @@ export const AttackCards: React.FC<AttackCardsProps> = ({ selectedAttackId, onCl
       case 'Users': return <Users className="w-6 h-6 text-amber-400" />;
       case 'ShieldAlert': return <ShieldAlert className="w-6 h-6 text-rose-400" />;
       case 'Eye': return <Eye className="w-6 h-6 text-amber-400" />;
-      case 'Cpu': return <Cpu className="w-6 h-6 text-cyan-400" />;
+      case 'Cpu': return <Cpu className="w-6 h-6 text-blue-400" />;
       case 'Code2': return <Code2 className="w-6 h-6 text-amber-400" />;
-      default: return <ShieldAlert className="w-6 h-6 text-cyan-400" />;
+      default: return <ShieldAlert className="w-6 h-6 text-blue-400" />;
     }
   };
 
@@ -85,8 +85,8 @@ export const AttackCards: React.FC<AttackCardsProps> = ({ selectedAttackId, onCl
                 onMouseEnter={() => playSound('hover')}
                 className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium transition-all ${
                   isActive
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold shadow-neon-cyan scale-105'
-                    : 'bg-cyber-navy/80 text-slate-300 border border-slate-700/80 hover:border-cyan-500/40 hover:text-white'
+                    ? 'bg-gradient-to-r from-blue-500 to-blue-600 text-slate-950 font-bold shadow-neon-blue scale-105'
+                    : 'bg-cyber-navy/80 text-slate-300 border border-slate-700/80 hover:border-blue-500/40 hover:text-white'
                 }`}
               >
                 {cat === 'All' ? 'ALL THREATS (12)' : `${cat.toUpperCase()}`}
@@ -110,7 +110,7 @@ export const AttackCards: React.FC<AttackCardsProps> = ({ selectedAttackId, onCl
                 {/* Card Header */}
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center shadow-inner group-hover:border-cyan-400 transition-colors">
+                    <div className="w-12 h-12 rounded-xl bg-slate-900/90 border border-slate-700/80 flex items-center justify-center shadow-inner group-hover:border-blue-400 transition-colors">
                       {getAttackIcon(attack.icon)}
                     </div>
                     <div className="flex items-center gap-2">
@@ -123,7 +123,7 @@ export const AttackCards: React.FC<AttackCardsProps> = ({ selectedAttackId, onCl
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                             : attack.riskLevel === 'HIGH'
                             ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                            : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                            : 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
                         }`}
                       >
                         {attack.riskLevel}
@@ -131,7 +131,7 @@ export const AttackCards: React.FC<AttackCardsProps> = ({ selectedAttackId, onCl
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  <h3 className="text-xl font-display font-bold text-white group-hover:text-blue-300 transition-colors">
                     {attack.name}
                   </h3>
 
@@ -162,7 +162,7 @@ export const AttackCards: React.FC<AttackCardsProps> = ({ selectedAttackId, onCl
                   <button
                     onClick={() => handleOpenModal(attack)}
                     onMouseEnter={() => playSound('hover')}
-                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900/80 hover:bg-cyan-950/60 border border-slate-700 hover:border-cyan-500/60 text-cyan-300 hover:text-white font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.2)]"
+                    className="w-full py-2.5 px-4 rounded-xl bg-slate-900/80 hover:bg-blue-950/60 border border-slate-700 hover:border-blue-500/60 text-blue-300 hover:text-white font-mono text-xs font-bold transition-all flex items-center justify-center gap-2 group-hover:shadow-[0_0_15px_rgba(0,240,255,0.2)]"
                   >
                     <span>LEARN MORE & DEFENSE</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />

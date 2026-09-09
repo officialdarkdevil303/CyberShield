@@ -48,7 +48,7 @@ export const SecurityTest30s: React.FC = () => {
   };
 
   return (
-    <section id="security-test-30s" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-cyan-500/20">
+    <section id="security-test-30s" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-blue-500/20">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         <SectionHeader
           badge="TIME ATTACK CHALLENGE"
@@ -61,7 +61,7 @@ export const SecurityTest30s: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 sm:p-5 rounded-2xl bg-slate-950/90 border border-slate-800 font-mono">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
-              <Timer className={`w-5 h-5 ${timeLeft <= 10 && isActive ? 'text-rose-400 animate-ping' : 'text-cyan-400'}`} />
+              <Timer className={`w-5 h-5 ${timeLeft <= 10 && isActive ? 'text-rose-400 animate-ping' : 'text-blue-400'}`} />
               <span className="text-xs text-slate-400">TIME REMAINING:</span>
               <span className={`text-xl font-bold font-display ${timeLeft <= 10 && isActive ? 'text-rose-400' : 'text-white'}`}>
                 {timeLeft}s
@@ -77,7 +77,7 @@ export const SecurityTest30s: React.FC = () => {
             {!isActive && !isGameOver ? (
               <button
                 onClick={handleStart}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-display font-extrabold text-xs shadow-neon-cyan flex items-center gap-2 transition-all"
+                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-slate-950 font-display font-extrabold text-xs shadow-neon-blue flex items-center gap-2 transition-all"
               >
                 <Play className="w-4 h-4 text-slate-950" />
                 <span>START 30-SECOND TIMER</span>
@@ -95,15 +95,15 @@ export const SecurityTest30s: React.FC = () => {
         </div>
 
         {/* Simulated Email Inspection Canvas */}
-        <div className="rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-6 relative overflow-hidden">
+        <div className="rounded-2xl bg-cyber-navy/95 border border-blue-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-6 relative overflow-hidden">
           {/* Email Header */}
           <div className="flex items-center justify-between border-b border-slate-800 pb-4">
             <div className="flex items-center gap-3">
-              <div className="p-2 rounded-xl bg-cyan-500/20 text-cyan-400 border border-cyan-500/40">
+              <div className="p-2 rounded-xl bg-blue-500/20 text-blue-400 border border-blue-500/40">
                 <Mail className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] font-mono text-cyan-400 uppercase font-bold">
+                <span className="text-[10px] font-mono text-blue-400 uppercase font-bold">
                   INCOMING TRANSMISSION
                 </span>
                 <h4 className="text-base font-display font-bold text-white">
@@ -130,7 +130,7 @@ export const SecurityTest30s: React.FC = () => {
                     foundHotspots[scenario.hotspots[0].id]
                       ? 'bg-rose-500/30 border-rose-400 text-rose-200 shadow-neon-rose'
                       : isActive
-                      ? 'bg-slate-900 border-slate-700 hover:border-cyan-400 text-slate-300 cursor-pointer'
+                      ? 'bg-slate-900 border-slate-700 hover:border-blue-400 text-slate-300 cursor-pointer'
                       : 'bg-slate-900 border-slate-800 text-slate-400'
                   }`}
                 >
@@ -156,7 +156,7 @@ export const SecurityTest30s: React.FC = () => {
                     foundHotspots[scenario.hotspots[1].id]
                       ? 'bg-rose-500/30 border-rose-400 text-rose-200 shadow-neon-rose'
                       : isActive
-                      ? 'bg-slate-900 border-slate-700 hover:border-cyan-400 text-slate-200 cursor-pointer'
+                      ? 'bg-slate-900 border-slate-700 hover:border-blue-400 text-slate-200 cursor-pointer'
                       : 'text-slate-300'
                   }`}
                 >
@@ -174,8 +174,8 @@ export const SecurityTest30s: React.FC = () => {
                   foundHotspots[scenario.hotspots[2].id]
                     ? 'bg-rose-500/30 border-rose-400 text-rose-200 shadow-neon-rose'
                     : isActive
-                    ? 'bg-cyber-slate/50 border-cyan-500/30 hover:border-cyan-400 text-cyan-300 cursor-pointer'
-                    : 'bg-slate-900 border-slate-800 text-cyan-400'
+                    ? 'bg-cyber-slate/50 border-blue-500/30 hover:border-blue-400 text-blue-300 cursor-pointer'
+                    : 'bg-slate-900 border-slate-800 text-blue-400'
                 }`}
               >
                 🔗 Action URL: {scenario.linkPreview}
@@ -214,7 +214,7 @@ export const SecurityTest30s: React.FC = () => {
 
               {/* Explanations of All Hotspots */}
               <div className="space-y-2 pt-2 border-t border-white/10 text-xs">
-                <span className="font-mono text-cyan-300 font-bold block">
+                <span className="font-mono text-blue-300 font-bold block">
                   Identified Red Flags Breakdown:
                 </span>
                 {scenario.hotspots.map((hs, idx) => (

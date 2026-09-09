@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Globe, MessageSquareText, Shield, Sparkles, Activity } from 'lucide-react';
-import { SectionHeader } from '../../common/SectionHeader';
+import { Globe, MessageSquareText, Shield, Sparkles, Activity, ArrowRight, Lock } from 'lucide-react';
 import { playSound } from '../../../utils/audio';
 import { 
   analyzeUrlSafely, analyzeMessageSafely, 
@@ -8,7 +7,6 @@ import {
 } from '../../../utils/threatEngine';
 
 import { BeforeYouClickBanner } from './BeforeYouClickBanner';
-import { CyberRadar } from './CyberRadar';
 import { ScanningAnimation } from './ScanningAnimation';
 import { UrlScanner } from './UrlScanner';
 import { UrlResultView } from './UrlResultView';
@@ -16,6 +14,7 @@ import { MessageScanner } from './MessageScanner';
 import { MessageResultView } from './MessageResultView';
 import { RecentAnalysisHistory } from './RecentAnalysisHistory';
 import { TrustLayer } from './TrustLayer';
+import { ScannerCore3D } from '../../3d/ScannerCore3D';
 import { PrivacyNoticeCard } from './PrivacyNoticeCard';
 
 const STORAGE_KEY = 'cybershield_threat_scan_history';
@@ -45,9 +44,7 @@ export const ThreatAnalyzer: React.FC = () => {
       if (stored) {
         setHistory(JSON.parse(stored));
       }
-    } catch {
-      // Ignore localStorage read errors
-    }
+    } catch {}
   }, []);
 
   // Save history helper
@@ -56,18 +53,14 @@ export const ThreatAnalyzer: React.FC = () => {
       const updated = [item, ...history.filter(h => h.targetPreview !== item.targetPreview)].slice(0, 10);
       setHistory(updated);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
-    } catch {
-      // Ignore storage errors
-    }
+    } catch {}
   };
 
   const handleClearHistory = () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
       setHistory([]);
-    } catch {
-      // Ignore storage errors
-    }
+    } catch {}
   };
 
   // URL Scan Trigger
@@ -83,9 +76,7 @@ export const ThreatAnalyzer: React.FC = () => {
     setUrlResult(analysis);
     setIsScanningUrl(false);
 
-    if (analysis.verdict === 'HIGH RISK') {
-      playSound('alert');
-    } else if (analysis.verdict === 'SUSPICIOUS') {
+    if (analysis.verdict === 'HIGH RISK' || analysis.verdict === 'SUSPICIOUS') {
       playSound('alert');
     } else {
       playSound('success');
@@ -102,9 +93,9 @@ export const ThreatAnalyzer: React.FC = () => {
   };
 
   // Message Scan Trigger
-  const handleStartMessageScan = (rawText: string) => {
+  const handleStartMessageScan = (targetText: string) => {
     playSound('scan');
-    setMessageScanTarget(rawText);
+    setMessageScanTarget(targetText);
     setMessageResult(null);
     setIsScanningMessage(true);
   };
@@ -114,7 +105,7 @@ export const ThreatAnalyzer: React.FC = () => {
     setMessageResult(analysis);
     setIsScanningMessage(false);
 
-    if (analysis.verdict === 'LIKELY PHISHING / SCAM' || analysis.verdict === 'HIGHLY SUSPICIOUS') {
+    if (analysis.riskScore >= 40) {
       playSound('alert');
     } else {
       playSound('success');
@@ -123,192 +114,183 @@ export const ThreatAnalyzer: React.FC = () => {
     saveToHistory({
       id: 'msg_' + Date.now(),
       type: 'message',
-      targetPreview: analysis.rawText.slice(0, 35) + (analysis.rawText.length > 35 ? '...' : ''),
+      targetPreview: analysis.rawText.slice(0, 30),
       verdict: analysis.verdict,
       riskScore: analysis.riskScore,
       timestamp: analysis.timestamp
     });
   };
 
-  // Bridge: Analyze link from inside message
-  const handleAnalyzeLinkFromMessage = (link: string) => {
-    setActiveTab('url');
-    setUrlInput(link);
-    handleStartUrlScan(link);
-
-    const el = document.getElementById('threat-analyzer');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
-  // History Item Click Re-scan
-  const handleSelectHistoryItem = (item: ScanHistoryItem) => {
-    if (item.type === 'url') {
-      setActiveTab('url');
-      setUrlInput(item.targetPreview);
-      handleStartUrlScan(item.targetPreview);
-    } else {
-      setActiveTab('message');
-      setMessageInput(item.targetPreview);
-      handleStartMessageScan(item.targetPreview);
-    }
-  };
-
-  const handleScrollToInput = () => {
-    const el = document.getElementById('analyzer-tab-controls');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
-    <section id="threat-analyzer" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-cyan-500/20">
-      {/* Anchor alias for backwards compatibility */}
-      <div id="threat-scanner" className="absolute -top-24" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-        {/* Section Header */}
-        <SectionHeader
-          badge="CYBERSHIELD THREAT ANALYZER"
-          title="CYBERSHIELD THREAT ANALYZER"
-          subtitle="Don't trust it. Analyze it. Scan a website URL or suspicious message and get an easy-to-understand security assessment before you interact with it."
-          glowColor="cyan"
-        />
-
-        {/* 1. "Before You Click" Teaser Banner */}
-        <BeforeYouClickBanner onCheckFirstClick={handleScrollToInput} />
-
-        {/* 2. Top Controls & Decorative Threat Radar */}
-        <div id="analyzer-tab-controls" className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Tab Switcher & Active Scanner Form */}
-          <div className="lg:col-span-8 space-y-6">
-            {/* Mode Switcher Tabs */}
-            <div className="flex items-center justify-center sm:justify-start gap-3 p-1.5 rounded-2xl bg-slate-950/80 border border-slate-800 backdrop-blur-md">
-              <button
-                onClick={() => {
-                  playSound('click');
-                  setActiveTab('url');
-                }}
-                className={`flex-1 sm:flex-initial px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2.5 border ${
-                  activeTab === 'url'
-                    ? 'bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 border-cyan-300 shadow-neon-cyan scale-[1.02]'
-                    : 'bg-cyber-navy/50 text-slate-300 border-slate-700/60 hover:border-cyan-500/40 hover:text-white'
-                }`}
-              >
-                <Globe className="w-4 h-4" />
-                <span>🔗 SCAN A URL</span>
-              </button>
-
-              <button
-                onClick={() => {
-                  playSound('click');
-                  setActiveTab('message');
-                }}
-                className={`flex-1 sm:flex-initial px-6 py-3 rounded-xl font-mono text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-2.5 border ${
-                  activeTab === 'message'
-                    ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white border-purple-300 shadow-neon-purple scale-[1.02]'
-                    : 'bg-cyber-navy/50 text-slate-300 border-slate-700/60 hover:border-purple-500/40 hover:text-white'
-                }`}
-              >
-                <MessageSquareText className="w-4 h-4" />
-                <span>💬 ANALYZE A MESSAGE</span>
-              </button>
+    <section id="threat-analyzer" className="editorial-light-section relative py-24 sm:py-32 border-b border-black/10">
+      <div className="max-w-[1487px] mx-auto px-4 sm:px-8 space-y-12">
+        
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-black/10">
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#FF5500] font-bold mb-2">
+              <span>05 // IN-BROWSER INSPECTION ENGINE</span>
             </div>
+            <h2 className="headline-editorial headline-section text-[#0C0C0C]">
+              IS THIS LINK SAFE?
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base font-sans text-[#555550] max-w-lg leading-relaxed">
+            Real-time client-side heuristic inspection engine. Paste any suspicious link, URL shortener, or phishing message to detect deceptive redirects and typosquatting without sending data to third parties.
+          </p>
+        </div>
 
-            {/* TAB 1: URL SCANNER */}
-            {activeTab === 'url' && (
-              <div className="space-y-6 animate-fadeIn">
-                {!isScanningUrl && !urlResult && (
-                  <UrlScanner
-                    onScan={handleStartUrlScan}
-                    isLoading={isScanningUrl}
-                    initialValue={urlInput}
-                  />
-                )}
+        {/* Tab Switcher: URL Inspector vs Message Inspector */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="inline-flex p-1 rounded-full bg-[#E8E6DF] border border-black/10 shadow-xs">
+            <button
+              onClick={() => {
+                playSound('click');
+                setActiveTab('url');
+              }}
+              className={`px-5 py-2 rounded-full font-display font-bold text-xs tracking-tight transition-all cursor-pointer flex items-center gap-2 ${
+                activeTab === 'url'
+                  ? 'bg-[#0C0C0C] text-white shadow-sm'
+                  : 'text-[#555550] hover:text-[#0C0C0C]'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>URL & Domain Scanner</span>
+            </button>
 
+            <button
+              onClick={() => {
+                playSound('click');
+                setActiveTab('message');
+              }}
+              className={`px-5 py-2 rounded-full font-display font-bold text-xs tracking-tight transition-all cursor-pointer flex items-center gap-2 ${
+                activeTab === 'message'
+                  ? 'bg-[#0C0C0C] text-white shadow-sm'
+                  : 'text-[#555550] hover:text-[#0C0C0C]'
+              }`}
+            >
+              <MessageSquareText className="w-3.5 h-3.5" />
+              <span>Message & SMS Triage</span>
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2 text-xs font-mono text-[#555550]">
+            <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+            <span>ZERO-DATA RETAINED &bull; 100% CLIENT SIDE</span>
+          </div>
+        </div>
+
+        {/* Scanning Workflow Canvas Area */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          {/* Main Inspection Viewport (8 Cols) */}
+          <div className="lg:col-span-8 space-y-6">
+            
+            {/* Interactive 3D Analytical Scanner Core (WOW Moment 04) */}
+            <ScannerCore3D
+              isScanning={activeTab === 'url' ? isScanningUrl : isScanningMessage}
+              verdict={activeTab === 'url' ? urlResult?.verdict : messageResult?.verdict}
+              riskScore={activeTab === 'url' ? urlResult?.riskScore : messageResult?.riskScore}
+            />
+
+            {activeTab === 'url' ? (
+              <>
+                {/* 1. URL Input Form */}
+                <UrlScanner
+                  onScan={handleStartUrlScan}
+                  isLoading={isScanningUrl}
+                  initialValue={urlInput}
+                />
+
+                {/* 2. Scanning Progress Simulation */}
                 {isScanningUrl && (
                   <ScanningAnimation
-                    type="url"
                     targetPreview={urlScanTarget}
+                    type="url"
                     onComplete={handleUrlScanComplete}
-                    durationMs={2800}
                   />
                 )}
 
+                {/* 3. Deep Analysis Results */}
                 {urlResult && !isScanningUrl && (
                   <UrlResultView
                     result={urlResult}
                     onRescan={() => {
                       setUrlResult(null);
+                      setUrlInput('');
                     }}
                   />
                 )}
-              </div>
-            )}
+              </>
+            ) : (
+              <>
+                {/* 1. Message Input Form */}
+                <MessageScanner
+                  onAnalyze={handleStartMessageScan}
+                  isLoading={isScanningMessage}
+                  initialValue={messageInput}
+                />
 
-            {/* TAB 2: MESSAGE ANALYZER */}
-            {activeTab === 'message' && (
-              <div className="space-y-6 animate-fadeIn">
-                {!isScanningMessage && !messageResult && (
-                  <MessageScanner
-                    onAnalyze={handleStartMessageScan}
-                    isLoading={isScanningMessage}
-                    initialValue={messageInput}
-                  />
-                )}
-
+                {/* 2. Message Scanning Progress */}
                 {isScanningMessage && (
                   <ScanningAnimation
+                    targetPreview={messageScanTarget.slice(0, 40) + '...'}
                     type="message"
-                    targetPreview={messageScanTarget.slice(0, 45) + (messageScanTarget.length > 45 ? '...' : '')}
                     onComplete={handleMessageScanComplete}
-                    durationMs={2800}
                   />
                 )}
 
+                {/* 3. Deep Message Results */}
                 {messageResult && !isScanningMessage && (
                   <MessageResultView
                     result={messageResult}
-                    onAnalyzeLinkSeparately={handleAnalyzeLinkFromMessage}
+                    onAnalyzeLinkSeparately={(url) => {
+                      setActiveTab('url');
+                      handleStartUrlScan(url);
+                    }}
                     onRescan={() => {
                       setMessageResult(null);
+                      setMessageInput('');
                     }}
                   />
                 )}
-              </div>
+              </>
             )}
+
+            {/* Educational Trust & Zero-Log Notice */}
+            <TrustLayer />
           </div>
 
-          {/* Right Column: Decorative Threat Radar & Quick Info */}
+          {/* Sidebar Telemetry & History (4 Cols) */}
           <div className="lg:col-span-4 space-y-6">
-            <CyberRadar />
+            {/* Recent Analysis History */}
+            <RecentAnalysisHistory
+              history={history}
+              onClearHistory={handleClearHistory}
+              onSelectHistoryItem={(item: ScanHistoryItem) => {
+                playSound('click');
+                if (item.type === 'url') {
+                  setActiveTab('url');
+                  handleStartUrlScan(item.targetPreview);
+                } else {
+                  setActiveTab('message');
+                  handleStartMessageScan(item.targetPreview);
+                }
+              }}
+            />
 
-            {/* Micro Feature Summary */}
-            <div className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 text-xs font-mono space-y-2 text-slate-400">
-              <div className="text-cyan-400 font-bold uppercase flex items-center gap-2">
-                <Activity className="w-3.5 h-3.5" /> Threat Engine Specs
-              </div>
-              <div>&bull; Multi-vector lexical & domain heuristics</div>
-              <div>&bull; Typosquatting & lookalike algorithm</div>
-              <div>&bull; Social engineering urgency NLP triage</div>
-              <div>&bull; Safe in-browser execution with zero tracking</div>
-            </div>
+            {/* Client Privacy Notice */}
+            <PrivacyNoticeCard />
+
+            {/* Quick Defensive Checklist */}
+            <BeforeYouClickBanner onCheckFirstClick={() => {
+              playSound('click');
+              setActiveTab('url');
+            }} />
           </div>
+
         </div>
 
-        {/* 3. Recent Local Scan History */}
-        <RecentAnalysisHistory
-          history={history}
-          onClearHistory={handleClearHistory}
-          onSelectHistoryItem={handleSelectHistoryItem}
-        />
-
-        {/* 4. Trust Layer ("How CyberShield Makes a Decision") */}
-        <TrustLayer />
-
-        {/* 5. Privacy-First Architecture Notice */}
-        <PrivacyNoticeCard />
       </div>
     </section>
   );

@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# CyberShield — NTCC Cybersecurity Intelligence & Defense Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**CyberShield** is an interactive, comprehensive cybersecurity education platform developed for the NTCC project.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Running CyberShield
 
-## React Compiler
+```bash
+# Start development server
+npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+# Build for production
+npm run build
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+# Preview production build
+npm run preview
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+---
+
+## 📁 Sibling Projects Structure
+
+```
+Documents/
+├── NTCC PROJECT/              # CyberShield Cybersecurity Education Platform
+│   ├── index.html             # CyberShield metadata & fonts
+│   ├── package.json           # CyberShield dependencies & scripts
+│   ├── tailwind.config.js     # Cyberpunk / Cyan color system & keyframes
+│   ├── public/                # CyberShield assets (dark-devil.jpg)
+│   ├── src/                   # 44 educational sections, SOC dashboard, scanners, audio FX
+│   └── _backup_pre_separation/# Complete pre-separation safety backup
+│
+└── ANURGO/                    # ANURGO Creative Studio Portfolio (Sibling Folder)
+    ├── index.html             # ANURGO metadata & Kanit typography
+    ├── package.json           # ANURGO dependencies & scripts
+    ├── tailwind.config.js     # Studio Electric Orange theme & keyframes
+    ├── public/                # Studio 3D avatars & SVG icons
+    └── src/                   # Studio sections, 3D face visualizer, interactive preview modals
+```

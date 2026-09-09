@@ -1,62 +1,87 @@
 import React from 'react';
-import { Shield, ArrowRight, ShieldCheck, AlertTriangle } from 'lucide-react';
-import { GlowingShield } from '../common/GlowingShield';
+import { ArrowRight, ShieldCheck, Box, Shield, ArrowUpRight, Cpu } from 'lucide-react';
 import { playSound } from '../../utils/audio';
 
-export const FinalCta: React.FC = () => {
+interface FinalCtaProps {
+  onOpenLab?: () => void;
+}
+
+export const FinalCta: React.FC<FinalCtaProps> = ({ onOpenLab }) => {
+  const scrollTo = (elementId: string) => {
+    playSound('click');
+    const el = document.getElementById(elementId);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <section className="relative py-28 bg-cyber-void overflow-hidden border-t border-cyan-500/20 preserve-3d">
-      {/* 3D Perspective Digital Horizon Floor Grid */}
-      <div className="soc-perspective-grid opacity-30 pointer-events-none">
-        <div className="soc-perspective-grid-plane" />
-      </div>
-
-      {/* Background 3D Glowing Shield Ambient with Rotation */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
-        <GlowingShield size="cta" statusText="DEFENSE MATRIX ARMED" />
-      </div>
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/60 border border-cyan-500/40 text-xs font-mono text-cyan-300 shadow-neon-cyan backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping" />
-          <span>CYBER DEFENSE COMMITMENT</span>
+    <section className="relative py-28 sm:py-36 bg-[#0C0C0C] overflow-hidden border-b border-[#262624]">
+      <div className="max-w-[1487px] mx-auto px-4 sm:px-8 relative z-10 text-center space-y-10">
+        
+        {/* Editorial Protocol Tag */}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#181816] border border-[#262624] text-[11px] font-mono text-[#9A9A95]">
+          <span className="w-2 h-2 rounded-full bg-[#FF5500]" />
+          <span className="text-[#F2F0EA] font-bold uppercase tracking-wider">CYBERSHIELD FINALE</span>
+          <span className="text-[#444440]">•</span>
+          <span className="text-[#22C55E]">SOVEREIGN PROTOCOL</span>
         </div>
 
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-white tracking-tight leading-tight">
-          YOUR DIGITAL SECURITY{' '}
-          <span className="block bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
-            STARTS NOW.
-          </span>
-        </h2>
+        {/* Massive Editorial Closing Statement */}
+        <div className="max-w-4xl mx-auto space-y-6">
+          <h2 className="headline-editorial headline-section text-[#F2F0EA]">
+            UNDERSTAND THE THREAT. <br />
+            <span className="text-[#FF5500]">BUILD YOUR DEFENSE.</span>
+          </h2>
 
-        <p className="text-slate-300 text-base sm:text-lg md:text-xl font-normal leading-relaxed max-w-xl mx-auto">
-          Learn the threats. Build better habits. Protect what matters. Take the interactive security audit or explore our threat intelligence database.
-        </p>
+          <p className="text-base sm:text-xl font-sans text-[#9A9A95] max-w-2xl mx-auto leading-relaxed">
+            Cyber defense is not about fear. It is about understanding attack mechanics and engineering immutable personal and organizational defenses.
+          </p>
+        </div>
 
+        {/* Tactile Action Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <a
-            href="#attacks"
-            onClick={() => playSound('click')}
-            onMouseEnter={() => playSound('hover')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold text-sm tracking-wide shadow-neon-cyan hover:shadow-neon-cyan-lg hover:brightness-110 transition-all transform hover:-translate-y-0.5"
+          <button
+            onClick={() => scrollTo('threat-analyzer')}
+            className="btn-tactile btn-accent px-8 py-4 text-sm sm:text-base font-display font-bold tracking-tight shadow-accent-glow cursor-pointer"
           >
-            <AlertTriangle className="w-4 h-4 text-slate-950 fill-cyan-300" />
-            <span>Start Learning Threats</span>
+            <span>Scan a URL Now</span>
             <ArrowRight className="w-4 h-4" />
-          </a>
+          </button>
 
-          <a
-            href="#checker"
-            onClick={() => playSound('click')}
-            onMouseEnter={() => playSound('hover')}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-slate-900/80 hover:bg-slate-800 text-white font-semibold text-sm border border-cyan-500/30 hover:border-cyan-400 transition-all glass-panel transform hover:-translate-y-0.5"
-          >
-            <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>Take Security Checkup</span>
-          </a>
+          {onOpenLab && (
+            <button
+              onClick={() => {
+                playSound('click');
+                onOpenLab();
+              }}
+              className="btn-tactile btn-bone px-8 py-4 text-sm sm:text-base font-display font-bold tracking-tight cursor-pointer"
+            >
+              <Cpu className="w-4 h-4 text-[#FF5500]" />
+              <span>Launch 3D Defense Lab</span>
+            </button>
+          )}
         </div>
+
+        {/* Editorial Metadata Strip */}
+        <div className="pt-12 border-t border-[#262624] grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-3xl mx-auto text-center font-mono text-xs text-[#9A9A95]">
+          <div>
+            <div className="text-[10px] text-[#666662] uppercase">ENGINE</div>
+            <div className="font-bold text-[#F2F0EA] mt-0.5">100% Client-Side</div>
+          </div>
+          <div>
+            <div className="text-[10px] text-[#666662] uppercase">TELEMETRY</div>
+            <div className="font-bold text-[#22C55E] mt-0.5">Zero Data Logs</div>
+          </div>
+          <div>
+            <div className="text-[10px] text-[#666662] uppercase">FRAMEWORK</div>
+            <div className="font-bold text-[#F2F0EA] mt-0.5">MITRE ATT&CK</div>
+          </div>
+          <div>
+            <div className="text-[10px] text-[#666662] uppercase">ARCHITECTURE</div>
+            <div className="font-bold text-[#FF5500] mt-0.5">Zero-Trust Lab</div>
+          </div>
+        </div>
+
       </div>
     </section>
   );
 };
-

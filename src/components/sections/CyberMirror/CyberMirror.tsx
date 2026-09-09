@@ -38,13 +38,14 @@ export const CyberMirror: React.FC = () => {
   const answeredCount = Object.keys(answers).length;
 
   return (
-    <section id="cyber-mirror" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-purple-500/20">
+    <section id="cyber-mirror" className="editorial-light-section relative py-24 border-b border-black/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         <SectionHeader
           badge="ATTACKER PERSPECTIVE DIAGNOSTIC"
           title="CYBER MIRROR"
           subtitle="See what an attacker might notice about your digital habits. An educational privacy assessment revealing your digital exposure from an adversary's viewpoint."
           glowColor="purple"
+          theme="light"
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -104,7 +105,7 @@ export const CyberMirror: React.FC = () => {
 
                           {isPicked && (
                             <div className="text-[10px] font-mono text-slate-300 pl-5 pt-1 border-t border-white/10 mt-1 flex items-start gap-1">
-                              <Terminal className="w-3 h-3 text-cyan-400 shrink-0 mt-0.5" />
+                              <Terminal className="w-3 h-3 text-blue-400 shrink-0 mt-0.5" />
                               <span><strong>Adversary Recon Insight: </strong>{opt.attackerInsight}</span>
                             </div>
                           )}
@@ -151,7 +152,7 @@ export const CyberMirror: React.FC = () => {
                   </div>
                   <div className="w-full h-3 rounded-full bg-slate-900 overflow-hidden border border-slate-800 p-0.5">
                     <div
-                      className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-cyan-400 rounded-full transition-all duration-700 shadow-neon-purple"
+                      className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-blue-400 rounded-full transition-all duration-700 shadow-neon-purple"
                       style={{ width: `${s.score}%` }}
                     />
                   </div>
@@ -191,7 +192,7 @@ export const CyberMirror: React.FC = () => {
                     setAnswers({});
                     setIsAnalyzed(false);
                   }}
-                  className="text-cyan-400 hover:underline"
+                  className="text-blue-400 hover:underline"
                 >
                   Reset
                 </button>

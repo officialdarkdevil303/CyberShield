@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Search, Key, Wrench, Shield, Database, AlertOctagon, ShieldCheck, ArrowRight, ChevronRight, Activity } from 'lucide-react';
-import { SectionHeader } from '../common/SectionHeader';
+import { Search, Key, Wrench, Shield, Database, AlertOctagon, ShieldCheck, ArrowRight, ArrowDown } from 'lucide-react';
 import { playSound } from '../../utils/audio';
+import { KillChain3DTimeline } from '../3d/KillChain3DTimeline';
 
 interface KillChainStage {
   id: string;
@@ -66,7 +66,7 @@ export const AttackLifecycle: React.FC = () => {
     {
       id: 'data-access',
       stageNumber: 5,
-      name: 'DATA ACCESS & LATERAL MOVEMENT',
+      name: 'LATERAL MOVEMENT',
       shortDesc: 'Pivoting across internal servers to reach databases.',
       icon: Database,
       attackerGoal: 'Move quietly across internal subnets to discover confidential files, databases, and backup repositories.',
@@ -91,17 +91,35 @@ export const AttackLifecycle: React.FC = () => {
   const CurrentIcon = currentStage.icon;
 
   return (
-    <section id="lifecycle" className="relative py-24 bg-cyber-dark/80 border-t border-cyan-500/10">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <SectionHeader
-          badge="Kill Chain Architecture"
-          title="HOW CYBER ATTACKS WORK"
-          subtitle="Cyber attacks are not instantaneous single events—they follow a multi-stage lifecycle known as the Cyber Kill Chain. Disrupting any single stage neutralizes the entire operation."
-          glowColor="purple"
+    <section id="lifecycle" className="editorial-light-section relative py-24 sm:py-32 border-b border-black/10">
+      <div className="max-w-[1487px] mx-auto px-4 sm:px-8">
+        
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-black/10 mb-12">
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#FF5500] font-bold mb-2">
+              <span>04 // ANATOMY OF AN ATTACK</span>
+            </div>
+            <h2 className="headline-editorial headline-section text-[#0C0C0C]">
+              HOW ATTACKS WORK
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base font-sans text-[#555550] max-w-lg leading-relaxed">
+            Attacks are not single spontaneous events. They adhere to the sequential Cyber Kill Chain. Disrupting any single link collapses the entire offensive operation.
+          </p>
+        </div>
+
+        {/* 3D Kill Chain Interactive Node Graph (WOW Moment 03) */}
+        <KillChain3DTimeline
+          activeStageIndex={selectedStageIndex}
+          onSelectStage={(idx) => {
+            playSound('click');
+            setSelectedStageIndex(idx);
+          }}
         />
 
-        {/* Stage Timeline Navigation Bar */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+        {/* 6-Stage Horizontal Navigation Strip */}
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-10">
           {stages.map((stage, idx) => {
             const Icon = stage.icon;
             const isSelected = selectedStageIndex === idx;
@@ -112,123 +130,121 @@ export const AttackLifecycle: React.FC = () => {
                   playSound('click');
                   setSelectedStageIndex(idx);
                 }}
-                onMouseEnter={() => playSound('hover')}
-                className={`p-4 rounded-xl text-left transition-all duration-300 relative border flex flex-col justify-between ${
+                className={`p-4 rounded-xl text-left transition-all duration-200 relative border flex flex-col justify-between cursor-pointer ${
                   isSelected
-                    ? 'bg-cyber-navy border-purple-500/80 shadow-neon-purple scale-105'
-                    : 'bg-cyber-slate/40 border-slate-700/60 hover:border-purple-500/40 hover:bg-cyber-navy/50'
+                    ? 'bg-[#0C0C0C] text-white border-[#FF5500] shadow-depth-2'
+                    : 'bg-[#E8E6DF] border-black/10 hover:border-black/25 text-[#0C0C0C] hover:bg-[#DDD9D0]'
                 }`}
               >
                 <div>
-                  <div className="flex items-center justify-between mb-2">
+                  <div className="flex items-center justify-between mb-3">
                     <span
-                      className={`text-[10px] font-mono font-bold px-1.5 py-0.5 rounded ${
+                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
                         isSelected
-                          ? 'bg-purple-500 text-slate-950'
-                          : 'bg-slate-800 text-slate-400'
+                          ? 'bg-[#FF5500] text-white'
+                          : 'bg-black/10 text-[#555550]'
                       }`}
                     >
-                      STAGE 0{stage.stageNumber}
+                      0{stage.stageNumber}
                     </span>
-                    <Icon className={`w-4 h-4 ${isSelected ? 'text-purple-300' : 'text-slate-500'}`} />
+                    <Icon className={`w-4 h-4 ${isSelected ? 'text-[#FF5500]' : 'text-[#555550]'}`} />
                   </div>
-                  <h4 className="text-xs sm:text-sm font-display font-bold text-white leading-tight">
+                  <h4 className={`text-xs sm:text-sm font-display font-extrabold leading-tight ${isSelected ? 'text-[#F2F0EA]' : 'text-[#0C0C0C]'}`}>
                     {stage.name}
                   </h4>
                 </div>
 
-                <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[10px] font-mono">
-                  <span className={isSelected ? 'text-purple-300 font-bold' : 'text-slate-500'}>
-                    {isSelected ? 'INSPECTING' : 'VIEW'}
-                  </span>
-                  <div
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      isSelected ? 'bg-purple-400 animate-ping' : 'bg-slate-600'
-                    }`}
-                  />
+                <div className={`mt-4 pt-2 border-t flex items-center justify-between text-[10px] font-mono ${isSelected ? 'border-white/10 text-[#FF5500]' : 'border-black/10 text-[#555550]'}`}>
+                  <span>{isSelected ? 'ACTIVE DRILL' : 'INSPECT'}</span>
+                  <ArrowRight className={`w-3 h-3 ${isSelected ? 'text-[#FF5500]' : 'text-[#555550]'}`} />
                 </div>
               </button>
             );
           })}
         </div>
 
-        {/* Detailed Stage Deep-Dive Card */}
-        <div className="relative rounded-2xl bg-cyber-navy/95 border border-purple-500/40 p-6 sm:p-8 glass-panel shadow-2xl overflow-hidden">
-          {/* Top glow accent */}
-          <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500" />
-
+        {/* Detailed Stage Anatomy Breakdown Card */}
+        <div className="rounded-2xl bg-[#E8E6DF] border border-black/10 p-6 sm:p-10 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            {/* Left Col: Stage details */}
-            <div className="lg:col-span-7 space-y-6">
+            
+            {/* Left Col: Header & Sequence Context */}
+            <div className="lg:col-span-4 space-y-6">
               <div className="flex items-center gap-3">
-                <div className="w-14 h-14 rounded-2xl bg-purple-950/60 border border-purple-500/40 flex items-center justify-center text-purple-300 shadow-neon-purple">
-                  <CurrentIcon className="w-7 h-7" />
-                </div>
+                <span className="font-mono text-4xl sm:text-5xl font-black text-[#FF5500]">
+                  0{currentStage.stageNumber}
+                </span>
                 <div>
-                  <span className="text-xs font-mono font-bold text-purple-400 uppercase tracking-wider">
-                    LIFECYCLE STAGE 0{currentStage.stageNumber} OF 06
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#555550] block">
+                    KILL CHAIN STAGE
                   </span>
-                  <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+                  <h3 className="text-xl sm:text-2xl font-display font-black text-[#0C0C0C] tracking-tight">
                     {currentStage.name}
                   </h3>
                 </div>
               </div>
 
-              <div>
-                <h5 className="text-xs font-mono text-slate-400 font-bold uppercase tracking-wider mb-1">
-                  Adversary Objective
-                </h5>
-                <p className="text-base text-slate-200 font-semibold leading-snug">
+              <p className="text-sm text-[#555550] font-sans leading-relaxed">
+                {currentStage.shortDesc}
+              </p>
+
+              {/* Tools & Artifacts Tags */}
+              <div className="space-y-2 pt-2">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#555550] block font-bold">
+                  ADVERSARY ARTIFACTS:
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {currentStage.keyTools.map((tool) => (
+                    <span
+                      key={tool}
+                      className="px-2.5 py-1 rounded-md bg-[#FFFFFF] border border-black/10 text-xs font-mono text-[#0C0C0C] font-semibold"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Col: Attacker Goal, Attack Flow & Defense Protocol */}
+            <div className="lg:col-span-8 space-y-6 border-t lg:border-t-0 lg:border-l border-black/10 pt-6 lg:pt-0 lg:pl-8">
+              
+              {/* Attacker Goal */}
+              <div className="p-5 rounded-xl bg-[#FFFFFF] border border-red-500/20 shadow-xs">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-[#DC2626] font-bold mb-1.5 flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#DC2626]" />
+                  <span>ATTACKER OBJECTIVE</span>
+                </div>
+                <p className="text-sm font-sans text-[#0C0C0C] leading-relaxed">
                   {currentStage.attackerGoal}
                 </p>
               </div>
 
-              <div>
-                <h5 className="text-xs font-mono text-slate-400 font-bold uppercase tracking-wider mb-1">
-                  How Attackers Execute This Stage
-                </h5>
-                <p className="text-sm text-slate-300 leading-relaxed font-sans bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+              {/* Technical Execution Breakdown */}
+              <div className="p-5 rounded-xl bg-[#FFFFFF] border border-black/10 shadow-xs">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-[#555550] font-bold mb-1.5">
+                  TECHNICAL MECHANICS
+                </div>
+                <p className="text-sm font-sans text-[#555550] leading-relaxed">
                   {currentStage.howItWorks}
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-mono text-slate-400 font-bold">Associated Techniques:</span>
-                {currentStage.keyTools.map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-purple-950/40 text-purple-300 border border-purple-500/30"
-                  >
-                    {t}
-                  </span>
-                ))}
+              {/* Defensive Mitigation Protocol */}
+              <div className="p-5 rounded-xl bg-[#FFFFFF] border border-emerald-600/30 bg-emerald-50/50 shadow-xs">
+                <div className="text-[10px] font-mono uppercase tracking-widest text-emerald-700 font-bold mb-1.5 flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <span>CYBERSHIELD MITIGATION PROTOCOL</span>
+                </div>
+                <p className="text-sm font-sans text-[#0C0C0C] leading-relaxed font-medium">
+                  {currentStage.defenseMitigation}
+                </p>
               </div>
+
             </div>
 
-            {/* Right Col: Defensive Shield / Countermeasure */}
-            <div className="lg:col-span-5 rounded-2xl bg-emerald-950/20 border border-emerald-500/40 p-6 glass-panel space-y-4">
-              <div className="flex items-center gap-2 text-emerald-400 font-mono font-bold text-xs uppercase tracking-wider">
-                <ShieldCheck className="w-5 h-5 text-emerald-400" />
-                <span>Primary Defensive Mitigation</span>
-              </div>
-
-              <h4 className="text-lg font-display font-bold text-white">
-                How Defenders Break the Chain Here
-              </h4>
-
-              <p className="text-sm text-slate-300 leading-relaxed font-sans">
-                {currentStage.defenseMitigation}
-              </p>
-
-              <div className="pt-4 border-t border-emerald-500/20 flex items-center justify-between text-xs font-mono text-emerald-300">
-                <span>INTERCEPTION STATUS:</span>
-                <span className="font-bold px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40">
-                  MITIGATABLE
-                </span>
-              </div>
-            </div>
           </div>
         </div>
+
       </div>
     </section>
   );

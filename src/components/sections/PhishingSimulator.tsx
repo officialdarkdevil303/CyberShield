@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { Mail, CheckCircle2, XCircle, AlertTriangle, ShieldCheck, HelpCircle, ArrowRight, RotateCcw, Eye, Shield } from 'lucide-react';
+import { Mail, CheckCircle2, XCircle, AlertTriangle, ShieldCheck, ArrowRight, RotateCcw, Award } from 'lucide-react';
 import { phishingScenarios, PhishingScenario } from '../../data/phishingScenarios';
 import { SectionHeader } from '../common/SectionHeader';
 import { playSound } from '../../utils/audio';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export const PhishingSimulator: React.FC = () => {
+  const [ref, isVisible] = useScrollReveal({ threshold: 0.08 });
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [userChoice, setUserChoice] = useState<'Safe' | 'Suspicious' | null>(null);
   const [score, setScore] = useState<number>(0);
@@ -12,9 +14,10 @@ export const PhishingSimulator: React.FC = () => {
   const [answersHistory, setAnswersHistory] = useState<boolean[]>([]);
 
   const currentScenario = phishingScenarios[currentIndex];
+  const scorePercentage = Math.round((score / phishingScenarios.length) * 100);
 
   const handleAnswer = (choice: 'Safe' | 'Suspicious') => {
-    if (userChoice !== null) return; // Prevent double clicking
+    if (userChoice !== null) return;
 
     const isCorrect = (choice === 'Suspicious' && currentScenario.isPhishing) ||
                       (choice === 'Safe' && !currentScenario.isPhishing);
@@ -55,218 +58,184 @@ export const PhishingSimulator: React.FC = () => {
   );
 
   return (
-    <section id="simulator" className="relative py-24 bg-cyber-void cyber-grid-bg">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="simulator" className="editorial-light-section relative py-20 border-b border-black/10">
+      <div
+        ref={ref as React.RefObject<HTMLDivElement>}
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8"
+        style={{
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+          transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
+        }}
+      >
+
+        {/* Section Header */}
         <SectionHeader
-          badge="Interactive Defense Lab"
+          badge="INTERACTIVE DEFENSE DRILL"
           title="PHISHING SIMULATOR & AWARENESS QUIZ"
-          subtitle="Test your threat-detection instincts against realistic simulated emails. Inspect the headers, analyze the message body, and determine whether the message is Safe or Suspicious."
-          glowColor="cyan"
+          subtitle="Test your threat-detection instincts against realistic simulated emails. Inspect headers, evaluate sender domains, and make the call."
+          badgeVariant="blue"
+          theme="light"
         />
 
         {!completed ? (
-          <div className="space-y-6">
+          <div className="space-y-5">
             {/* Scenario Progress Bar */}
-            <div className="flex items-center justify-between px-4 py-2 rounded-xl bg-cyber-navy/80 border border-slate-700/80 text-xs font-mono text-slate-400">
+            <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-[#E8E6DF] border border-black/10 text-xs font-mono text-[#555550] shadow-sm">
               <div className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-cyan-400" />
-                <span>SCENARIO 0{currentIndex + 1} OF 0{phishingScenarios.length}</span>
+                <Mail className="w-4 h-4 text-[#FF5500]" />
+                <span className="text-[#0C0C0C] font-bold">SCENARIO 0{currentIndex + 1} OF 0{phishingScenarios.length}</span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-cyan-300 font-bold">SCORE: {score}/{currentIndex + (userChoice !== null ? 1 : 0)}</span>
-                <span className="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="text-[#0C0C0C] font-bold">SCORE: {score}/{currentIndex + (userChoice !== null ? 1 : 0)}</span>
+                <span className="px-2 py-0.5 rounded bg-[#FFFFFF] text-[#555550] border border-black/10">
                   DIFFICULTY: {currentScenario.difficulty}
                 </span>
               </div>
             </div>
 
             {/* Email Client Simulation Container */}
-            <div className="rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 glass-panel shadow-2xl overflow-hidden">
+            <div className="rounded-2xl bg-[#E8E6DF] border border-black/10 shadow-sm overflow-hidden">
+              
               {/* Fake Email Window Header */}
-              <div className="px-6 py-4 bg-cyber-dark border-b border-cyan-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="px-5 py-3 bg-[#FFFFFF] border-b border-black/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-rose-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-amber-500/80" />
-                  <span className="w-3 h-3 rounded-full bg-emerald-500/80" />
-                  <span className="text-xs font-mono text-slate-400 ml-2">INBOX // MESSAGE VIEWER</span>
+                  <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
+                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                  <span className="text-xs font-mono text-[#555550] ml-2 font-bold">MAIL CLIENT // INBOX PREVIEW</span>
                 </div>
-                <span className="text-xs font-mono text-slate-500">{currentScenario.timestamp}</span>
+                <span className="text-xs font-mono text-[#555550]">{currentScenario.timestamp}</span>
               </div>
 
               {/* Email Metadata Headers */}
-              <div className="p-6 border-b border-slate-800 space-y-2 text-xs sm:text-sm bg-slate-900/40">
+              <div className="p-5 border-b border-black/10 space-y-1.5 text-xs sm:text-sm bg-[#FFFFFF]">
                 <div className="flex items-start gap-2">
-                  <span className="font-mono text-slate-400 w-16 shrink-0">From:</span>
-                  <div className="text-slate-200">
-                    <strong className="text-white">{currentScenario.senderName}</strong>{' '}
-                    <span className="font-mono text-cyan-400/90 text-xs">&lt;{currentScenario.senderEmail}&gt;</span>
+                  <span className="font-mono text-[#555550] w-16 shrink-0 font-semibold">From:</span>
+                  <div className="text-[#0C0C0C]">
+                    <strong className="text-[#0C0C0C]">{currentScenario.senderName}</strong>{' '}
+                    <span className="font-mono text-xs text-[#555550]">&lt;{currentScenario.senderEmail}&gt;</span>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2">
-                  <span className="font-mono text-slate-400 w-16 shrink-0">Subject:</span>
-                  <span className="font-bold text-white">{currentScenario.subject}</span>
-                </div>
-
-                <div className="flex items-center gap-2 text-[11px] font-mono text-slate-500 pt-1">
-                  <span>Category: {currentScenario.category}</span>
-                  <span>&bull;</span>
-                  <span>Inspect headers closely before answering</span>
+                  <span className="font-mono text-[#555550] w-16 shrink-0 font-semibold">Subject:</span>
+                  <span className="font-semibold text-[#0C0C0C]">{currentScenario.subject}</span>
                 </div>
               </div>
 
-              {/* Email Body Content */}
-              <div
-                className="p-6 text-sm text-slate-200 leading-relaxed font-sans prose prose-invert max-w-none min-h-[140px]"
-                dangerouslySetInnerHTML={{ __html: currentScenario.bodyHtml }}
-              />
+              {/* Email Body */}
+              <div className="p-5 sm:p-7 space-y-4 bg-[#FFFFFF] text-sm text-[#0C0C0C] font-sans leading-relaxed">
+                <div 
+                  className="max-w-none text-[#0C0C0C] text-sm"
+                  dangerouslySetInnerHTML={{ __html: currentScenario.bodyHtml }} 
+                />
+              </div>
 
-              {/* Action Buttons: Safe vs Suspicious */}
-              {userChoice === null ? (
-                <div className="p-6 bg-cyber-dark/80 border-t border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
-                  <div className="text-xs text-slate-400 font-mono flex items-center gap-2">
-                    <HelpCircle className="w-4 h-4 text-cyan-400" />
-                    <span>Is this email a legitimate message or a deceptive phishing attack?</span>
+              {/* Decision Section */}
+              <div className="p-5 bg-[#E8E6DF] border-t border-black/10">
+                {userChoice === null ? (
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <span className="text-xs font-mono text-[#555550] font-bold uppercase">
+                      Is this email legitimate or a phishing attack?
+                    </span>
+                    <div className="flex items-center gap-3 w-full sm:w-auto">
+                      <button
+                        onClick={() => handleAnswer('Safe')}
+                        className="flex-1 sm:flex-initial px-5 py-2.5 rounded-lg bg-[#FFFFFF] hover:bg-emerald-50 border border-black/10 hover:border-emerald-500/40 text-[#0C0C0C] hover:text-emerald-700 font-bold font-mono text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        <span>LEGITIMATE / SAFE</span>
+                      </button>
+
+                      <button
+                        onClick={() => handleAnswer('Suspicious')}
+                        className="flex-1 sm:flex-initial px-5 py-2.5 rounded-lg bg-[#DC2626] hover:bg-rose-700 text-white font-bold font-mono text-xs transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
+                      >
+                        <XCircle className="w-4 h-4" />
+                        <span>SUSPICIOUS / PHISHING</span>
+                      </button>
+                    </div>
                   </div>
-
-                  <div className="flex items-center gap-3 w-full sm:w-auto">
-                    <button
-                      onClick={() => handleAnswer('Safe')}
-                      onMouseEnter={() => playSound('hover')}
-                      className="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-slate-800 hover:bg-emerald-950/60 text-slate-200 hover:text-emerald-300 font-mono font-bold text-xs border border-slate-700 hover:border-emerald-500/60 transition-all flex items-center justify-center gap-2"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      <span>MARK AS SAFE</span>
-                    </button>
-
-                    <button
-                      onClick={() => handleAnswer('Suspicious')}
-                      onMouseEnter={() => playSound('hover')}
-                      className="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-mono font-bold text-xs shadow-neon-rose transition-all flex items-center justify-center gap-2"
-                    >
-                      <AlertTriangle className="w-4 h-4 text-white" />
-                      <span>MARK AS SUSPICIOUS</span>
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                /* Immediate Educational Feedback Panel */
-                <div className={`p-6 border-t ${isCurrentCorrect ? 'bg-emerald-950/40 border-emerald-500/40' : 'bg-rose-950/40 border-rose-500/40'} space-y-4 animate-fadeIn`}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div className="flex items-center gap-3">
-                      {isCurrentCorrect ? (
-                        <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-bold">
-                          ✓
-                        </div>
-                      ) : (
-                        <div className="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center justify-center font-bold">
-                          ✕
-                        </div>
-                      )}
-                      <div>
-                        <h4 className="text-base font-display font-bold text-white">
-                          {isCurrentCorrect ? 'EXCELLENT DETECTION! Correct Answer.' : 'INCORRECT EVALUATION! Threat Misidentified.'}
-                        </h4>
-                        <p className="text-xs text-slate-300">
-                          {currentScenario.isPhishing ? 'This was a deceptive PHISHING email.' : 'This was a LEGITIMATE transactional notification.'}
-                        </p>
+                ) : (
+                  /* Feedback Card */
+                  <div className={`p-4 rounded-xl border space-y-2.5 animate-fadeIn ${
+                    isCurrentCorrect
+                      ? 'bg-emerald-50/90 border-emerald-500/30 text-[#0C0C0C]'
+                      : 'bg-rose-50/90 border-rose-500/30 text-[#0C0C0C]'
+                  }`}>
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2 font-display font-bold text-sm">
+                        {isCurrentCorrect ? (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                        ) : (
+                          <AlertTriangle className="w-4 h-4 text-[#DC2626]" />
+                        )}
+                        <span className={isCurrentCorrect ? 'text-emerald-700 font-bold' : 'text-[#DC2626] font-bold'}>
+                          {isCurrentCorrect ? 'CORRECT CALL!' : 'INCORRECT CALL.'}
+                        </span>
                       </div>
+
+                      <button
+                        onClick={handleNext}
+                        className="px-3.5 py-1.5 rounded-md bg-[#FF5500] hover:bg-[#FF661A] text-white font-bold font-mono text-xs flex items-center gap-1.5 cursor-pointer shadow-xs"
+                      >
+                        <span>{currentIndex + 1 < phishingScenarios.length ? 'Next Email' : 'View Results'}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </button>
                     </div>
 
-                    <button
-                      onClick={handleNext}
-                      onMouseEnter={() => playSound('hover')}
-                      className="px-5 py-2.5 rounded-xl bg-cyan-500 text-slate-950 font-mono font-bold text-xs hover:bg-cyan-400 transition-colors flex items-center justify-center gap-2 self-end sm:self-center shadow-neon-cyan"
-                    >
-                      <span>NEXT SCENARIO</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </button>
+                    <p className="text-xs text-[#0C0C0C] font-sans leading-relaxed">
+                      {currentScenario.explanation}
+                    </p>
+
+                    {currentScenario.redFlags.length > 0 && (
+                      <div className="pt-2 border-t border-black/10 text-xs font-mono text-[#555550]">
+                        <strong className="text-[#0C0C0C]">Key Indicators: </strong>
+                        {currentScenario.redFlags.join(', ')}
+                      </div>
+                    )}
                   </div>
+                )}
+              </div>
 
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans bg-slate-900/60 p-3.5 rounded-xl border border-slate-800">
-                    {currentScenario.explanation}
-                  </p>
-
-                  {/* Red Flags or Safe Clues Breakdown */}
-                  {currentScenario.redFlags.length > 0 && (
-                    <div>
-                      <div className="text-xs font-mono text-rose-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <AlertTriangle className="w-3.5 h-3.5" /> Identified Threat Indicators (Red Flags):
-                      </div>
-                      <div className="space-y-1.5">
-                        {currentScenario.redFlags.map((flag, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-rose-200/90">
-                            <span className="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 shrink-0" />
-                            <span>{flag}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  {currentScenario.safeClues.length > 0 && (
-                    <div>
-                      <div className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                        <ShieldCheck className="w-3.5 h-3.5" /> Legitimate Authentication Indicators:
-                      </div>
-                      <div className="space-y-1.5">
-                        {currentScenario.safeClues.map((clue, idx) => (
-                          <div key={idx} className="flex items-start gap-2 text-xs text-emerald-200/90">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0" />
-                            <span>{clue}</span>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
             </div>
           </div>
         ) : (
-          /* Quiz Completion Score Card */
-          <div className="p-8 sm:p-10 rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 glass-panel shadow-2xl text-center space-y-6 animate-fadeIn">
-            <div className="w-20 h-20 mx-auto rounded-3xl bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 flex items-center justify-center shadow-neon-cyan">
-              <Shield className="w-10 h-10" />
+          /* Quiz Completed Screen */
+          <div className="rounded-2xl bg-[#E8E6DF] border border-black/10 p-8 sm:p-12 text-center space-y-6 shadow-sm">
+            <div className="w-16 h-16 rounded-2xl bg-[#FFFFFF] border border-black/10 flex items-center justify-center mx-auto shadow-xs">
+              <Award className="w-8 h-8 text-[#FF5500]" />
             </div>
 
-            <div>
-              <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-widest">
-                SIMULATION COMPLETE
+            <div className="space-y-2">
+              <span className="text-xs font-mono text-[#FF5500] font-bold uppercase tracking-wider">
+                SIMULATION DRILL COMPLETED
               </span>
-              <h3 className="text-3xl font-display font-extrabold text-white mt-1">
-                Your Detection Accuracy: {score} / {phishingScenarios.length} ({Math.round((score / phishingScenarios.length) * 100)}%)
+              <h3 className="text-2xl sm:text-3xl font-display font-black text-[#0C0C0C]">
+                Your Accuracy Score: {score} of {phishingScenarios.length} ({scorePercentage}%)
               </h3>
-              <p className="text-slate-300 text-sm max-w-md mx-auto mt-2">
-                {score === phishingScenarios.length
-                  ? 'Flawless Instincts! You demonstrated 100% precision in distinguishing sophisticated social engineering tactics.'
-                  : score >= 3
-                  ? 'Strong Threat Awareness! You recognized key deception techniques and avoided critical traps.'
-                  : 'Good Practice! Review sender headers and urgent language cues to sharpen your human firewall.'}
+              <p className="text-sm text-[#555550] max-w-md mx-auto font-sans">
+                {scorePercentage >= 80 
+                  ? 'Outstanding vigilance! You spotted high-urgency decoys, mismatched domains, and credential harvesters.'
+                  : 'Good effort! Review the red flags above to refine your instincts against subtle spear-phishing.'}
               </p>
             </div>
 
-            <div className="flex items-center justify-center gap-4 pt-2">
+            <div className="pt-2">
               <button
                 onClick={handleReset}
-                onMouseEnter={() => playSound('hover')}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-bold font-mono text-xs shadow-neon-cyan hover:brightness-110 transition-all flex items-center gap-2"
+                className="btn-tactile btn-accent px-6 py-2.5 text-xs font-mono font-bold inline-flex items-center gap-2"
               >
                 <RotateCcw className="w-4 h-4" />
-                <span>RETAKE SIMULATION</span>
+                <span>Restart Phishing Quiz</span>
               </button>
-
-              <a
-                href="#checker"
-                onClick={() => playSound('click')}
-                className="px-6 py-3 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-white font-semibold text-xs transition-all"
-              >
-                Take Security Score Checkup
-              </a>
             </div>
           </div>
         )}
+
       </div>
     </section>
   );
 };
+

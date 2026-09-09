@@ -13,7 +13,7 @@ export const DigitalDefenseCenter: React.FC = () => {
       href: '#threat-analyzer',
       icon: Globe,
       color: 'cyan',
-      borderGlow: 'hover:border-cyan-400 shadow-[0_0_20px_rgba(0,240,255,0.15)]',
+      borderGlow: 'hover:border-blue-400 shadow-[0_0_20px_rgba(0,240,255,0.15)]',
       badge: 'URL HEURISTICS'
     },
     {
@@ -60,7 +60,7 @@ export const DigitalDefenseCenter: React.FC = () => {
   };
 
   return (
-    <section id="command-center" className="relative py-20 bg-cyber-dark/80 cyber-grid-bg border-t border-cyan-500/20">
+    <section id="command-center" className="relative py-20 bg-cyber-dark/80 cyber-grid-bg border-t border-blue-500/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         <SectionHeader
           badge="COMMAND HUB"
@@ -85,7 +85,7 @@ export const DigitalDefenseCenter: React.FC = () => {
                 className={`p-6 rounded-2xl bg-cyber-navy/90 border border-slate-700/80 transition-all hover:scale-[1.03] flex flex-col justify-between space-y-4 glass-panel group ${hub.borderGlow}`}
               >
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-white group-hover:text-cyan-300 transition-colors shadow-inner">
+                  <div className="w-12 h-12 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center text-white group-hover:text-blue-300 transition-colors shadow-inner">
                     <Icon className="w-6 h-6" />
                   </div>
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-black/40 border border-slate-700 text-slate-300 uppercase tracking-wider">
@@ -94,7 +94,7 @@ export const DigitalDefenseCenter: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5 flex-1">
-                  <h4 className="text-lg font-display font-bold text-white group-hover:text-cyan-300 transition-colors">
+                  <h4 className="text-lg font-display font-bold text-white group-hover:text-blue-300 transition-colors">
                     {hub.title}
                   </h4>
                   <div className="text-xs font-mono font-semibold text-slate-400">
@@ -105,7 +105,7 @@ export const DigitalDefenseCenter: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono font-bold text-cyan-400 group-hover:text-cyan-300">
+                <div className="pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-mono font-bold text-blue-400 group-hover:text-blue-300">
                   <span>Launch Tool</span>
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
                 </div>

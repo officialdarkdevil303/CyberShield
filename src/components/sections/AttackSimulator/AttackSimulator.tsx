@@ -1,16 +1,14 @@
 import React, { useState } from 'react';
 import { 
   ShieldAlert, Target, LogIn, Key, Skull, ShieldCheck, 
-  ArrowRight, Play, RefreshCw, AlertTriangle, CheckCircle2, ChevronRight, Activity, Terminal
+  ArrowRight, RefreshCw, AlertTriangle, CheckCircle2, ChevronRight, Activity, Terminal
 } from 'lucide-react';
-import { SectionHeader } from '../../common/SectionHeader';
 import { ATTACK_SIMULATIONS, AttackSimulation, AttackStage } from '../../../data/attackSimulatorData';
 import { playSound } from '../../../utils/audio';
 
 export const AttackSimulator: React.FC = () => {
   const [selectedAttackId, setSelectedAttackId] = useState<string>('phishing');
   const [activeStageIndex, setActiveStageIndex] = useState<number>(0);
-  const [isPlayingAuto, setIsPlayingAuto] = useState<boolean>(false);
 
   const currentAttack: AttackSimulation = ATTACK_SIMULATIONS.find(a => a.id === selectedAttackId) || ATTACK_SIMULATIONS[0];
   const currentStage: AttackStage = currentAttack.stages[activeStageIndex] || currentAttack.stages[0];
@@ -19,13 +17,11 @@ export const AttackSimulator: React.FC = () => {
     playSound('click');
     setSelectedAttackId(id);
     setActiveStageIndex(0);
-    setIsPlayingAuto(false);
   };
 
   const handleSelectStage = (idx: number) => {
     playSound('pop');
     setActiveStageIndex(idx);
-    setIsPlayingAuto(false);
   };
 
   const getStageIcon = (name: AttackStage['name']) => {
@@ -45,17 +41,26 @@ export const AttackSimulator: React.FC = () => {
   };
 
   return (
-    <section id="attack-simulator" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-rose-500/20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-        <SectionHeader
-          badge="SAFE VISUAL SIMULATION"
-          title="ENTER THE ATTACK SIMULATOR"
-          subtitle="Explore the step-by-step progression of common cyber attacks. Inspect attacker objectives, technical vectors, warning signs, and defensive countermeasures at every stage."
-          glowColor="rose"
-        />
+    <section id="attack-simulator" className="editorial-light-section relative py-24 sm:py-32 border-b border-black/10">
+      <div className="max-w-[1487px] mx-auto px-4 sm:px-8 space-y-12">
+        
+        {/* Editorial Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-black/10">
+          <div>
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#FF5500] font-bold mb-2">
+              <span>07 // INTERACTIVE LABORATORY</span>
+            </div>
+            <h2 className="headline-editorial headline-section text-[#0C0C0C]">
+              ATTACK DRILLS & SIMULATOR
+            </h2>
+          </div>
+          <p className="text-sm sm:text-base font-sans text-[#555550] max-w-lg leading-relaxed">
+            Live interactive attack laboratory. Step through each phase of real-world intrusion scenarios to inspect attacker mechanics and verify defensive protocols.
+          </p>
+        </div>
 
         {/* Attack Vector Selectors */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 p-2 rounded-2xl bg-slate-950/80 border border-slate-800 backdrop-blur-md">
+        <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-[#E8E6DF] border border-black/10 shadow-xs">
           {ATTACK_SIMULATIONS.map((atk) => {
             const isSelected = atk.id === selectedAttackId;
 
@@ -63,13 +68,13 @@ export const AttackSimulator: React.FC = () => {
               <button
                 key={atk.id}
                 onClick={() => handleSelectAttack(atk.id)}
-                className={`px-4 py-2.5 rounded-xl font-mono text-xs font-bold transition-all flex items-center gap-2 border ${
+                className={`px-4 py-2 rounded-xl font-mono text-xs transition-all flex items-center gap-2.5 border cursor-pointer ${
                   isSelected
-                    ? 'bg-rose-500/20 text-rose-300 border-rose-500/60 shadow-neon-rose scale-105'
-                    : 'bg-cyber-navy/50 text-slate-400 border-slate-800 hover:border-rose-500/40 hover:text-white'
+                    ? 'bg-[#FF5500] text-white border-[#FF661A] font-bold shadow-accent-glow'
+                    : 'bg-[#FFFFFF] text-[#555550] border-black/10 hover:border-black/25 hover:text-[#0C0C0C]'
                 }`}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-rose-400" />
+                <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white' : 'bg-[#9A9A95]'}`} />
                 <span>{atk.name}</span>
               </button>
             );
@@ -77,32 +82,33 @@ export const AttackSimulator: React.FC = () => {
         </div>
 
         {/* Main Simulation Arena */}
-        <div className="rounded-2xl bg-cyber-navy/95 border border-rose-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-8 animate-fadeIn">
+        <div className="rounded-2xl bg-[#E8E6DF] border border-black/10 p-6 sm:p-10 space-y-8 shadow-sm animate-fadeIn">
+          
           {/* Header Banner */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-rose-500/20 pb-6">
-            <div className="space-y-1">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 uppercase">
-                  SIMULATION ACTIVE
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/10 pb-6">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2.5">
+                <span className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-[#FF5500]/10 text-[#FF5500] border border-[#FF5500]/30 uppercase">
+                  SIMULATION DRILL ACTIVE
                 </span>
-                <span className="text-xs font-mono text-slate-400">{currentAttack.category}</span>
+                <span className="text-xs font-mono text-[#555550]">{currentAttack.category}</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-display font-extrabold text-white">
+              <h3 className="text-2xl sm:text-3xl font-display font-black text-[#0C0C0C]">
                 {currentAttack.name}
               </h3>
-              <p className="text-xs sm:text-sm text-slate-300 font-sans max-w-2xl">
+              <p className="text-sm text-[#555550] font-sans max-w-2xl leading-relaxed">
                 {currentAttack.summary}
               </p>
             </div>
 
-            <div className="p-3 rounded-xl bg-slate-950/70 border border-slate-800 text-right shrink-0">
-              <div className="text-[10px] font-mono text-slate-400 uppercase">DEFENSE COMPLEXITY</div>
-              <div className="text-sm font-mono font-bold text-rose-400">{currentAttack.difficultyToDefend}</div>
+            <div className="p-4 rounded-xl bg-[#FFFFFF] border border-black/10 text-right shrink-0 shadow-xs">
+              <div className="text-[10px] font-mono text-[#555550] uppercase font-semibold">DEFENSE COMPLEXITY</div>
+              <div className="text-sm font-mono font-bold text-[#FF5500] mt-0.5">{currentAttack.difficultyToDefend}</div>
             </div>
           </div>
 
-          {/* 5-Stage Interactive Cyber Flow Bar */}
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5 relative">
+          {/* 5-Stage Step Flow Bar */}
+          <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
             {currentAttack.stages.map((stage, idx) => {
               const Icon = getStageIcon(stage.name);
               const isActive = activeStageIndex === idx;
@@ -112,25 +118,25 @@ export const AttackSimulator: React.FC = () => {
                 <button
                   key={stage.id}
                   onClick={() => handleSelectStage(idx)}
-                  className={`p-3.5 rounded-xl border text-left transition-all flex flex-col justify-between gap-2 relative ${
+                  className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between gap-3 cursor-pointer ${
                     isActive
-                      ? 'bg-rose-950/40 border-rose-400 text-white shadow-neon-rose scale-[1.03]'
+                      ? 'bg-[#0C0C0C] border-[#FF5500] text-[#F2F0EA] shadow-depth-2'
                       : isPast
-                      ? 'bg-slate-900/90 border-slate-700 text-slate-300'
-                      : 'bg-slate-950/60 border-slate-800 text-slate-500 hover:border-rose-500/30'
+                      ? 'bg-[#FFFFFF] border-black/10 text-[#0C0C0C]'
+                      : 'bg-[#FFFFFF]/70 border-black/10 text-[#767670] hover:border-black/25'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-mono font-bold text-rose-400">
+                    <span className={`text-[10px] font-mono font-bold ${isActive ? 'text-[#FF5500]' : 'text-[#555550]'}`}>
                       0{idx + 1}
                     </span>
-                    <Icon className={`w-4 h-4 ${isActive ? 'text-rose-400 animate-pulse' : 'text-slate-500'}`} />
+                    <Icon className={`w-4 h-4 ${isActive ? 'text-[#FF5500]' : 'text-[#555550]'}`} />
                   </div>
                   <div>
-                    <div className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
+                    <div className="text-[10px] font-mono uppercase tracking-wider text-[#555550]">
                       {stage.name}
                     </div>
-                    <div className="text-xs font-display font-bold text-white truncate">
+                    <div className={`text-xs sm:text-sm font-display font-extrabold truncate mt-0.5 ${isActive ? 'text-[#F2F0EA]' : 'text-[#0C0C0C]'}`}>
                       {stage.title}
                     </div>
                   </div>
@@ -139,94 +145,94 @@ export const AttackSimulator: React.FC = () => {
             })}
           </div>
 
-          {/* Stage Detail Inspector Card */}
-          <div className="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800 pb-4">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/40">
-                  {React.createElement(getStageIcon(currentStage.name), { className: 'w-5 h-5' })}
+          {/* Active Stage Detailed Breakdown */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start pt-2">
+            
+            {/* Left: Tactical Breakdown & Adversary Vector */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="p-6 rounded-xl bg-[#FFFFFF] border border-black/10 space-y-3 shadow-xs">
+                <div className="text-[10px] font-mono text-[#FF5500] uppercase tracking-widest font-bold">
+                  STAGE 0{activeStageIndex + 1} &bull; {currentStage.name}
                 </div>
-                <div>
-                  <span className="text-[10px] font-mono text-rose-400 font-bold uppercase">
-                    STAGE {activeStageIndex + 1}: {currentStage.name}
-                  </span>
-                  <h4 className="text-lg sm:text-xl font-display font-bold text-white">
-                    {currentStage.title}
-                  </h4>
-                </div>
+                <h4 className="text-xl font-display font-bold text-[#0C0C0C]">
+                  {currentStage.title}
+                </h4>
+                <p className="text-sm font-sans text-[#555550] leading-relaxed">
+                  {currentStage.description}
+                </p>
               </div>
 
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => {
-                    playSound('pop');
-                    setActiveStageIndex((prev) => (prev > 0 ? prev - 1 : currentAttack.stages.length - 1));
-                  }}
-                  className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-slate-300 border border-slate-700"
-                >
-                  &larr; Prev Stage
-                </button>
-                <button
-                  onClick={() => {
-                    playSound('pop');
-                    setActiveStageIndex((prev) => (prev + 1) % currentAttack.stages.length);
-                  }}
-                  className="px-3 py-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-xs font-mono text-rose-300 border border-rose-500/40 font-bold"
-                >
-                  Next Stage &rarr;
-                </button>
+              {/* Red Flags / Warning Signs */}
+              <div className="p-6 rounded-xl bg-[#FFFFFF] border border-amber-500/30 space-y-3 shadow-xs">
+                <div className="text-[10px] font-mono text-amber-800 uppercase tracking-widest font-bold flex items-center gap-1.5">
+                  <AlertTriangle className="w-3.5 h-3.5 text-amber-600" />
+                  <span>WARNING SIGNS & INDICATORS OF COMPROMISE</span>
+                </div>
+                <ul className="space-y-2 text-xs font-sans text-[#0C0C0C]">
+                  {currentStage.warningSigns.map((sign, i) => (
+                    <li key={i} className="flex items-start gap-2">
+                      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mt-1 shrink-0" />
+                      <span>{sign}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
-            {/* Narrative & Technical Details Grid */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 text-xs sm:text-sm">
-              <div className="space-y-4">
-                <div>
-                  <span className="text-[11px] font-mono text-slate-400 font-bold uppercase tracking-wider block mb-1">
-                    What Happens at this Stage:
-                  </span>
-                  <p className="text-slate-200 font-sans leading-relaxed">
-                    {currentStage.description}
-                  </p>
+            {/* Right: Defense Protocol & Actionable Countermeasure */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="p-6 rounded-xl bg-[#FFFFFF] border border-emerald-600/30 space-y-4 shadow-xs">
+                <div className="text-[10px] font-mono text-emerald-700 uppercase tracking-widest font-bold flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600" />
+                  <span>VERIFIED DEFENSE COUNTERMEASURE</span>
                 </div>
+                <p className="text-sm font-sans text-[#0C0C0C] leading-relaxed font-medium">
+                  {currentStage.countermeasure}
+                </p>
 
-                <div className="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800 font-mono text-xs space-y-1">
-                  <div className="flex items-center gap-1.5 text-cyan-400 font-bold">
-                    <Terminal className="w-3.5 h-3.5" /> Technical Mechanism:
-                  </div>
-                  <p className="text-slate-300 leading-relaxed font-sans">
-                    {currentStage.technicalMechanism}
-                  </p>
+                <div className="pt-2 border-t border-black/10 flex items-center justify-between">
+                  <span className="text-xs font-mono text-[#555550]">
+                    {activeStageIndex < currentAttack.stages.length - 1
+                      ? `Step ${activeStageIndex + 1} of ${currentAttack.stages.length}`
+                      : 'Drill Completed'}
+                  </span>
+                  {activeStageIndex < currentAttack.stages.length - 1 ? (
+                    <button
+                      onClick={() => handleSelectStage(activeStageIndex + 1)}
+                      className="btn-tactile btn-accent px-4 py-2 text-xs font-mono font-bold"
+                    >
+                      <span>Next Stage</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => handleSelectStage(0)}
+                      className="btn-tactile bg-[#0C0C0C] hover:bg-[#20201E] text-[#F2F0EA] border border-black/10 px-4 py-2 text-xs font-mono font-bold"
+                    >
+                      <RefreshCw className="w-3.5 h-3.5 text-[#22C55E]" />
+                      <span>Restart Drill</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
-              <div className="space-y-4">
-                <div className="p-4 rounded-xl bg-amber-950/20 border border-amber-500/30 space-y-2">
-                  <div className="flex items-center gap-1.5 text-amber-400 font-mono font-bold text-xs uppercase">
-                    <AlertTriangle className="w-4 h-4" /> Warning Signs to Spot:
-                  </div>
-                  <ul className="space-y-1.5 text-xs text-slate-300 font-sans">
-                    {currentStage.warningSigns.map((sign, sIdx) => (
-                      <li key={sIdx} className="flex items-start gap-2">
-                        <span className="text-amber-400 font-mono">&bull;</span>
-                        <span>{sign}</span>
-                      </li>
-                    ))}
-                  </ul>
+              {/* Technical Indicator Metadata */}
+              <div className="p-4 rounded-xl bg-[#FFFFFF] border border-black/10 space-y-2 text-xs font-mono text-[#555550] shadow-xs">
+                <div className="flex justify-between">
+                  <span>Adversary Tactic:</span>
+                  <span className="text-[#0C0C0C] font-semibold">{currentStage.name}</span>
                 </div>
-
-                <div className="p-4 rounded-xl bg-emerald-950/25 border border-emerald-500/30 space-y-2">
-                  <div className="flex items-center gap-1.5 text-emerald-400 font-mono font-bold text-xs uppercase">
-                    <ShieldCheck className="w-4 h-4" /> Defensive Countermeasure:
-                  </div>
-                  <p className="text-xs text-emerald-200 font-sans leading-relaxed">
-                    {currentStage.countermeasure}
-                  </p>
+                <div className="flex justify-between">
+                  <span>MITRE Technique:</span>
+                  <span className="text-[#FF5500] font-semibold">T1566.002</span>
                 </div>
               </div>
             </div>
+
           </div>
+
         </div>
+
       </div>
     </section>
   );

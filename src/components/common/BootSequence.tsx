@@ -54,11 +54,11 @@ export const BootSequence: React.FC = () => {
         isFadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
       }`}
     >
-      <div className="max-w-sm w-full mx-4 p-6 rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 shadow-2xl glass-panel text-center font-mono space-y-4">
-        <div className="flex items-center justify-center gap-2 text-cyan-400">
+      <div className="max-w-sm w-full mx-4 p-6 rounded-2xl bg-slate-900/95 border border-white/[0.08] shadow-2xl glass-panel text-center font-mono space-y-4">
+        <div className="flex items-center justify-center gap-2 text-blue-400">
           <Shield className="w-6 h-6 animate-pulse" />
           <span className="font-display font-extrabold text-lg tracking-wider text-white">
-            Cyber<span className="text-cyan-400">Shield</span>
+            Cyber<span className="text-blue-400">Shield</span>
           </span>
         </div>
 
@@ -113,7 +113,7 @@ export const BootSequence: React.FC = () => {
         </div>
 
         {bootStep >= 5 && (
-          <div className="pt-2 text-xs font-bold text-cyan-300 animate-fadeIn">
+          <div className="pt-2 text-xs font-bold text-blue-300 animate-fadeIn">
             SYSTEM READY &bull; CLICK TO ENTER
           </div>
         )}

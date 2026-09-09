@@ -67,7 +67,7 @@ export const SecurityConstellation: React.FC = () => {
             }}
           >
             {/* Background Cosmic Glow & Nebulae */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-purple-950/40 via-cyber-void to-cyan-950/40 pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-tr from-purple-950/40 via-cyber-void to-blue-950/40 pointer-events-none" />
             <div className="absolute w-96 h-96 rounded-full bg-purple-600/10 blur-3xl pointer-events-none" />
 
             {/* SVG Connecting Constellation Laser Lines */}
@@ -86,12 +86,12 @@ export const SecurityConstellation: React.FC = () => {
                       y1={`${node.y}%`}
                       x2={`${target.x}%`}
                       y2={`${target.y}%`}
-                      stroke={isLinkedToActive ? '#00f0ff' : '#334155'}
+                      stroke={isLinkedToActive ? '#38bdf8' : '#334155'}
                       strokeWidth={isLinkedToActive ? 2.5 : 1}
                       strokeDasharray={isLinkedToActive ? 'none' : '4 4'}
                       className="transition-all duration-500"
                       style={{
-                        filter: isLinkedToActive ? 'drop-shadow(0 0 6px #00f0ff)' : 'none',
+                        filter: isLinkedToActive ? 'drop-shadow(0 0 6px rgba(56,189,248,0.6))' : 'none',
                       }}
                     />
                   );
@@ -110,8 +110,8 @@ export const SecurityConstellation: React.FC = () => {
                     onClick={() => handleSelectNode(node.id)}
                     className={`absolute p-2 sm:p-2.5 rounded-xl border text-[10px] sm:text-xs font-mono font-bold transition-all duration-300 transform -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 shadow-xl ${
                       isSelected
-                        ? 'bg-gradient-to-r from-purple-600 to-cyan-600 text-white border-cyan-300 shadow-[0_0_25px_rgba(0,240,255,0.6)] scale-125 z-30 ring-2 ring-cyan-300 translate-y-[-6px]'
-                        : 'bg-slate-950/90 border-slate-700 text-slate-300 hover:border-purple-400 hover:scale-110 z-10'
+                        ? 'bg-gradient-to-r from-indigo-600 to-sky-600 text-white border-blue-300 shadow-[0_0_20px_rgba(14,165,233,0.5)] scale-125 z-30 ring-2 ring-sky-300 translate-y-[-6px]'
+                        : 'bg-slate-950/90 border-slate-700 text-slate-300 hover:border-indigo-400 hover:scale-110 z-10'
                     }`}
                     style={{
                       left: `${node.x}%`,
@@ -119,7 +119,7 @@ export const SecurityConstellation: React.FC = () => {
                       transform: isSelected ? 'translate(-50%, -50%) translateZ(20px)' : 'translate(-50%, -50%)',
                     }}
                   >
-                    <Star className={`w-3.5 h-3.5 ${isSelected ? 'text-cyan-200 fill-cyan-200 animate-spin' : 'text-purple-400'}`} style={{ animationDuration: '6s' }} />
+                    <Star className={`w-3.5 h-3.5 ${isSelected ? 'text-blue-200 fill-cyan-200 animate-spin' : 'text-purple-400'}`} style={{ animationDuration: '6s' }} />
                     <span className="truncate">{node.name}</span>
                   </button>
                 );
@@ -155,7 +155,7 @@ export const SecurityConstellation: React.FC = () => {
                 </div>
 
                 <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-                  <span className="text-[11px] font-mono text-cyan-300 font-bold uppercase block">
+                  <span className="text-[11px] font-mono text-blue-300 font-bold uppercase block">
                     Layer Defense Role:
                   </span>
                   <p className="text-slate-200 leading-relaxed font-sans">

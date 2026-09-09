@@ -249,7 +249,7 @@ export const industryCostsData: IndustryCostItem[] = [
     costDisplay: '$4.66M',
     riskRating: 'HIGH',
     primaryThreat: 'Supply-chain dependency poisoning, source code leakage, and IAM role escalation',
-    color: '#00f0ff'
+    color: '#38bdf8'
   },
   {
     sector: 'Energy & Critical Infrastructure',
@@ -300,7 +300,7 @@ export const attackVectorsData: AttackVectorItem[] = [
     avgBreachCost: '$4.41M',
     meanTimeToIdentifyDays: 251,
     description: 'Publicly exposed S3 buckets, overly permissive IAM wildcards, and unrotated developer access keys.',
-    color: '#00f0ff'
+    color: '#38bdf8'
   },
   {
     name: 'Known Software Vulnerabilities (CVE Exploits)',

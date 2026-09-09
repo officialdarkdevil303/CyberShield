@@ -189,19 +189,19 @@ export const DecisionScenarios: React.FC = () => {
               </p>
 
               <div className="p-3 rounded-lg bg-black/40 border border-white/10 text-xs font-sans text-slate-300">
-                <strong className="text-cyan-300 font-mono">Immediate Risk: </strong>
+                <strong className="text-blue-300 font-mono">Immediate Risk: </strong>
                 {chosenOption.immediateRisk}
               </div>
 
-              <div className="p-3 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-xs font-sans text-cyan-200 flex items-start gap-2">
-                <Lightbulb className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+              <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 text-xs font-sans text-blue-200 flex items-start gap-2">
+                <Lightbulb className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
                 <span>{scenario.expertRule}</span>
               </div>
 
               <div className="flex justify-end pt-2">
                 <button
                   onClick={handleNextScenario}
-                  className="px-6 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold font-mono text-xs shadow-neon-cyan flex items-center gap-2 transition-all"
+                  className="px-6 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-400 hover:to-blue-500 text-slate-950 font-bold font-mono text-xs shadow-neon-blue flex items-center gap-2 transition-all"
                 >
                   <span>Next Crisis Drill &rarr;</span>
                 </button>

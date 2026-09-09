@@ -26,16 +26,16 @@ export const PrivacyNoticeCard: React.FC = () => {
   ];
 
   return (
-    <div className="rounded-2xl bg-cyber-navy/70 border border-slate-700/60 p-6 sm:p-8 glass-panel space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-700/60 pb-4">
+    <div className="rounded-xl bg-cyber-card border border-cyber-border p-6 sm:p-7 shadow-sec-card space-y-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyber-border pb-4">
         <div className="flex items-center gap-2.5">
-          <ShieldCheck className="w-5 h-5 text-emerald-400" />
-          <h4 className="text-base sm:text-lg font-display font-bold text-white">
+          <ShieldCheck className="w-5 h-5 text-sec-green" />
+          <h4 className="text-sm sm:text-base font-display font-extrabold text-cyber-light">
             YOUR DATA, YOUR CONTROL
           </h4>
         </div>
-        <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+        <span className="text-xs font-mono text-sec-green flex items-center gap-1.5 font-semibold">
+          <span className="w-1.5 h-1.5 rounded-full bg-sec-green" />
           Privacy-First Architecture
         </span>
       </div>
@@ -44,16 +44,16 @@ export const PrivacyNoticeCard: React.FC = () => {
         {privacyPillars.map((p, idx) => {
           const Icon = p.icon;
           return (
-            <div key={idx} className="p-4 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2">
+            <div key={idx} className="p-4 rounded-lg bg-cyber-surface border border-cyber-border space-y-2">
               <div className="flex items-center gap-2">
-                <div className="p-1.5 rounded-lg bg-cyan-500/10 border border-cyan-500/30 text-cyan-400">
+                <div className="p-1.5 rounded-md bg-sec-blue/10 border border-sec-blue/20 text-sec-blue">
                   <Icon className="w-4 h-4" />
                 </div>
-                <h5 className="text-xs font-display font-bold text-white">
+                <h5 className="text-xs font-display font-bold text-cyber-light">
                   {p.title}
                 </h5>
               </div>
-              <p className="text-xs text-slate-400 font-sans leading-relaxed">
+              <p className="text-xs text-cyber-muted font-sans leading-relaxed">
                 {p.desc}
               </p>
             </div>
@@ -63,3 +63,4 @@ export const PrivacyNoticeCard: React.FC = () => {
     </div>
   );
 };
+

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MessageSquareText, Search, Clipboard, ArrowRight, ShieldCheck, AlertTriangle, Sparkles, Shield, Lock } from 'lucide-react';
+import { MessageSquareText, Clipboard, ArrowRight, AlertTriangle, Lock } from 'lucide-react';
 import { playSound } from '../../../utils/audio';
 
 interface MessageScannerProps {
@@ -44,7 +44,7 @@ export const MessageScanner: React.FC<MessageScannerProps> = ({
         setValidationError(null);
       }
     } catch {
-      // Clipboard permissions denied
+      // Clipboard permission denied
     }
   };
 
@@ -69,30 +69,32 @@ export const MessageScanner: React.FC<MessageScannerProps> = ({
   };
 
   return (
-    <div className="rounded-2xl bg-cyber-navy/95 border border-purple-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-6">
+    <div className="rounded-xl bg-cyber-card border border-cyber-border p-6 sm:p-7 space-y-6 shadow-sec-card">
+      
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-purple-500/20 pb-4">
-        <div className="flex items-center gap-2.5">
-          <MessageSquareText className="w-5 h-5 text-purple-400" />
-          <h3 className="text-lg sm:text-xl font-display font-bold text-white">
-            EMAIL, SMS & CHAT MESSAGE ANALYZER
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyber-border pb-4">
+        <div>
+          <h3 className="text-base sm:text-lg font-display font-extrabold text-cyber-light">
+            ANALYZE A MESSAGE
           </h3>
+          <p className="text-xs text-cyber-muted font-sans mt-0.5">
+            Detects: Psychological Urgency &bull; Credential Traps &bull; Financial Bait &bull; Social Engineering
+          </p>
         </div>
-        <span className="text-xs font-mono text-slate-400">
-          Detects: Urgency &bull; Credential Traps &bull; Financial Bait &bull; Social Engineering
+        <span className="text-[10px] font-mono text-cyber-muted bg-cyber-surface px-2 py-0.5 rounded border border-cyber-border font-bold">
+          NLP HEURISTIC MODEL
         </span>
       </div>
 
       {/* Privacy Notice Banner */}
-      <div className="p-3.5 rounded-xl bg-purple-950/30 border border-purple-500/30 flex items-start gap-3 text-xs text-purple-200">
-        <Lock className="w-4 h-4 text-purple-400 shrink-0 mt-0.5" />
+      <div className="p-3 rounded-lg bg-cyber-surface border border-cyber-border flex items-start gap-2.5 text-xs text-cyber-muted">
+        <Lock className="w-4 h-4 text-cyber-dim shrink-0 mt-0.5" />
         <div className="space-y-0.5 font-sans">
-          <strong className="text-white font-mono uppercase text-[11px] block">
-            Privacy First Notice:
+          <strong className="text-cyber-light font-mono uppercase text-[11px] block">
+            Privacy First Architecture:
           </strong>
-          <span>
-            Remove passwords, OTPs, banking information, personal addresses, or other sensitive information before submitting.
-            CyberShield performs in-memory analysis and never asks for or stores personal credentials.
+          <span className="text-cyber-muted">
+            Remove personal passwords or account numbers before submitting. Analysis executes 100% locally in your client browser memory.
           </span>
         </div>
       </div>
@@ -107,32 +109,32 @@ export const MessageScanner: React.FC<MessageScannerProps> = ({
               setMessageInput(e.target.value);
               if (validationError) setValidationError(null);
             }}
-            placeholder="Paste a suspicious SMS, email, WhatsApp message, DM, or other message here..."
+            placeholder="Paste a suspicious SMS, email body, WhatsApp alert, or direct message here..."
             disabled={isLoading}
-            className="w-full p-4 pr-24 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-purple-400 text-sm text-white placeholder-slate-400 focus:outline-none font-sans leading-relaxed resize-y shadow-inner"
+            className="w-full p-3.5 pr-24 rounded-lg bg-cyber-surface border border-cyber-border focus:border-sec-blue text-sm text-cyber-light placeholder-cyber-dim focus:outline-none font-sans leading-relaxed resize-y transition-all"
           />
 
           <button
             type="button"
             onClick={handlePaste}
             disabled={isLoading}
-            className="absolute right-3 top-3 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-mono border border-slate-600 flex items-center gap-1.5 transition-all"
+            className="absolute right-3 top-3 px-2.5 py-1 rounded bg-cyber-card hover:bg-cyber-surface text-cyber-muted hover:text-cyber-light text-xs font-mono border border-cyber-border flex items-center gap-1.5 transition-all cursor-pointer"
             title="Paste from Clipboard"
           >
-            <Clipboard className="w-3 h-3 text-purple-400" />
+            <Clipboard className="w-3 h-3 text-cyber-dim" />
             <span>Paste</span>
           </button>
         </div>
 
         {validationError && (
-          <div className="text-xs font-mono text-rose-400 flex items-center gap-1.5 pt-1 animate-fadeIn">
+          <div className="text-xs font-mono text-sec-red flex items-center gap-1.5 pt-1 animate-fadeIn">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
             <span>{validationError}</span>
           </div>
         )}
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-          <span className="text-xs font-mono text-slate-400">
+          <span className="text-xs font-mono text-cyber-dim">
             {messageInput.length} characters &bull; Heuristic token inspection
           </span>
 
@@ -140,18 +142,18 @@ export const MessageScanner: React.FC<MessageScannerProps> = ({
             type="submit"
             disabled={isLoading || !messageInput.trim()}
             onMouseEnter={() => playSound('hover')}
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 disabled:opacity-50 text-white font-bold font-mono text-xs shadow-neon-purple transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
+            className="w-full sm:w-auto px-6 py-3 rounded-lg bg-sec-blue hover:bg-blue-600 disabled:opacity-40 text-white font-mono font-bold text-xs tracking-wide transition-all flex items-center justify-center gap-2 cursor-pointer shadow-xs"
           >
-            <Sparkles className="w-4 h-4" />
             <span>ANALYZE MESSAGE</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </form>
 
-      {/* 1-Click Preset Test Scenarios */}
-      <div className="pt-2 border-t border-slate-800">
-        <span className="text-xs font-mono text-slate-400 font-bold uppercase tracking-wider block mb-2">
-          1-Click Preset Test Scenarios:
+      {/* Preset Test Scenarios */}
+      <div className="pt-2 border-t border-cyber-border">
+        <span className="text-[11px] font-mono text-cyber-dim font-bold uppercase tracking-wider block mb-2">
+          1-Click Preset Test Messages:
         </span>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {sampleMessages.map((s, idx) => (
@@ -165,19 +167,21 @@ export const MessageScanner: React.FC<MessageScannerProps> = ({
                 onAnalyze(s.text);
               }}
               disabled={isLoading}
-              className="p-3 rounded-lg bg-cyber-slate/40 hover:bg-purple-950/40 border border-slate-700 hover:border-purple-500/40 text-left transition-all group"
+              className="p-3 rounded-lg bg-cyber-surface hover:bg-cyber-card border border-cyber-border hover:border-sec-blue/40 text-left transition-all group cursor-pointer"
             >
-              <div className="text-xs font-bold text-white group-hover:text-purple-300 font-display flex items-center justify-between">
+              <div className="text-xs font-bold text-cyber-light group-hover:text-sec-blue font-display flex items-center justify-between">
                 <span>{s.label}</span>
-                <ArrowRight className="w-3 h-3 text-purple-400" />
+                <ArrowRight className="w-3 h-3 text-cyber-dim" />
               </div>
-              <p className="text-[11px] text-slate-400 line-clamp-1 mt-1 font-sans">
+              <p className="text-[11px] text-cyber-muted line-clamp-1 mt-1 font-sans">
                 {s.text}
               </p>
             </button>
           ))}
         </div>
       </div>
+
     </div>
   );
 };
+

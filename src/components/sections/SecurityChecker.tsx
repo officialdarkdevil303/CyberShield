@@ -28,7 +28,7 @@ export const SecurityChecker: React.FC = () => {
         particleCount: 80,
         spread: 70,
         origin: { y: 0.6 },
-        colors: ['#00f0ff', '#3b82f6', '#10b981', '#a855f7']
+        colors: ['#38bdf8', '#3b82f6', '#10b981', '#818cf8']
       });
     }
   };
@@ -95,7 +95,7 @@ export const SecurityChecker: React.FC = () => {
     }));
 
   return (
-    <section id="checker" className="relative py-24 bg-cyber-dark/80 border-t border-cyan-500/10">
+    <section id="checker" className="relative py-24 bg-cyber-dark/80 border-t border-blue-500/10">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <SectionHeader
           badge="Self-Audit Tool"
@@ -106,11 +106,11 @@ export const SecurityChecker: React.FC = () => {
 
         {!showResults ? (
           /* Question Form Card */
-          <div className="rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-6">
+          <div className="rounded-2xl bg-cyber-navy/95 border border-blue-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-6">
             {/* Progress Header */}
-            <div className="flex items-center justify-between border-b border-cyan-500/20 pb-4">
+            <div className="flex items-center justify-between border-b border-blue-500/20 pb-4">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/40">
                   {currentQ.category}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
@@ -125,7 +125,7 @@ export const SecurityChecker: React.FC = () => {
                     key={idx}
                     className={`w-2.5 h-2.5 rounded-full transition-all ${
                       idx === currentStep
-                        ? 'bg-cyan-400 w-6'
+                        ? 'bg-blue-400 w-6'
                         : idx < currentStep
                         ? 'bg-emerald-400'
                         : 'bg-slate-700'
@@ -152,10 +152,10 @@ export const SecurityChecker: React.FC = () => {
                   key={idx}
                   onClick={() => handleSelectOption(opt.points)}
                   onMouseEnter={() => playSound('hover')}
-                  className="w-full text-left p-4 rounded-xl bg-cyber-slate/40 border border-slate-700 hover:border-cyan-400 hover:bg-cyber-navy/90 text-slate-200 hover:text-white transition-all flex items-start justify-between group"
+                  className="w-full text-left p-4 rounded-xl bg-cyber-slate/40 border border-slate-700 hover:border-blue-400 hover:bg-cyber-navy/90 text-slate-200 hover:text-white transition-all flex items-start justify-between group"
                 >
                   <div className="space-y-1 pr-4">
-                    <div className="text-sm font-bold text-white group-hover:text-cyan-300 font-display">
+                    <div className="text-sm font-bold text-white group-hover:text-blue-300 font-display">
                       {opt.label}
                     </div>
                     <div className="text-xs text-slate-400 font-sans">
@@ -163,8 +163,8 @@ export const SecurityChecker: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className="w-6 h-6 rounded-full border border-slate-600 group-hover:border-cyan-400 group-hover:bg-cyan-500/20 flex items-center justify-center shrink-0 mt-1">
-                    <Check className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-cyan-400 transition-opacity" />
+                  <div className="w-6 h-6 rounded-full border border-slate-600 group-hover:border-blue-400 group-hover:bg-blue-500/20 flex items-center justify-center shrink-0 mt-1">
+                    <Check className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 text-blue-400 transition-opacity" />
                   </div>
                 </button>
               ))}
@@ -178,8 +178,8 @@ export const SecurityChecker: React.FC = () => {
           </div>
         ) : (
           /* Results Card with Dynamic Score Radial */
-          <div className="rounded-2xl bg-cyber-navy/95 border border-cyan-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-8 animate-fadeIn">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-cyan-500/20 pb-8">
+          <div className="rounded-2xl bg-cyber-navy/95 border border-blue-500/40 p-6 sm:p-8 glass-panel shadow-2xl space-y-8 animate-fadeIn">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center border-b border-blue-500/20 pb-8">
               {/* Left: Score Gauge */}
               <div className="md:col-span-5 flex flex-col items-center justify-center text-center">
                 <div className="relative w-44 h-44 flex items-center justify-center">
@@ -197,7 +197,7 @@ export const SecurityChecker: React.FC = () => {
                       cy="50"
                       r="40"
                       fill="transparent"
-                      stroke={score >= 75 ? '#10b981' : score >= 50 ? '#00f0ff' : '#ef4444'}
+                      stroke={score >= 75 ? '#10b981' : score >= 50 ? '#38bdf8' : '#ef4444'}
                       strokeWidth="8"
                       strokeDasharray="251.2"
                       strokeDashoffset={251.2 - (251.2 * score) / 100}
@@ -219,7 +219,7 @@ export const SecurityChecker: React.FC = () => {
                       rating?.color === 'emerald'
                         ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                         : rating?.color === 'cyan'
-                        ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                        ? 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
                         : rating?.color === 'amber'
                         ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
                         : 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
@@ -232,7 +232,7 @@ export const SecurityChecker: React.FC = () => {
 
               {/* Right: Evaluation Context */}
               <div className="md:col-span-7 space-y-3">
-                <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+                <div className="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider">
                   SECURITY ASSESSMENT SUMMARY
                 </div>
                 <h3 className="text-2xl font-display font-extrabold text-white">
@@ -246,7 +246,7 @@ export const SecurityChecker: React.FC = () => {
                   <button
                     onClick={handleReset}
                     onMouseEnter={() => playSound('hover')}
-                    className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400 text-slate-200 text-xs font-mono font-bold flex items-center gap-2 transition-colors"
+                    className="px-4 py-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-blue-400 text-slate-200 text-xs font-mono font-bold flex items-center gap-2 transition-colors"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>RE-AUDIT POSTURE</span>
@@ -255,7 +255,7 @@ export const SecurityChecker: React.FC = () => {
                   <a
                     href="#prevention"
                     onClick={() => playSound('click')}
-                    className="px-4 py-2 rounded-xl bg-cyan-500 text-slate-950 font-bold text-xs font-mono hover:bg-cyan-400 transition-colors flex items-center gap-2"
+                    className="px-4 py-2 rounded-xl bg-blue-500 text-slate-950 font-bold text-xs font-mono hover:bg-blue-400 transition-colors flex items-center gap-2"
                   >
                     <span>EXPLORE 9 DEFENSE PILLARS</span>
                     <ArrowRight className="w-3.5 h-3.5" />

@@ -142,7 +142,7 @@ export const TrustButVerify: React.FC = () => {
                 </p>
               </div>
 
-              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-sans text-cyan-300">
+              <div className="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 text-xs font-sans text-blue-300">
                 <strong className="font-mono text-white">Golden Defensive Rule: </strong>
                 {activeProtocol.goldenRule}
               </div>

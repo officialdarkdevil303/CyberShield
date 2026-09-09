@@ -76,12 +76,12 @@ export const ThreatDashboard: React.FC = () => {
           <div className="p-4 rounded-xl bg-cyber-navy/80 border border-slate-700/80 glass-panel">
             <div className="flex items-center justify-between text-xs font-mono text-slate-400">
               <span>ACTIVE RADAR NODES</span>
-              <Activity className="w-3.5 h-3.5 text-cyan-400" />
+              <Activity className="w-3.5 h-3.5 text-blue-400" />
             </div>
             <div className="text-2xl font-display font-bold text-white mt-1">
               1,420 / 1,420
             </div>
-            <span className="text-[11px] font-mono text-cyan-400">100% Sensor Mesh Online</span>
+            <span className="text-[11px] font-mono text-blue-400">100% Sensor Mesh Online</span>
           </div>
 
           <div className="p-4 rounded-xl bg-cyber-navy/80 border border-slate-700/80 glass-panel">
@@ -110,15 +110,15 @@ export const ThreatDashboard: React.FC = () => {
         {/* Main Dashboard: Threat Gauges (Left) + Live Log Feed (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Left: 6 Threat Progress Bars & Indicators */}
-          <div className="lg:col-span-6 space-y-4 rounded-2xl bg-cyber-navy/90 border border-cyan-500/30 p-6 glass-panel">
-            <div className="flex items-center justify-between border-b border-cyan-500/20 pb-3">
+          <div className="lg:col-span-6 space-y-4 rounded-2xl bg-cyber-navy/90 border border-blue-500/30 p-6 glass-panel">
+            <div className="flex items-center justify-between border-b border-blue-500/20 pb-3">
               <div className="flex items-center gap-2">
-                <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
+                <Radio className="w-4 h-4 text-blue-400 animate-pulse" />
                 <h4 className="text-sm font-mono font-bold text-white uppercase tracking-wider">
                   GLOBAL THREAT VECTOR INDEX
                 </h4>
               </div>
-              <span className="text-xs font-mono text-cyan-400">24H TELEMETRY</span>
+              <span className="text-xs font-mono text-blue-400">24H TELEMETRY</span>
             </div>
 
             <div className="space-y-4 pt-2">
@@ -134,7 +134,7 @@ export const ThreatDashboard: React.FC = () => {
                             ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
                             : item.level === 'HIGH'
                             ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                            : 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
+                            : 'bg-blue-500/20 text-blue-300 border border-blue-500/40'
                         }`}
                       >
                         {item.level}
@@ -152,7 +152,7 @@ export const ThreatDashboard: React.FC = () => {
                           ? 'bg-amber-500'
                           : item.color === 'purple'
                           ? 'bg-purple-500'
-                          : 'bg-cyan-500'
+                          : 'bg-blue-500'
                       }`}
                       style={{ width: `${item.percentage}%` }}
                     />
@@ -167,11 +167,11 @@ export const ThreatDashboard: React.FC = () => {
           </div>
 
           {/* Right: Simulated Live Event Stream */}
-          <div className="lg:col-span-6 rounded-2xl bg-cyber-navy/90 border border-cyan-500/30 p-6 glass-panel flex flex-col justify-between">
+          <div className="lg:col-span-6 rounded-2xl bg-cyber-navy/90 border border-blue-500/30 p-6 glass-panel flex flex-col justify-between">
             <div>
-              <div className="flex items-center justify-between border-b border-cyan-500/20 pb-3 mb-4">
+              <div className="flex items-center justify-between border-b border-blue-500/20 pb-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <Terminal className="w-4 h-4 text-cyan-400" />
+                  <Terminal className="w-4 h-4 text-blue-400" />
                   <h4 className="text-sm font-mono font-bold text-white uppercase tracking-wider">
                     LIVE INCIDENT INTERCEPTION LOGS
                   </h4>
@@ -187,7 +187,7 @@ export const ThreatDashboard: React.FC = () => {
                 {logs.map((log) => (
                   <div
                     key={log.id}
-                    className="p-2.5 rounded-lg bg-cyber-dark/80 border border-slate-800 flex items-center justify-between gap-2 hover:border-cyan-500/30 transition-colors"
+                    className="p-2.5 rounded-lg bg-cyber-dark/80 border border-slate-800 flex items-center justify-between gap-2 hover:border-blue-500/30 transition-colors"
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-slate-500 text-[10px]">{log.timestamp}</span>
@@ -197,7 +197,7 @@ export const ThreatDashboard: React.FC = () => {
                             ? 'bg-rose-500/20 text-rose-300'
                             : log.severity === 'HIGH'
                             ? 'bg-amber-500/20 text-amber-300'
-                            : 'bg-cyan-500/20 text-cyan-300'
+                            : 'bg-blue-500/20 text-blue-300'
                         }`}
                       >
                         {log.severity}

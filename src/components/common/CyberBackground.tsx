@@ -43,9 +43,10 @@ export const CyberBackground: React.FC = () => {
       : Math.min(Math.floor((width * height) / 16000), 85);
 
     const colors = [
-      'rgba(0, 240, 255,', // Cyan
-      'rgba(59, 130, 246,', // Blue
-      'rgba(168, 85, 247,', // Purple
+      'rgba(56, 189, 248,', // Luminous Azure (Sky 400)
+      'rgba(96, 165, 250,', // Royal Sapphire (Blue 400)
+      'rgba(129, 140, 248,', // Iris Indigo (Indigo 400)
+      'rgba(52, 211, 153,', // Mint Emerald (Emerald 400)
     ];
 
     for (let i = 0; i < particleCount; i++) {
@@ -54,11 +55,11 @@ export const CyberBackground: React.FC = () => {
         x: Math.random() * width,
         y: Math.random() * height,
         z,
-        vx: (Math.random() - 0.5) * 0.35 * z,
-        vy: (Math.random() - 0.5) * 0.35 * z,
-        radius: (Math.random() * 1.4 + 0.8) * z,
-        alpha: (Math.random() * 0.4 + 0.2) * (z > 1 ? 1 : 0.6),
-        pulseSpeed: Math.random() * 0.015 + 0.005,
+        vx: (Math.random() - 0.5) * 0.3 * z,
+        vy: (Math.random() - 0.5) * 0.3 * z,
+        radius: (Math.random() * 1.3 + 0.7) * z,
+        alpha: (Math.random() * 0.35 + 0.15) * (z > 1 ? 1 : 0.6),
+        pulseSpeed: Math.random() * 0.012 + 0.004,
         color: colors[Math.floor(Math.random() * colors.length)],
       });
     }
@@ -81,7 +82,7 @@ export const CyberBackground: React.FC = () => {
       window.addEventListener('mouseleave', handleMouseLeave);
     }
 
-    const maxDistance = isMobile ? 100 : 135;
+    const maxDistance = isMobile ? 100 : 130;
 
     const render = () => {
       ctx.clearRect(0, 0, width, height);
@@ -100,7 +101,7 @@ export const CyberBackground: React.FC = () => {
           if (p.y > height + 20) p.y = -20;
 
           p.alpha += p.pulseSpeed;
-          if (p.alpha > 0.75 || p.alpha < 0.15) {
+          if (p.alpha > 0.65 || p.alpha < 0.12) {
             p.pulseSpeed = -p.pulseSpeed;
           }
         }
@@ -110,8 +111,8 @@ export const CyberBackground: React.FC = () => {
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = `${p.color} ${p.alpha})`;
         if (p.z > 1.1) {
-          ctx.shadowBlur = 6;
-          ctx.shadowColor = 'rgba(0, 240, 255, 0.6)';
+          ctx.shadowBlur = 5;
+          ctx.shadowColor = 'rgba(56, 189, 248, 0.4)';
         } else {
           ctx.shadowBlur = 0;
         }
@@ -125,11 +126,11 @@ export const CyberBackground: React.FC = () => {
           const dist = Math.sqrt(dx * dx + dy * dy);
 
           if (dist < maxDistance) {
-            const lineAlpha = (1 - dist / maxDistance) * 0.15 * Math.min(p.z, p2.z);
+            const lineAlpha = (1 - dist / maxDistance) * 0.12 * Math.min(p.z, p2.z);
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            ctx.strokeStyle = `rgba(0, 240, 255, ${lineAlpha})`;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha})`;
             ctx.lineWidth = 0.6;
             ctx.shadowBlur = 0;
             ctx.stroke();
@@ -141,13 +142,13 @@ export const CyberBackground: React.FC = () => {
           const mdx = mouseX - p.x;
           const mdy = mouseY - p.y;
           const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-          if (mDist < 160 && mDist > 0) {
-            const mAlpha = (1 - mDist / 160) * 0.28;
+          if (mDist < 150 && mDist > 0) {
+            const mAlpha = (1 - mDist / 150) * 0.22;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mouseX, mouseY);
-            ctx.strokeStyle = `rgba(0, 240, 255, ${mAlpha})`;
-            ctx.lineWidth = 0.8;
+            ctx.strokeStyle = `rgba(56, 189, 248, ${mAlpha})`;
+            ctx.lineWidth = 0.75;
             ctx.stroke();
           }
         }

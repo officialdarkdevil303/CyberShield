@@ -66,22 +66,22 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-cyber-void/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-cyber-navy/95 border border-cyan-500/40 rounded-2xl shadow-2xl overflow-hidden glass-panel">
+    <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/60 dark:bg-black/80 backdrop-blur-md animate-fadeIn">
+      <div className="relative w-full max-w-2xl bg-white dark:bg-cyber-charcoal border border-slate-200 dark:border-white/[0.1] rounded-2xl shadow-2xl overflow-hidden">
         {/* Header Search Input */}
-        <div className="flex items-center px-4 py-3 border-b border-cyan-500/20 gap-3">
-          <Search className="w-5 h-5 text-cyan-400" />
+        <div className="flex items-center px-4 py-3.5 border-b border-slate-200 dark:border-white/[0.08] gap-3">
+          <Search className="w-5 h-5 text-slate-400" />
           <input
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search attacks, defenses, URL scanner, FAQs, or security protocols..."
-            className="w-full bg-transparent border-none text-white text-base focus:outline-none placeholder-slate-400 font-sans"
+            placeholder="Search attacks, intelligence grid, URL scanner, FAQs..."
+            className="w-full bg-transparent border-none text-slate-900 dark:text-white text-sm sm:text-base focus:outline-none placeholder-slate-400 dark:placeholder-slate-500 font-sans"
             autoFocus
           />
           <button
             onClick={onClose}
-            className="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white"
+            className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-white/10 text-slate-400 hover:text-slate-700 dark:hover:text-white cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -92,53 +92,56 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
           {/* Quick Sections */}
           {!query && (
             <div>
-              <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider mb-2">
+              <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider mb-2">
                 Quick Navigation & Tools
               </div>
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
                 {[
+                  { label: 'Intelligence Grid', href: 'intelligence-grid' },
+                  { label: 'Threats We Track', href: 'threats-we-track' },
                   { label: 'Threat Analyzer', href: 'threat-analyzer' },
-                  { label: 'Phishing Simulator', href: 'simulator' },
-                  { label: 'Security Score', href: 'checker' },
-                  { label: 'Attack Lifecycle', href: 'lifecycle' },
-                  { label: 'Incident Response', href: 'incident' },
-                  { label: 'Student Defense', href: 'students' },
-                ].map((item) => (
+                  { label: 'Phishing Case Study', href: 'featured-threat' },
+                  { label: 'CyberShield Lab', href: 'cyber-lab' },
+                  { label: 'Attack Simulator', href: 'attack-simulator' },
+                  { label: 'Spot the Attack', href: 'spot-the-attack' },
+                  { label: 'Threat Encyclopedia', href: 'threat-database' },
+                  { label: '9 Defense Pillars', href: 'prevention' },
+                ].map((item, idx) => (
                   <button
-                    key={item.href}
+                    key={idx}
                     onClick={() => handleNavigate(item.href)}
-                    className="text-left px-3 py-2 rounded-lg bg-cyber-slate/50 border border-slate-700/60 hover:border-cyan-500/50 hover:bg-cyan-950/30 text-xs text-slate-300 hover:text-cyan-200 transition-colors flex items-center justify-between"
+                    className="p-2.5 rounded-lg bg-slate-50 dark:bg-[#08090B] border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/40 dark:hover:border-white/[0.2] text-left text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition-all flex items-center justify-between cursor-pointer"
                   >
                     <span>{item.label}</span>
-                    <ArrowRight className="w-3 h-3 text-cyan-400" />
+                    <ArrowRight className="w-3 h-3 text-slate-400 dark:text-slate-600" />
                   </button>
                 ))}
               </div>
             </div>
           )}
 
-          {/* Attacks Matches */}
-          {filteredAttacks.length > 0 && (
+          {/* Attacks Results */}
+          {query && filteredAttacks.length > 0 && (
             <div>
-              <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <Lock className="w-3.5 h-3.5" /> Cyber Attacks ({filteredAttacks.length})
+              <div className="text-[11px] font-mono text-rose-600 dark:text-rose-400 font-bold uppercase tracking-wider mb-2">
+                Cyber Attacks ({filteredAttacks.length})
               </div>
               <div className="space-y-1.5">
                 {filteredAttacks.map((attack) => (
                   <button
                     key={attack.id}
-                    onClick={() => handleNavigate('attacks', attack.id)}
-                    className="w-full text-left p-2.5 rounded-lg bg-cyber-slate/40 hover:bg-cyan-950/40 border border-slate-700/40 hover:border-cyan-500/40 transition-all flex items-start justify-between group"
+                    onClick={() => handleNavigate('threat-database', attack.id)}
+                    className="w-full p-2.5 rounded-lg bg-slate-50 dark:bg-[#08090B] border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/40 dark:hover:border-white/[0.2] text-left transition-all flex items-center justify-between cursor-pointer"
                   >
                     <div>
-                      <div className="text-sm font-semibold text-white group-hover:text-cyan-300">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white font-display">
                         {attack.name}
                       </div>
-                      <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md">
                         {attack.shortDesc}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-black/40 text-slate-700 dark:text-slate-400">
                       {attack.category}
                     </span>
                   </button>
@@ -147,28 +150,28 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
             </div>
           )}
 
-          {/* Prevention Matches */}
-          {filteredPrevention.length > 0 && (
+          {/* Prevention Results */}
+          {query && filteredPrevention.length > 0 && (
             <div>
-              <div className="text-xs font-mono text-emerald-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <Shield className="w-3.5 h-3.5" /> Prevention Pillars ({filteredPrevention.length})
+              <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider mb-2">
+                Defense Pillars ({filteredPrevention.length})
               </div>
               <div className="space-y-1.5">
                 {filteredPrevention.map((prev) => (
                   <button
                     key={prev.id}
                     onClick={() => handleNavigate('prevention')}
-                    className="w-full text-left p-2.5 rounded-lg bg-cyber-slate/40 hover:bg-emerald-950/40 border border-slate-700/40 hover:border-emerald-500/40 transition-all flex items-start justify-between group"
+                    className="w-full p-2.5 rounded-lg bg-slate-50 dark:bg-[#08090B] border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/40 dark:hover:border-white/[0.2] text-left transition-all flex items-center justify-between cursor-pointer"
                   >
                     <div>
-                      <div className="text-sm font-semibold text-white group-hover:text-emerald-300">
+                      <div className="text-xs font-bold text-slate-900 dark:text-white font-display">
                         {prev.title}
                       </div>
-                      <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                        {prev.description}
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md">
+                        {prev.subtitle}
                       </div>
                     </div>
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                    <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-black/40 text-emerald-600 dark:text-emerald-400">
                       {prev.tag}
                     </span>
                   </button>
@@ -177,25 +180,30 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
             </div>
           )}
 
-          {/* FAQ Matches */}
-          {filteredFaqs.length > 0 && (
+          {/* FAQ Results */}
+          {query && filteredFaqs.length > 0 && (
             <div>
-              <div className="text-xs font-mono text-purple-400 font-bold uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <HelpCircle className="w-3.5 h-3.5" /> FAQs & Answers ({filteredFaqs.length})
+              <div className="text-[11px] font-mono text-blue-600 dark:text-blue-400 font-bold uppercase tracking-wider mb-2">
+                FAQ Entries ({filteredFaqs.length})
               </div>
               <div className="space-y-1.5">
                 {filteredFaqs.map((faq) => (
                   <button
                     key={faq.id}
                     onClick={() => handleNavigate('faq')}
-                    className="w-full text-left p-2.5 rounded-lg bg-cyber-slate/40 hover:bg-purple-950/40 border border-slate-700/40 hover:border-purple-500/40 transition-all group"
+                    className="w-full p-2.5 rounded-lg bg-slate-50 dark:bg-[#08090B] border border-slate-200 dark:border-white/[0.06] hover:border-blue-500/40 dark:hover:border-white/[0.2] text-left transition-all flex items-center justify-between cursor-pointer"
                   >
-                    <div className="text-sm font-semibold text-white group-hover:text-purple-300">
-                      {faq.question}
+                    <div>
+                      <div className="text-xs font-bold text-slate-900 dark:text-white font-display">
+                        {faq.question}
+                      </div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-md">
+                        {faq.answer}
+                      </div>
                     </div>
-                    <div className="text-xs text-slate-400 line-clamp-1 mt-0.5">
-                      {faq.answer}
-                    </div>
+                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-200 dark:bg-black/40 text-slate-700 dark:text-slate-400">
+                      FAQ
+                    </span>
                   </button>
                 ))}
               </div>
@@ -203,20 +211,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, onSel
           )}
 
           {query && filteredAttacks.length === 0 && filteredPrevention.length === 0 && filteredFaqs.length === 0 && (
-            <div className="text-center py-8 text-slate-400">
-              <Search className="w-8 h-8 mx-auto text-slate-600 mb-2" />
-              <p className="text-sm">No cybersecurity topics matching "{query}"</p>
-              <p className="text-xs text-slate-500 mt-1">Try searching "phishing", "mfa", "ransomware", or "passwords"</p>
+            <div className="text-center py-8 text-slate-500 dark:text-slate-400 text-xs font-mono">
+              No results found for "{query}". Try searching for 'phishing', 'mfa', or 'passwords'.
             </div>
           )}
-        </div>
-
-        {/* Footer info */}
-        <div className="px-4 py-2 bg-cyber-dark/80 border-t border-cyan-500/20 text-[11px] font-mono text-slate-500 flex items-center justify-between">
-          <span>Press ESC to close</span>
-          <span>CyberShield Intelligence Matrix</span>
         </div>
       </div>
     </div>
   );
 };
+

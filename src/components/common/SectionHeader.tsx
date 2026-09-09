@@ -6,7 +6,9 @@ interface SectionHeaderProps {
   subtitle?: string;
   align?: 'left' | 'center' | 'right';
   className?: string;
-  glowColor?: 'cyan' | 'purple' | 'emerald' | 'rose';
+  badgeVariant?: 'blue' | 'green' | 'amber' | 'red' | 'default';
+  glowColor?: string; // Kept for backwards compatibility
+  theme?: 'dark' | 'light';
 }
 
 export const SectionHeader: React.FC<SectionHeaderProps> = ({
@@ -15,42 +17,58 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
   subtitle,
   align = 'center',
   className = '',
-  glowColor = 'cyan',
+  badgeVariant = 'blue',
+  theme = 'dark',
 }) => {
+  const isLight = theme === 'light';
+
   const alignmentClasses = {
     left: 'text-left items-start',
     center: 'text-center items-center',
     right: 'text-right items-end',
   };
 
-  const badgeColors = {
-    cyan: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
-    purple: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
-    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-    rose: 'bg-rose-500/10 text-rose-400 border-rose-500/30',
-  };
+  const badgeStyles = isLight
+    ? {
+        blue: 'bg-blue-600/10 text-blue-700 border-blue-600/30',
+        green: 'bg-emerald-600/10 text-emerald-700 border-emerald-600/30',
+        amber: 'bg-amber-600/10 text-amber-800 border-amber-600/30',
+        red: 'bg-rose-600/10 text-rose-700 border-rose-600/30',
+        default: 'bg-black/5 text-[#555550] border-black/15',
+      }
+    : {
+        blue: 'bg-sec-blue/10 text-sec-blue border-sec-blue/25',
+        green: 'bg-sec-green/10 text-sec-green border-sec-green/25',
+        amber: 'bg-sec-amber/10 text-sec-amber border-sec-amber/25',
+        red: 'bg-sec-red/10 text-sec-red border-sec-red/25',
+        default: 'bg-cyber-surface text-cyber-muted border-cyber-border',
+      };
 
   return (
-    <div className={`flex flex-col ${alignmentClasses[align]} mb-12 sm:mb-16 ${className}`}>
+    <div className={`flex flex-col ${alignmentClasses[align]} mb-8 sm:mb-12 ${className}`}>
       {badge && (
-        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-xs font-mono font-semibold uppercase tracking-widest mb-4 backdrop-blur-md ${badgeColors[glowColor]}`}>
-          <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
+        <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-md border text-[11px] font-mono font-bold uppercase tracking-wider mb-3 ${badgeStyles[badgeVariant] || badgeStyles.blue}`}>
+          <span className="w-1.5 h-1.5 rounded-full bg-current" />
           {badge}
         </div>
       )}
-      <h2 className="text-2xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight text-white">
+      
+      <h2 className={`text-2xl sm:text-3xl md:text-4xl font-display font-extrabold tracking-tight leading-snug ${isLight ? 'text-[#0C0C0C]' : 'text-cyber-light'}`}>
         {title}
       </h2>
+      
       {subtitle && (
-        <p className="mt-4 text-slate-400 text-sm sm:text-base md:text-lg max-w-2xl font-normal leading-relaxed">
+        <p className={`mt-2.5 text-sm sm:text-base max-w-2xl font-normal leading-relaxed ${isLight ? 'text-[#555550]' : 'text-cyber-muted'}`}>
           {subtitle}
         </p>
       )}
-      <div className="mt-4 flex items-center gap-2">
-        <div className="h-0.5 w-12 bg-gradient-to-r from-transparent via-cyan-500 to-transparent" />
-        <div className="w-1.5 h-1.5 rounded-full bg-cyan-400" />
-        <div className="h-0.5 w-12 bg-gradient-to-r from-cyan-500 via-transparent to-transparent" />
+
+      <div className="mt-4 flex items-center gap-2 opacity-40">
+        <div className={`h-px w-8 ${isLight ? 'bg-black/20' : 'bg-cyber-border'}`} />
+        <div className={`w-1.5 h-1.5 rounded-full ${isLight ? 'bg-[#FF5500]' : 'bg-sec-blue'}`} />
+        <div className={`h-px w-8 ${isLight ? 'bg-black/20' : 'bg-cyber-border'}`} />
       </div>
     </div>
   );
 };
+

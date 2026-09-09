@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { DollarSign, UserX, Database, Building2, EyeOff, Award, Activity, AlertTriangle, ChevronRight } from 'lucide-react';
 import { SectionHeader } from '../common/SectionHeader';
 import { playSound } from '../../utils/audio';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 interface ImpactCard {
   id: string;
@@ -17,6 +18,7 @@ interface ImpactCard {
 
 export const RealWorldImpact: React.FC = () => {
   const [activeImpact, setActiveImpact] = useState<string>('financial');
+  const [ref, isVisible] = useScrollReveal({ threshold: 0.08 });
 
   const impacts: ImpactCard[] = [
     {
@@ -88,8 +90,16 @@ export const RealWorldImpact: React.FC = () => {
   ];
 
   return (
-    <section id="impact" className="relative py-24 bg-cyber-void cyber-grid-dots">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="impact" className="relative py-24 bg-cyber-void cyber-grid-dots border-b border-cyber-border">
+      <div
+        ref={ref as React.RefObject<HTMLDivElement>}
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+        style={{
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+          transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
+        }}
+      >
         <SectionHeader
           badge="Consequence Analysis"
           title="REAL-WORLD IMPACT OF ATTACKS"
@@ -125,7 +135,7 @@ export const RealWorldImpact: React.FC = () => {
                           ? 'bg-purple-500/10 text-purple-400 border border-purple-500/30'
                           : item.color === 'amber'
                           ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
-                          : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                          : 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
                       }`}
                     >
                       <Icon className="w-6 h-6" />

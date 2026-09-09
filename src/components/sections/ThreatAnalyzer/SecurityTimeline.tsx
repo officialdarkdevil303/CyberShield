@@ -21,7 +21,7 @@ export const SecurityTimeline: React.FC<SecurityTimelineProps> = ({
   return (
     <div className="w-full rounded-xl bg-slate-950/70 border border-slate-800/90 p-4 font-mono">
       <div className="flex items-center justify-between text-[11px] text-slate-400 mb-3">
-        <span className="text-cyan-400 font-bold uppercase tracking-wider">
+        <span className="text-blue-400 font-bold uppercase tracking-wider">
           Security Analysis Timeline
         </span>
         <span className="text-[10px] text-emerald-400 flex items-center gap-1">
@@ -41,7 +41,7 @@ export const SecurityTimeline: React.FC<SecurityTimelineProps> = ({
               key={s.number}
               className={`p-2.5 rounded-lg border transition-all flex sm:flex-col items-center sm:items-start justify-between sm:justify-start gap-2 relative ${
                 isActive
-                  ? 'bg-cyan-950/30 border-cyan-500/40 text-white'
+                  ? 'bg-blue-950/30 border-blue-500/30 text-white'
                   : 'bg-slate-900/40 border-slate-800 text-slate-500'
               }`}
             >
@@ -49,7 +49,7 @@ export const SecurityTimeline: React.FC<SecurityTimelineProps> = ({
                 <span
                   className={`w-5 h-5 rounded-full text-[10px] font-bold flex items-center justify-center ${
                     isActive
-                      ? 'bg-cyan-500 text-slate-950 shadow-[0_0_8px_#00f0ff]'
+                      ? 'bg-blue-500 text-slate-950 shadow-[0_0_8px_rgba(56,189,248,0.5)]'
                       : 'bg-slate-800 text-slate-400'
                   }`}
                 >
@@ -63,7 +63,7 @@ export const SecurityTimeline: React.FC<SecurityTimelineProps> = ({
               </div>
 
               {idx < steps.length - 1 && (
-                <div className="hidden sm:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 text-cyan-500/40 pointer-events-none">
+                <div className="hidden sm:block absolute -right-2 top-1/2 -translate-y-1/2 z-10 text-blue-500/40 pointer-events-none">
                   <ArrowRight className="w-3 h-3" />
                 </div>
               )}

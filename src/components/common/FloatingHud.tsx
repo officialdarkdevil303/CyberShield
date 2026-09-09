@@ -33,7 +33,7 @@ export const FloatingHudBadge: React.FC<FloatingHudBadgeProps> = ({
   };
 
   const colorStyles = {
-    cyan: 'border-cyan-500/30 bg-cyber-navy/80 text-cyan-300 shadow-[0_0_15px_rgba(0,240,255,0.15)]',
+    cyan: 'border-blue-500/30 bg-cyber-navy/80 text-blue-300 shadow-[0_0_15px_rgba(0,240,255,0.15)]',
     emerald: 'border-emerald-500/30 bg-cyber-navy/80 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.15)]',
     purple: 'border-purple-500/30 bg-cyber-navy/80 text-purple-300 shadow-[0_0_15px_rgba(168,85,247,0.15)]',
     amber: 'border-amber-500/30 bg-cyber-navy/80 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.15)]',

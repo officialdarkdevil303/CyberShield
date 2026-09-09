@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Next Layer of Intelligence</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ================================================================
+       CSS RESET & VARIABLES
+       ================================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: geometricPrecision;
+    }
+
+    :root {
+      /* Color tokens */
+      --ink: #fafafa;          /* headline / primary text */
+      --muted: #a7a6a6;        /* subcopy */
+      --nav: #b6b5b5;          /* header links */
+      --strip: #8b8a8a;        /* partner logos */
+      --pill: #ffffff;         /* CTA fill */
+      --pill-ink: #050505;     /* CTA text */
+      --bg: #050505;
+
+      /* Reference Canvas: 1487 × 1058 */
+      --u: calc(100vh / 1058);                 /* 1 design px locked to HEIGHT */
+      --uw: calc(100vw / 1487);
+      --h: clamp(var(--u), calc(var(--u) * .65 + var(--uw) * .35), calc(var(--u) * 1.16));
+      
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    @supports (height: 100dvh) {
+      :root {
+        --u: calc(100dvh / 1058);
+      }
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ================================================================
+       STAGE & FULL-BLEED VIDEO BACKGROUND
+       ================================================================ */
+    .stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .plate {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .plate-video {
+      position: absolute;
+      left: 50%;
+      top: calc(1 * var(--u));
+      width: calc(1492 * var(--u));
+      height: calc(1054 * var(--u));
+      transform: translateX(calc(-50% - (0.5 * var(--u))));
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    /* Dual Fade Overlays on Desktop */
+    .plate::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: 
+        /* 1) Bottom fade */
+        linear-gradient(to bottom,
+          rgba(5,5,5,0) 78.8%, rgba(5,5,5,.23) 79.6%, rgba(5,5,5,.45) 81.4%,
+          rgba(5,5,5,.75) 83.3%, rgba(5,5,5,.84) 85.2%, rgba(5,5,5,.888) 88%,
+          rgba(5,5,5,.905) 91%, rgba(5,5,5,.96) 95%, #050505 100%),
+        /* 2) Side letterbox */
+        linear-gradient(to right,
+          #050505 calc(50% - calc(746 * var(--u))),
+          transparent calc(50% - calc(676 * var(--u))),
+          transparent calc(50% + calc(676 * var(--u))),
+          #050505 calc(50% + calc(746 * var(--u))));
+    }
+
+    /* ================================================================
+       HEADER / TOPBAR
+       ================================================================ */
+    .topbar {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Brand Mark (S-Bolt Geometry) */
+    .brand {
+      position: absolute;
+      left: calc(75 * var(--u));
+      top: calc(27 * var(--u));
+      width: calc(31.5 * var(--u));
+      height: calc(48.5 * var(--u));
+      display: block;
+      pointer-events: auto;
+      transition: opacity 0.2s var(--ease);
+    }
+    .brand:hover {
+      opacity: 0.85;
+    }
+    .brand svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Navigation Links */
+    .links {
+      position: absolute;
+      left: 50%;
+      top: calc(51 * var(--u));
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
+    }
+    .links a {
+      font-size: calc(19.0 * var(--u));
+      font-weight: 400;
+      color: var(--nav);
+      transition: color 0.2s var(--ease);
+      white-space: nowrap;
+    }
+    .links a:hover {
+      color: var(--ink);
+    }
+    .links a:nth-child(1) { margin-right: calc(24.5 * var(--u)); }
+    .links a:nth-child(2) { margin-right: calc(23.5 * var(--u)); }
+    .links a:nth-child(3) { margin-right: calc(26.0 * var(--u)); }
+
+    /* Header CTA Pill */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--pill);
+      color: var(--pill-ink);
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), opacity 0.2s var(--ease);
+    }
+    .pill:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+    .pill:active {
+      transform: translateY(0);
+    }
+
+    .pill-nav {
+      position: absolute;
+      right: calc(75.4 * var(--u));
+      top: calc(27 * var(--u));
+      width: calc(175 * var(--u));
+      height: calc(49 * var(--u));
+      font-size: calc(20.6 * var(--u));
+    }
+    .pill-nav span, .pill-cta span {
+      display: inline-block;
+      transform: translateY(calc(1 * var(--u)));
+    }
+
+    /* Burger Button (hidden on desktop) */
+    .burger {
+      display: none;
+    }
+
+    /* ================================================================
+       HERO CONTENT
+       ================================================================ */
+    .hero {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .headline {
+      position: absolute;
+      left: calc(75.5 * var(--u));
+      top: calc(230.5 * var(--u));
+      font-size: calc(71.6 * var(--h));
+      line-height: calc(80.5 * var(--h));
+      font-weight: 400;
+      letter-spacing: calc(0.3 * var(--h));
+      color: var(--ink);
+      white-space: nowrap;
+      margin: 0;
+    }
+    .headline span {
+      display: block;
+    }
+
+    .sub {
+      position: absolute;
+      left: calc(75.5 * var(--u));
+      top: calc(230.5 * var(--u) + 189.0 * var(--h));
+      font-size: calc(20.7 * var(--h));
+      line-height: calc(23.5 * var(--h));
+      font-weight: 400;
+      word-spacing: calc(1.8 * var(--h));
+      color: var(--muted);
+      margin: 0;
+      white-space: nowrap;
+    }
+    .sub span {
+      display: block;
+    }
+
+    .actions {
+      position: static;
+      pointer-events: auto;
+    }
+
+    .pill-cta {
+      position: absolute;
+      left: calc(74.9 * var(--u));
+      top: calc(230.5 * var(--u) + 264.5 * var(--h));
+      width: calc(175.6 * var(--h));
+      height: calc(50 * var(--h));
+      font-size: calc(20.6 * var(--h));
+    }
+
+    .ghost {
+      position: absolute;
+      left: calc(74.9 * var(--u) + 220.6 * var(--h));
+      top: calc(230.5 * var(--u) + 279.5 * var(--h));
+      font-size: calc(20.6 * var(--h));
+      font-weight: 500;
+      letter-spacing: calc(0.12 * var(--h));
+      color: #ffffff;
+      text-decoration: none;
+      white-space: nowrap;
+      pointer-events: auto;
+      transition: opacity 0.2s var(--ease);
+    }
+    .ghost:hover {
+      opacity: 0.8;
+    }
+
+    /* ================================================================
+       PARTNER LOGOS STRIP
+       ================================================================ */
+    .logos {
+      position: absolute;
+      width: calc(741 * var(--u));
+      left: 50%;
+      top: 0;
+      height: 100%;
+      transform: translateX(calc(-50% + 20 * var(--u)));
+      pointer-events: none;
+      color: var(--strip);
+      z-index: 5;
+    }
+
+    .lg {
+      display: flex;
+      align-items: center;
+      pointer-events: auto;
+    }
+    .lg svg {
+      fill: currentColor;
+      display: block;
+      flex-shrink: 0;
+    }
+    .lg-word {
+      font-family: 'IpsumMark', 'Manrope', system-ui, sans-serif;
+      font-weight: 700;
+      color: var(--strip);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    /* lg1 */
+    .lg1 {
+      position: absolute;
+      left: calc(-0.5 * var(--u));
+      top: calc(994.7 * var(--u));
+    }
+    .lg1 svg {
+      width: calc(30.5 * var(--u));
+      height: calc(31 * var(--u));
+    }
+    .lg1 .lg-word {
+      margin-left: calc(6.5 * var(--u));
+      margin-top: calc(-1.4 * var(--u));
+      font-size: calc(18.1 * var(--u));
+    }
+
+    /* lg2 */
+    .lg2 {
+      position: absolute;
+      left: calc(206.5 * var(--u));
+      top: calc(995.7 * var(--u));
+    }
+    .lg2 svg {
+      width: calc(24.5 * var(--u));
+      height: calc(30 * var(--u));
+    }
+    .lg2 .lg-word {
+      margin-left: calc(6.5 * var(--u));
+      font-size: calc(18.5 * var(--u));
+    }
+    .lg-dot {
+      display: inline-block;
+      width: 0.09em;
+      height: 0.09em;
+      background: currentColor;
+      border-radius: 50%;
+      vertical-align: 0.62em;
+      margin-left: 0.06em;
+    }
+
+    /* lg3 */
+    .lg3 {
+      position: absolute;
+      left: calc(416.5 * var(--u));
+      top: calc(996.7 * var(--u));
+    }
+    .lg3 svg {
+      width: calc(28.5 * var(--u));
+      height: calc(28 * var(--u));
+    }
+    .lg3 .lg-word {
+      margin-left: calc(6.5 * var(--u));
+      font-size: calc(16.15 * var(--u));
+    }
+
+    /* lg4 */
+    .lg4 {
+      position: absolute;
+      left: calc(620.5 * var(--u));
+      top: calc(998.7 * var(--u));
+    }
+    .lg4 svg {
+      width: calc(28.5 * var(--u));
+      height: calc(25.5 * var(--u));
+    }
+    .lg4 .lg-word {
+      margin-left: calc(8.5 * var(--u));
+      font-size: calc(15.3 * var(--u));
+    }
+
+    /* Mobile Menu Drawer (Hidden on Desktop) */
+    .menu {
+      display: none;
+    }
+
+    /* ================================================================
+       ENTRANCE ANIMATIONS
+       ================================================================ */
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(calc(14 * var(--u)));
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes riseNav {
+      from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + (14 * var(--u))));
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    @keyframes fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .brand {
+        animation: rise 0.8s var(--ease) both;
+      }
+      .links {
+        animation: riseNav 0.8s var(--ease) both;
+      }
+      .pill-nav {
+        animation: rise 0.8s var(--ease) both;
+      }
+      .headline {
+        animation: rise 0.9s var(--ease) 0.06s both;
+      }
+      .sub {
+        animation: rise 0.9s var(--ease) 0.14s both;
+      }
+      .pill-cta, .ghost {
+        animation: rise 0.9s var(--ease) 0.22s both;
+      }
+      .lg {
+        animation: fade 1.1s var(--ease) 0.34s both;
+      }
+    }
+
+    /* ================================================================
+       PORTRAIT & MOBILE RESPONSIVE ADAPTATION
+       ================================================================ */
+    @media (max-aspect-ratio: 11/10) {
+      :root {
+        --m: min(calc(100vw / 430), 1.34px);
+        --u: var(--m);
+        --h: var(--m);
+      }
+
+      html, body {
+        overflow-y: auto;
+        overflow-x: hidden;
+        height: auto;
+        min-height: 100%;
+      }
+
+      .stage {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100dvh;
+        padding: calc(24 * var(--m)) calc(24 * var(--m)) calc(32 * var(--m));
+        position: relative;
+      }
+
+      .plate-video {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        transform: none;
+        object-fit: cover;
+        object-position: 43% center;
+      }
+
+      .plate::after {
+        background:
+          linear-gradient(to right,
+            rgba(5,5,5,.86) 0%, rgba(5,5,5,.66) 42%, rgba(5,5,5,.20) 78%, rgba(5,5,5,.10) 100%),
+          linear-gradient(to bottom,
+            rgba(5,5,5,.72) 0%, rgba(5,5,5,.34) 24%, rgba(5,5,5,.34) 56%, rgba(5,5,5,.80) 82%, rgba(5,5,5,.97) 94%, #050505 100%);
+      }
+
+      .topbar {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: auto;
+      }
+
+      .brand {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: calc(26 * var(--m));
+        height: calc(40 * var(--m));
+      }
+
+      .links, .pill-nav {
+        display: none;
+      }
+
+      /* Frosted Glass Burger */
+      .burger {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: calc(5 * var(--m));
+        width: calc(46 * var(--m));
+        height: calc(46 * var(--m));
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        cursor: pointer;
+        pointer-events: auto;
+        z-index: 50;
+      }
+      .burger i {
+        display: block;
+        width: calc(18 * var(--m));
+        height: calc(1.5 * var(--m));
+        background: #fafafa;
+        border-radius: 2px;
+        transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+      }
+
+      .stage.is-open .burger i:nth-child(1) {
+        transform: translateY(calc(3.25 * var(--m))) rotate(45deg);
+      }
+      .stage.is-open .burger i:nth-child(2) {
+        transform: translateY(calc(-3.25 * var(--m))) rotate(-45deg);
+      }
+
+      /* Hero mobile layout */
+      .hero {
+        position: relative;
+        inset: auto;
+        margin-top: calc(72 * var(--m));
+        margin-bottom: calc(48 * var(--m));
+      }
+
+      .headline {
+        position: relative;
+        left: auto;
+        top: auto;
+        font-size: clamp(34px, calc(42 * var(--m)), 52px);
+        line-height: 1.15;
+        white-space: normal;
+      }
+      .headline span {
+        display: inline;
+      }
+
+      .sub {
+        position: relative;
+        left: auto;
+        top: auto;
+        margin-top: calc(20 * var(--m));
+        font-size: calc(16 * var(--m));
+        line-height: 1.45;
+        white-space: normal;
+      }
+      .sub span {
+        display: inline;
+      }
+
+      .actions {
+        position: relative;
+        margin-top: calc(32 * var(--m));
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(16 * var(--m));
+      }
+
+      .pill-cta {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        max-width: calc(240 * var(--m));
+        height: calc(48 * var(--m));
+        font-size: calc(16 * var(--m));
+      }
+
+      .ghost {
+        position: relative;
+        left: auto;
+        top: auto;
+        font-size: calc(16 * var(--m));
+      }
+
+      /* Logos on Phone: 2x2 grid */
+      .logos {
+        position: relative;
+        left: auto;
+        top: auto;
+        width: 100%;
+        transform: none;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: calc(20 * var(--m)) calc(16 * var(--m));
+      }
+
+      .lg {
+        position: relative;
+        left: auto !important;
+        top: auto !important;
+      }
+      .lg svg {
+        transform: scale(0.85);
+        transform-origin: left center;
+      }
+      .lg .lg-word {
+        font-size: calc(14 * var(--m)) !important;
+      }
+
+      /* Mobile Drawer Overlay */
+      .menu {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(5, 5, 5, 0.94);
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        z-index: 40;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.42s var(--ease), visibility 0.42s var(--ease);
+      }
+      .stage.is-open .menu {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .menu-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+        padding: calc(100 * var(--m)) calc(28 * var(--m)) calc(40 * var(--m));
+      }
+
+      .menu-eyebrow {
+        font-size: calc(12 * var(--m));
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+
+      .menu-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: calc(24 * var(--m));
+        margin: calc(32 * var(--m)) 0;
+      }
+
+      .menu-list a {
+        font-size: calc(30 * var(--m));
+        font-weight: 400;
+        color: var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .menu-list a::after {
+        content: '→';
+        font-size: 0.8em;
+        opacity: 0.4;
+      }
+
+      .menu-foot {
+        display: flex;
+        flex-direction: column;
+        gap: calc(16 * var(--m));
+      }
+      .menu-foot .pill {
+        height: calc(50 * var(--m));
+        font-size: calc(16 * var(--m));
+      }
+      .menu-foot .ghost {
+        text-align: center;
+      }
+    }
+
+    /* Tablet Portrait Specific */
+    @media (min-width: 600px) and (max-aspect-ratio: 11/10) {
+      :root {
+        --m: min(calc(100vw / 860), calc(100vh / 760), 1.25px);
+        --u: var(--m);
+        --h: var(--m);
+      }
+
+      .plate-video {
+        object-position: 44% center;
+      }
+
+      .plate::after {
+        background:
+          linear-gradient(to right,
+            rgba(5,5,5,.84) 0%, rgba(5,5,5,.60) 42%, rgba(5,5,5,.16) 78%, rgba(5,5,5,.06) 100%),
+          linear-gradient(to bottom,
+            rgba(5,5,5,.66) 0%, rgba(5,5,5,.28) 24%, rgba(5,5,5,.30) 56%, rgba(5,5,5,.78) 82%, rgba(5,5,5,.96) 94%, #050505 100%);
+      }
+
+      .headline {
+        white-space: nowrap;
+      }
+      .headline span {
+        display: block;
+      }
+
+      .logos {
+        display: flex;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage" id="stage">
+    
+    <!-- 1. Background Full-Bleed Video Plate -->
+    <div class="plate">
+      <video class="plate-video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+        <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260808_112712_da9d53df-6d27-4b12-bdf6-aa9dc2622bdf.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <!-- 2. Header / Topbar Navigation -->
+    <header class="topbar">
+      <!-- Abstract Geometric S-Bolt Brand Mark -->
+      <a href="#" class="brand" aria-label="Home">
+        <svg viewBox="0 0 31.5 48.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bg1" x1="8" y1="0" x2="34.1" y2="28.9" gradientUnits="userSpaceOnUse">
+              <stop offset="0" stop-color="#9e9e9e"/>
+              <stop offset="0.28" stop-color="#a6a6a6"/>
+              <stop offset="0.34" stop-color="#a3a3a3"/>
+              <stop offset="0.40" stop-color="#3a3a3a"/>
+              <stop offset="0.55" stop-color="#414141"/>
+              <stop offset="0.60" stop-color="#7a7a7a"/>
+              <stop offset="0.68" stop-color="#8e8e8e"/>
+              <stop offset="0.80" stop-color="#a9a9a9"/>
+              <stop offset="0.95" stop-color="#c4c4c4"/>
+              <stop offset="1" stop-color="#cccccc"/>
+            </linearGradient>
+          </defs>
+          <path d="M21.5 0 L21.5 19.5 L31.5 19.5 L31.5 29 L10 48.5 L10 28.5 L0.5 28.5 L0.5 18.5 Z" fill="url(#bg1)"/>
+          <rect x="0.5" y="18.5" width="9" height="10" fill="#fdfdfd"/>
+          <rect x="22" y="19.5" width="9.5" height="9.5" fill="#fdfdfd"/>
+        </svg>
+      </a>
+
+      <!-- Desktop Center Links -->
+      <nav class="links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <!-- Desktop Header CTA -->
+      <a href="#get-started" class="pill pill-nav">
+        <span>Get Started</span>
+      </a>
+
+      <!-- Mobile Frosted Glass Burger -->
+      <button class="burger" id="burger" aria-label="Toggle navigation" aria-expanded="false">
+        <i></i>
+        <i></i>
+      </button>
+    </header>
+
+    <!-- 3. Mobile Navigation Menu Overlay -->
+    <nav class="menu" id="menu" aria-label="Mobile Navigation" aria-hidden="true">
+      <div class="menu-inner">
+        <div>
+          <p class="menu-eyebrow">Menu</p>
+          <ul class="menu-list">
+            <li><a href="#about" class="menu-link">About</a></li>
+            <li><a href="#features" class="menu-link">Features</a></li>
+            <li><a href="#faq" class="menu-link">FAQ</a></li>
+            <li><a href="#contact" class="menu-link">Contact</a></li>
+          </ul>
+        </div>
+        <div class="menu-foot">
+          <a href="#get-started" class="pill menu-link"><span>Get Started</span></a>
+          <a href="#architecture" class="ghost menu-link">View Architecture</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 4. Hero Main Section -->
+    <main class="hero">
+      <h1 class="headline">
+        <span>The Next Layer</span>
+        <span>of Intelligence</span>
+      </h1>
+      
+      <p class="sub">
+        <span>A unified infrastructure platform to help teams build,</span>
+        <span>ship, and scale AI systems with confidence.</span>
+      </p>
+
+      <div class="actions">
+        <a href="#get-started" class="pill pill-cta">
+          <span>Get Started</span>
+        </a>
+        <a href="#architecture" class="ghost">
+          View Architecture
+        </a>
+      </div>
+    </main>
+
+    <!-- 5. Partner Logo Strip -->
+    <div class="logos">
+      
+      <!-- Logo 1 -->
+      <div class="lg lg1">
+        <svg viewBox="0 0 30 31" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M0 0.5H30V30.5H0V0.5ZM19.5 5.5C16.7386 5.5 14.5 7.73858 14.5 10.5C14.5 13.2614 16.7386 15.5 19.5 15.5C22.2614 15.5 24.5 13.2614 24.5 10.5C24.5 7.73858 22.2614 5.5 19.5 5.5ZM10.5 15.5C7.73858 15.5 5.5 17.7386 5.5 20.5C5.5 23.2614 7.73858 25.5 10.5 25.5C13.2614 25.5 15.5 23.2614 15.5 20.5C15.5 17.7386 13.2614 15.5 10.5 15.5Z" fill="currentColor"/>
+        </svg>
+        <span class="lg-word">logoipsum</span>
+      </div>
+
+      <!-- Logo 2 -->
+      <div class="lg lg2">
+        <svg viewBox="0 0 25 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="6.5" height="30" rx="3.25" fill="currentColor"/>
+          <circle cx="18" cy="8" r="6.5" fill="currentColor"/>
+          <path d="M11.5 22C11.5 18.4101 14.4101 15.5 18 15.5C21.5899 15.5 24.5 18.4101 24.5 22C24.5 25.5899 21.5899 28.5 18 28.5H11.5V22Z" fill="currentColor"/>
+        </svg>
+        <span class="lg-word">logoipsum<span class="lg-dot"></span></span>
+      </div>
+
+      <!-- Logo 3 -->
+      <div class="lg lg3">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="14" cy="14" r="12.35" stroke="currentColor" stroke-width="3.1"/>
+          <path d="M7 14C7 10.134 10.134 7 14 7C17.866 7 21 10.134 21 14" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+        </svg>
+        <span class="lg-word">logoipsum</span>
+      </div>
+
+      <!-- Logo 4 -->
+      <div class="lg lg4">
+        <svg viewBox="0 0 28 25.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M14 0C8.5 0 4 4.5 4 10H24C24 4.5 19.5 0 14 0Z" fill="currentColor"/>
+          <path d="M2 16.5C6 14 10 19 14 16.5C18 14 22 19 26 16.5" stroke="currentColor" stroke-width="3.05" stroke-linecap="round"/>
+          <path d="M2 22.5C6 20 10 25 14 22.5C18 20 22 25 26 22.5" stroke="currentColor" stroke-width="3.05" stroke-linecap="round"/>
+        </svg>
+        <span class="lg-word">logoipsum</span>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Minimal JS for Mobile Burger & Drawer -->
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const burger = document.getElementById('burger');
+      const menu = document.getElementById('menu');
+      const menuLinks = document.querySelectorAll('.menu-link');
+
+      function toggleMenu(forceClose) {
+        const isOpen = forceClose ? false : !stage.classList.contains('is-open');
+        stage.classList.toggle('is-open', isOpen);
+        burger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        menu.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+        burger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Toggle navigation');
+      }
+
+      burger.addEventListener('click', () => toggleMenu());
+
+      menuLinks.forEach(link => {
+        link.addEventListener('click', () => toggleMenu(true));
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && stage.classList.contains('is-open')) {
+          toggleMenu(true);
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        const aspect = window.innerWidth / window.innerHeight;
+        if (aspect > 1.1 && stage.classList.contains('is-open')) {
+          toggleMenu(true);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

@@ -80,7 +80,7 @@ export const CyberEscape: React.FC = () => {
                 {isCompleted ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 ) : isCurrent ? (
-                  <Unlock className="w-4 h-4 text-cyan-400 animate-pulse" />
+                  <Unlock className="w-4 h-4 text-blue-400 animate-pulse" />
                 ) : (
                   <Lock className="w-4 h-4 text-slate-600" />
                 )}
@@ -176,7 +176,7 @@ export const CyberEscape: React.FC = () => {
                     <div className="flex justify-end pt-1">
                       <button
                         onClick={handleNextLevel}
-                        className="px-6 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 font-display font-extrabold text-xs shadow-neon-emerald flex items-center gap-2"
+                        className="px-6 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-blue-500 text-slate-950 font-display font-extrabold text-xs shadow-neon-emerald flex items-center gap-2"
                       >
                         <span>Advance to Level 0{currentLevelIdx + 2} &rarr;</span>
                       </button>
@@ -188,7 +188,7 @@ export const CyberEscape: React.FC = () => {
           ) : (
             /* Final Escaped State */
             <div className="p-8 text-center space-y-6 animate-fadeIn">
-              <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 to-cyan-500 p-0.5 shadow-neon-emerald flex items-center justify-center">
+              <div className="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-emerald-500 to-blue-500 p-0.5 shadow-neon-emerald flex items-center justify-center">
                 <div className="w-full h-full bg-slate-950 rounded-[22px] flex items-center justify-center text-emerald-400">
                   <ShieldCheck className="w-10 h-10 animate-pulse" />
                 </div>

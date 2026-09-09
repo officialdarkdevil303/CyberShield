@@ -1,60 +1,80 @@
 import React, { useState, useEffect } from 'react';
-import { CyberBackground } from './components/common/CyberBackground';
 import { ScrollProgress } from './components/common/ScrollProgress';
-import { BootSequence } from './components/common/BootSequence';
 import { SearchModal } from './components/common/SearchModal';
+import { CyberCursor } from './components/common/CyberCursor';
+import { Cyber3DViewerModal } from './components/3d/Cyber3DViewerModal';
+import { CyberAssistModal } from './components/assistant/CyberAssistModal';
+import { CyberAssistLauncher } from './components/assistant/CyberAssistLauncher';
+import { CookieConsentModal } from './components/common/CookieConsentModal';
+import { CyberMatrixBackground } from './components/3d/CyberMatrixBackground';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 
-// Core and Extended Section components
+// Narrative Story Flow Section Components
+// 01. HERO — Sculptural 3D Physical Cyber Defense Installation & Massive Editorial Pitch
 import { Hero } from './components/sections/Hero';
-import { DigitalDefenseCenter } from './components/sections/DigitalDefenseCenter/DigitalDefenseCenter';
-import { Statistics } from './components/sections/Statistics';
+
+// 02. THREAT MARQUEE — Horizontal Dual-Direction Scrolling Threat Strip
+import { ThreatMarquee } from './components/sections/ThreatMarquee';
+
+// 03. ABOUT CYBERSHIELD — Dramatic High-Contrast Off-White Section
+import { AboutCyberShield } from './components/sections/AboutCyberShield';
+
+// 04. THREAT LANDSCAPE — Live Intercontinental Threat Radar Map & Attack Transmission
 import { WhatIsAttack } from './components/sections/WhatIsAttack';
-import { AttackCards } from './components/sections/AttackCards';
-import { AttackAnatomy } from './components/sections/AttackAnatomy/AttackAnatomy';
+import { ThreatRadarMap } from './components/sections/ThreatRadarMap/ThreatRadarMap';
+
+// 05. HOW ATTACKS WORK — 6-Stage Kill Chain Lifecycle & Attack Anatomy
 import { AttackLifecycle } from './components/sections/AttackLifecycle';
-import { ThreatDatabase } from './components/sections/ThreatDatabase/ThreatDatabase';
+import { FeaturedThreatStory } from './components/sections/FeaturedThreatStory';
+
+// 06. PROTECTION LAYERS & 3D CYBERSHIELD LAB
+import { PreventionCenter } from './components/sections/PreventionCenter';
+import { AttackComparison } from './components/sections/AttackComparison';
+import { CyberShieldLab } from './components/sections/CyberShieldLab';
+
+// 07. THREAT ANALYZER — Flagship In-Browser Link & Message Inspection Engine
+import { ThreatAnalyzer } from './components/sections/ThreatAnalyzer/ThreatAnalyzer';
+
+// 08. CYBER INTELLIGENCE & ATTACK VECTORS
+import { CyberIntelligenceGrid } from './components/sections/CyberIntelligenceGrid';
+import { ThreatsWeTrack } from './components/sections/ThreatsWeTrack';
+
+// 09. CHALLENGES & DRILLS — Safe Kill Chain Drills & Deception Triage
 import { AttackSimulator } from './components/sections/AttackSimulator/AttackSimulator';
 import { SpotTheAttack } from './components/sections/SpotTheAttack/SpotTheAttack';
-import { SecurityTest30s } from './components/sections/SecurityTest30s/SecurityTest30s';
-import { CyberEscape } from './components/sections/CyberEscape/CyberEscape';
+import { PhishingSimulator } from './components/sections/PhishingSimulator';
+
+// 10. CYBER LEARNING JOURNEY — Interactive 5-Stage Progression Roadmap
+import { SecurityJourney } from './components/sections/SecurityJourney/SecurityJourney';
+
+// 11. SECURITY READINESS & DEFENSE SUITE
+import { CyberReadiness } from './components/sections/CyberReadiness/CyberReadiness';
 import { CyberArmor } from './components/sections/CyberArmor/CyberArmor';
 import { CyberMirror } from './components/sections/CyberMirror/CyberMirror';
-import { RedFlagWall } from './components/sections/RedFlagWall/RedFlagWall';
-import { ThreatRadarMap } from './components/sections/ThreatRadarMap/ThreatRadarMap';
 import { CyberMyths } from './components/sections/CyberMyths/CyberMyths';
-import { RealWorldImpact } from './components/sections/RealWorldImpact';
-import { PreventionCenter } from './components/sections/PreventionCenter';
-import { TrustButVerify } from './components/sections/TrustButVerify/TrustButVerify';
-import { EmergencyResponse } from './components/sections/EmergencyResponse/EmergencyResponse';
-import { PhishingSimulator } from './components/sections/PhishingSimulator';
-import { ThreatAnalyzer } from './components/sections/ThreatAnalyzer/ThreatAnalyzer';
-import { CyberReadiness } from './components/sections/CyberReadiness/CyberReadiness';
-import { DigitalDNA } from './components/sections/DigitalDNA/DigitalDNA';
-import { SecurityJourney } from './components/sections/SecurityJourney/SecurityJourney';
-import { DecisionScenarios } from './components/sections/DecisionScenarios/DecisionScenarios';
-import { SecurityConstellation } from './components/sections/SecurityConstellation/SecurityConstellation';
-import { AskCyberShield } from './components/sections/AskCyberShield/AskCyberShield';
-import { ThreatDashboard } from './components/sections/ThreatDashboard';
-import { ThreatWatch } from './components/sections/ThreatWatch/ThreatWatch';
-import { CyberEvolutionTimeline } from './components/sections/CyberEvolutionTimeline/CyberEvolutionTimeline';
+import { ThreatDatabase } from './components/sections/ThreatDatabase/ThreatDatabase';
+import { Statistics } from './components/sections/Statistics';
 import { SecurityTips } from './components/sections/SecurityTips';
-import { CyberWordOfTheDay } from './components/sections/CyberWordOfTheDay/CyberWordOfTheDay';
-import { CyberAchievements } from './components/sections/Achievements/CyberAchievements';
 import { StudentCyber } from './components/sections/StudentCyber';
-import { IncidentResponse } from './components/sections/IncidentResponse';
-import { AttackComparison } from './components/sections/AttackComparison';
+
+// 12. COMMUNITY, LEADERBOARD & ACHIEVEMENTS
+import { Leaderboard } from './components/sections/Leaderboard/Leaderboard';
+
+// 13. BEHIND THE SHIELD, FAQ & FINAL CTA
 import { BehindTheShield } from './components/sections/BehindTheShield/BehindTheShield';
-import { CyberShieldPhilosophy } from './components/sections/CyberShieldPhilosophy/CyberShieldPhilosophy';
 import { FaqSection } from './components/sections/FaqSection';
-import { ResourcesSection } from './components/sections/ResourcesSection';
-import { BeforeYouLeave } from './components/sections/BeforeYouLeave/BeforeYouLeave';
 import { FinalCta } from './components/sections/FinalCta';
+
+// Attack Detail Inspection Modal
+import { AttackModal } from './components/sections/AttackModal';
+import { attacksData, AttackDetail } from './data/attacksData';
 
 export const App: React.FC = () => {
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-  const [selectedAttackId, setSelectedAttackId] = useState<string | null>(null);
+  const [is3DLabOpen, setIs3DLabOpen] = useState<boolean>(false);
+  const [isAssistOpen, setIsAssistOpen] = useState<boolean>(false);
+  const [selectedAttack, setSelectedAttack] = useState<AttackDetail | null>(null);
 
   // Global shortcut to trigger search modal (Ctrl+K or Cmd+K)
   useEffect(() => {
@@ -68,171 +88,132 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Event listener for external components triggering the Attack Modal
+  useEffect(() => {
+    const handleOpenModal = (e: CustomEvent<string>) => {
+      const match = attacksData.find(a => a.id === e.detail);
+      if (match) setSelectedAttack(match);
+    };
+    window.addEventListener('open-attack-modal' as any, handleOpenModal);
+    return () => window.removeEventListener('open-attack-modal' as any, handleOpenModal);
+  }, []);
+
   return (
-    <div className="relative min-h-screen bg-cyber-void text-slate-100 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
-      {/* First-Session Cinematic Quick Boot Sequence */}
-      <BootSequence />
+    <div className="relative min-h-screen bg-[#0C0C0C] text-[#F2F0EA] font-sans selection:bg-[#FF5500]/25 selection:text-white overflow-x-hidden">
+      {/* 3D Multi-Layer Architectural Depth Atmosphere */}
+      <CyberMatrixBackground />
 
-      {/* Subtle Physical Digital Grain Noise Overlay */}
-      <div className="cyber-noise-overlay" aria-hidden="true" />
+      {/* Cookie & Session Access Protocol Gate */}
+      <CookieConsentModal />
 
-      {/* Top Hairline Scroll Progress Bar */}
+      {/* Crosshair Cursor on Desktop */}
+      <CyberCursor />
+
+      {/* Scroll Progress Bar */}
       <ScrollProgress />
 
-      {/* Interactive Background Particle & Network Mesh */}
-      <CyberBackground />
+      {/* Editorial Navigation Bar */}
+      <Navbar
+        onOpenSearch={() => setSearchModalOpen(true)}
+        onOpenLab={() => setIs3DLabOpen(true)}
+        onOpenAssist={() => setIsAssistOpen(true)}
+      />
 
-      {/* Main Sticky Navbar */}
-      <Navbar onOpenSearch={() => setSearchModalOpen(true)} />
-
-      {/* Main Content Assembly */}
+      {/* ─── MASTER CYBERSHIELD IMMERSIVE NARRATIVE FLOW ─── */}
       <main className="relative z-10 space-y-0">
-        {/* 1. Hero Section (Finalized, Approved Visual Identity) */}
-        <Hero />
+        {/* 01. Hero: Sculptural 3D Installation & Massive Editorial Headline */}
+        <Hero onOpenLab={() => setIs3DLabOpen(true)} />
 
-        {/* 2. Digital Defense Command Center */}
-        <DigitalDefenseCenter />
+        {/* 02. Threat Marquee: Dual-Direction Kinetic Threat Strip */}
+        <ThreatMarquee />
 
-        {/* 3. Cyber Threat Statistics */}
-        <Statistics />
+        {/* 03. About CyberShield: Dramatic High-Contrast Off-White Section */}
+        <AboutCyberShield />
 
-        {/* 4. What is a Cyber Attack? (4-Step Pipeline) */}
+        {/* 04. Threat Landscape: Attack Pipeline & Live Threat Radar Map */}
         <WhatIsAttack />
-
-        {/* 5. Types of Cyber Attacks (12 Attack Cards + Modals) */}
-        <AttackCards
-          selectedAttackId={selectedAttackId}
-          onClearSelectedAttack={() => setSelectedAttackId(null)}
-        />
-
-        {/* 6. Anatomy of an Attack (Interactive Kill-Chain Breakdown) */}
-        <AttackAnatomy />
-
-        {/* 7. How Cyber Attacks Work (Lifecycle) */}
-        <AttackLifecycle />
-
-        {/* 8. Cyber Threat Database (Searchable & Filterable Encyclopedia) */}
-        <ThreatDatabase />
-
-        {/* 9. Enter the Attack Simulator (Safe 5-Stage Progression) */}
-        <AttackSimulator />
-
-        {/* 10. Can You Spot the Attack? (Interactive Phishing Game) */}
-        <SpotTheAttack />
-
-        {/* 11. The 30-Second Security Test (Countdown Time-Attack Hotspots) */}
-        <SecurityTest30s />
-
-        {/* 12. Cyber Escape Room (3-Level Defensive Mini-Game) */}
-        <CyberEscape />
-
-        {/* 13. Build Your Cyber Armor (Layered Suit of Armor) */}
-        <CyberArmor />
-
-        {/* 14. Cyber Mirror (Attacker Perspective Exposure Diagnostic) */}
-        <CyberMirror />
-
-        {/* 15. Red Flag Wall (Floating Warning Cards & Social Engineering Reveals) */}
-        <RedFlagWall />
-
-        {/* 16. The Threat Radar (Central Sweeping Radar & Orbiting Nodes) */}
         <ThreatRadarMap />
 
-        {/* 17. Cyber Myths vs Facts (Interactive Flip Cards) */}
-        <CyberMyths />
+        {/* 05. How Attacks Work: 6-Stage Kill Chain Lifecycle & Attack Story */}
+        <AttackLifecycle />
+        <FeaturedThreatStory />
 
-        {/* 18. Real-World Impact */}
-        <RealWorldImpact />
-
-        {/* 19. Prevention Center (9 Defense Pillars) */}
+        {/* 06. Protection Layers, Attack vs Prevention Matrix & 3D Defense Laboratory */}
         <PreventionCenter />
+        <AttackComparison />
+        <CyberShieldLab onOpenLab={() => setIs3DLabOpen(true)} />
 
-        {/* 20. Trust But Verify (Verification Protocols Runbook) */}
-        <TrustButVerify />
-
-        {/* 21. If This Happens, Do This (Emergency Action Quick Response Cards) */}
-        <EmergencyResponse />
-
-        {/* 22. Interactive Phishing Simulator Quiz */}
-        <PhishingSimulator />
-
-        {/* 23. CyberShield Threat Analyzer (URL & Message Heuristic Scanner) */}
+        {/* 07. Threat Analyzer: Flagship In-Browser Link & Message Inspection Engine */}
         <ThreatAnalyzer />
 
-        {/* 24. How Cyber-Ready Are You? (Personalized Readiness Profile) */}
-        <CyberReadiness />
+        {/* 08. Cyber Intelligence & Core Vectors */}
+        <CyberIntelligenceGrid />
+        <ThreatsWeTrack />
 
-        {/* 25. Your Digital DNA (Security Fingerprint & Archetype) */}
-        <DigitalDNA />
+        {/* 09. Challenges & Drills: Safe Kill Chain Drills & Deception Triage */}
+        <AttackSimulator />
+        <SpotTheAttack />
+        <PhishingSimulator />
 
-        {/* 26. Build Your Security Level (Security Journey Challenges) */}
+        {/* 10. Cyber Learning Journey: 5-Stage Progression Roadmap */}
         <SecurityJourney />
 
-        {/* 27. You're Under Attack. What Do You Do? (Crisis Decision Drills) */}
-        <DecisionScenarios />
+        {/* 11. Security Readiness & Personal Defense Suite */}
+        <CyberReadiness />
+        <CyberArmor />
+        <CyberMirror />
+        <CyberMyths />
 
-        {/* 28. Security Constellation (Connected Layered Defense Galaxy) */}
-        <SecurityConstellation />
-
-        {/* 29. Ask CyberShield (Conversational Defense Assistant) */}
-        <AskCyberShield />
-
-        {/* 30. Threat Level Dashboard (SOC Simulation) */}
-        <ThreatDashboard />
-
-        {/* 31. Threat Watch (Cyber News Without The Noise) */}
-        <ThreatWatch />
-
-        {/* 32. How Cybersecurity Evolved (Horizontal Timeline) */}
-        <CyberEvolutionTimeline />
-
-        {/* 33. Security Tips (10 Rules of Digital Safety) */}
+        {/* Threat Encyclopedia, Global Statistics & Campus Defense */}
+        <ThreatDatabase />
+        <Statistics />
         <SecurityTips />
-
-        {/* 34. Cyber Word of the Day & CyberDefender Achievements */}
-        <section className="relative py-16 bg-cyber-void cyber-grid-bg border-t border-slate-800">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
-            <CyberWordOfTheDay />
-            <CyberAchievements />
-          </div>
-        </section>
-
-        {/* 35. Cybersecurity For Students */}
         <StudentCyber />
 
-        {/* 36. Incident Response Protocol */}
-        <IncidentResponse />
+        {/* 12. Community Leaderboard & Achievements */}
+        <Leaderboard />
 
-        {/* 37. Cyber Attack vs Prevention Matrix */}
-        <AttackComparison />
-
-        {/* 38. Behind the Shield (Creator Profile, Story Timeline & Mission) */}
+        {/* 13. Behind The Shield, FAQ & Final Launch CTA */}
         <BehindTheShield />
-
-        {/* 39. CyberShield Philosophy & Final Shield Moment */}
-        <CyberShieldPhilosophy />
-
-        {/* 40. FAQ Section */}
         <FaqSection />
-
-        {/* 41. Resources & Career Hub */}
-        <ResourcesSection />
-
-        {/* 42. Before You Leave (One Last Question CTA) */}
-        <BeforeYouLeave />
-
-        {/* 43. Final Call to Action */}
-        <FinalCta />
+        <FinalCta onOpenLab={() => setIs3DLabOpen(true)} />
       </main>
 
-      {/* 44. Footer & Compliance */}
+      {/* Minimal Editorial Footer */}
       <Footer />
 
-      {/* Quick Search Modal */}
+      {/* Floating Defense Assistant Launcher */}
+      <CyberAssistLauncher
+        isOpen={isAssistOpen}
+        onToggle={() => setIsAssistOpen(!isAssistOpen)}
+      />
+
+      {/* Quick Search Modal (⌘K) */}
       <SearchModal
         isOpen={searchModalOpen}
         onClose={() => setSearchModalOpen(false)}
-        onSelectAttack={(id) => setSelectedAttackId(id)}
+        onSelectAttack={(attackId) => {
+          const match = attacksData.find(a => a.id === attackId);
+          if (match) setSelectedAttack(match);
+        }}
+      />
+
+      {/* Cyber Attack Detail Modal */}
+      <AttackModal
+        attack={selectedAttack}
+        onClose={() => setSelectedAttack(null)}
+      />
+
+      {/* Interactive 3D Cyber Defense Laboratory Modal */}
+      <Cyber3DViewerModal
+        isOpen={is3DLabOpen}
+        onClose={() => setIs3DLabOpen(false)}
+      />
+
+      {/* Shield AI Defense Assistant Modal */}
+      <CyberAssistModal
+        isOpen={isAssistOpen}
+        onClose={() => setIsAssistOpen(false)}
       />
     </div>
   );

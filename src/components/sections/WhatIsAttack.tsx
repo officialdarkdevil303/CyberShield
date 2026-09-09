@@ -62,7 +62,7 @@ export const WhatIsAttack: React.FC = () => {
         {/* 4-Step Interactive Pipeline Visualization */}
         <div className="mt-4">
           <div className="text-center mb-6">
-            <span className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+            <span className="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider">
               INTERACTIVE ATTACK TRANSMISSION PIPELINE (CLICK TO INSPECT)
             </span>
           </div>
@@ -81,13 +81,13 @@ export const WhatIsAttack: React.FC = () => {
                   onMouseEnter={() => playSound('hover')}
                   className={`text-left p-5 rounded-2xl transition-all duration-300 relative border flex flex-col justify-between ${
                     isSelected
-                      ? 'bg-cyber-navy border-cyan-400 shadow-neon-cyan scale-[1.02]'
-                      : 'bg-cyber-slate/40 border-slate-700/60 hover:border-cyan-500/40 hover:bg-cyber-navy/50'
+                      ? 'bg-cyber-navy border-blue-400 shadow-neon-blue scale-[1.02]'
+                      : 'bg-cyber-slate/40 border-slate-700/60 hover:border-blue-500/40 hover:bg-cyber-navy/50'
                   }`}
                 >
                   {/* Step Connector Arrow on Desktop */}
                   {idx < steps.length - 1 && (
-                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-cyber-dark border border-cyan-500/50 flex items-center justify-center text-cyan-400 text-xs shadow-md">
+                    <div className="hidden lg:block absolute -right-3 top-1/2 -translate-y-1/2 z-20 w-6 h-6 rounded-full bg-cyber-dark border border-blue-500/50 flex items-center justify-center text-blue-400 text-xs shadow-md">
                       <ArrowRight className="w-3 h-3" />
                     </div>
                   )}
@@ -101,7 +101,7 @@ export const WhatIsAttack: React.FC = () => {
                             : step.color === 'amber'
                             ? 'bg-amber-500/10 text-amber-400 border border-amber-500/30'
                             : step.color === 'cyan'
-                            ? 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/30'
+                            ? 'bg-blue-500/10 text-blue-400 border border-blue-500/30'
                             : 'bg-purple-500/10 text-purple-400 border border-purple-500/30'
                         }`}
                       >
@@ -121,10 +121,10 @@ export const WhatIsAttack: React.FC = () => {
                   </div>
 
                   <div className="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] font-mono">
-                    <span className={isSelected ? 'text-cyan-400 font-bold' : 'text-slate-500'}>
+                    <span className={isSelected ? 'text-blue-400 font-bold' : 'text-slate-500'}>
                       {isSelected ? 'ACTIVE STAGE' : 'CLICK TO VIEW'}
                     </span>
-                    <div className={`w-2 h-2 rounded-full ${isSelected ? 'bg-cyan-400 animate-ping' : 'bg-slate-600'}`} />
+                    <div className={`w-2 h-2 rounded-full ${isSelected ? 'bg-blue-400 animate-ping' : 'bg-slate-600'}`} />
                   </div>
                 </button>
               );
@@ -132,10 +132,10 @@ export const WhatIsAttack: React.FC = () => {
           </div>
 
           {/* Detailed Selected Stage Inspection Box */}
-          <div className="mt-8 p-6 rounded-2xl bg-cyber-navy/90 border border-cyan-500/40 glass-panel shadow-2xl animate-fadeIn">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-cyan-500/20 pb-4 mb-4">
+          <div className="mt-8 p-6 rounded-2xl bg-cyber-navy/90 border border-blue-500/40 glass-panel shadow-2xl animate-fadeIn">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-blue-500/20 pb-4 mb-4">
               <div>
-                <div className="text-xs font-mono text-cyan-400 font-bold uppercase tracking-wider">
+                <div className="text-xs font-mono text-blue-400 font-bold uppercase tracking-wider">
                   STAGE DEEP-DIVE ANALYSIS
                 </div>
                 <h4 className="text-xl font-display font-extrabold text-white mt-0.5">
@@ -147,7 +147,7 @@ export const WhatIsAttack: React.FC = () => {
                 {steps[activeStep].keywords.map((kw, i) => (
                   <span
                     key={i}
-                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-cyan-950/60 text-cyan-300 border border-cyan-500/30"
+                    className="text-xs font-mono px-2.5 py-1 rounded-lg bg-blue-950/60 text-blue-300 border border-blue-500/30"
                   >
                     #{kw}
                   </span>
@@ -160,7 +160,7 @@ export const WhatIsAttack: React.FC = () => {
             </p>
 
             <div className="mt-4 pt-3 border-t border-slate-800 flex items-center gap-2 text-xs text-slate-400">
-              <Info className="w-4 h-4 text-cyan-400 shrink-0" />
+              <Info className="w-4 h-4 text-blue-400 shrink-0" />
               <span>
                 CyberShield Defense Insight: Breaking the chain at any stage (e.g. stopping the vector via email filters or protecting the target with MFA) neutralizes the entire attack.
               </span>

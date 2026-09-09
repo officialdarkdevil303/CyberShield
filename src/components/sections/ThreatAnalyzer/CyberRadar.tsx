@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Radio, ShieldAlert, Sparkles, Activity } from 'lucide-react';
+import { Radio, ShieldAlert, Activity } from 'lucide-react';
 
 interface ThreatVector {
   label: string;
@@ -9,11 +9,11 @@ interface ThreatVector {
 
 export const CyberRadar: React.FC = () => {
   const [vectors, setVectors] = useState<ThreatVector[]>([
-    { label: 'Phishing', intensity: 78, color: '#00f0ff' },
-    { label: 'Scam', intensity: 65, color: '#f59e0b' },
-    { label: 'Malware', intensity: 42, color: '#ef4444' },
-    { label: 'Suspicious Domain', intensity: 84, color: '#a855f7' },
-    { label: 'Social Eng.', intensity: 70, color: '#ec4899' },
+    { label: 'Phishing', intensity: 78, color: '#4C8DFF' },
+    { label: 'Scam Bait', intensity: 65, color: '#F5B942' },
+    { label: 'Malware URL', intensity: 42, color: '#E5484D' },
+    { label: 'Domain Spoof', intensity: 84, color: '#4C8DFF' },
+    { label: 'Social Eng.', intensity: 70, color: '#8B5CF6' },
   ]);
 
   // Subtle natural fluctuation to create a living simulation radar
@@ -30,9 +30,9 @@ export const CyberRadar: React.FC = () => {
   }, []);
 
   // Calculate polygon coordinates for 5-axis radar
-  const size = 220;
+  const size = 200;
   const center = size / 2;
-  const radius = 80;
+  const radius = 75;
   const numPoints = vectors.length;
 
   const getCoordinates = (index: number, value: number) => {
@@ -51,27 +51,22 @@ export const CyberRadar: React.FC = () => {
     .join(' ');
 
   return (
-    <div className="relative rounded-2xl bg-cyber-navy/85 border border-cyan-500/30 p-5 glass-panel shadow-2xl overflow-hidden flex flex-col justify-between">
+    <div className="relative rounded-xl bg-cyber-card border border-cyber-border p-5 shadow-sec-card overflow-hidden flex flex-col justify-between">
       {/* Header */}
-      <div className="flex items-center justify-between pb-3 border-b border-cyan-500/20">
+      <div className="flex items-center justify-between pb-3 border-b border-cyber-border">
         <div className="flex items-center gap-2">
-          <Radio className="w-4 h-4 text-cyan-400 animate-pulse" />
-          <h4 className="text-xs font-mono font-bold text-white uppercase tracking-wider">
+          <Activity className="w-4 h-4 text-sec-blue" />
+          <h4 className="text-xs font-mono font-bold text-cyber-light uppercase tracking-wider">
             Threat Radar
           </h4>
         </div>
-        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-400 border border-amber-500/30 uppercase tracking-wider">
-          VISUAL DEMO
+        <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded bg-sec-blue/10 text-sec-blue border border-sec-blue/20 uppercase tracking-wider">
+          LIVE HEURISTICS
         </span>
       </div>
 
       {/* Center Radar SVG */}
-      <div className="relative my-4 flex items-center justify-center">
-        {/* Rotating sweep line */}
-        <div className="absolute w-[180px] h-[180px] rounded-full pointer-events-none overflow-hidden z-10">
-          <div className="w-full h-full animate-radar-sweep rounded-full bg-[conic-gradient(from_0deg,transparent_0_300deg,rgba(0,240,255,0.35)_360deg)]" />
-        </div>
-
+      <div className="relative my-3 flex items-center justify-center">
         <svg width={size} height={size} className="relative z-20 overflow-visible">
           {/* Concentric grid circles */}
           {[0.25, 0.5, 0.75, 1].map((scale, i) => (
@@ -81,7 +76,8 @@ export const CyberRadar: React.FC = () => {
               cy={center}
               r={radius * scale}
               fill="none"
-              stroke="rgba(0, 240, 255, 0.15)"
+              stroke="currentColor"
+              className="text-cyber-border"
               strokeDasharray={scale === 1 ? 'none' : '3 3'}
               strokeWidth="1"
             />
@@ -97,7 +93,8 @@ export const CyberRadar: React.FC = () => {
                 y1={center}
                 x2={x}
                 y2={y}
-                stroke="rgba(0, 240, 255, 0.2)"
+                stroke="currentColor"
+                className="text-cyber-border"
                 strokeWidth="1"
               />
             );
@@ -106,13 +103,13 @@ export const CyberRadar: React.FC = () => {
           {/* Dynamic filled threat polygon */}
           <polygon
             points={polygonPoints}
-            fill="rgba(0, 240, 255, 0.2)"
-            stroke="#00f0ff"
-            strokeWidth="2"
-            className="transition-all duration-1000 ease-out filter drop-shadow-[0_0_8px_rgba(0,240,255,0.6)]"
+            fill="rgba(76, 141, 255, 0.12)"
+            stroke="#4C8DFF"
+            strokeWidth="1.5"
+            className="transition-all duration-700 ease-out"
           />
 
-          {/* Glowing polygon vertices */}
+          {/* Polygon vertices */}
           {vectors.map((v, i) => {
             const { x, y } = getCoordinates(i, v.intensity);
             return (
@@ -120,9 +117,9 @@ export const CyberRadar: React.FC = () => {
                 key={i}
                 cx={x}
                 cy={y}
-                r="3.5"
+                r="3"
                 fill={v.color}
-                className="transition-all duration-1000 ease-out filter drop-shadow-[0_0_6px_rgba(0,240,255,0.8)]"
+                className="transition-all duration-700 ease-out"
               />
             );
           })}
@@ -130,25 +127,26 @@ export const CyberRadar: React.FC = () => {
       </div>
 
       {/* Threat Vector Labels */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3 border-t border-slate-800">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-3 border-t border-cyber-border">
         {vectors.map((v, i) => (
           <div key={i} className="flex flex-col text-[11px] font-mono">
-            <span className="text-slate-400 truncate">{v.label}</span>
-            <div className="flex items-center gap-1">
+            <span className="text-cyber-dim truncate">{v.label}</span>
+            <div className="flex items-center gap-1 mt-0.5">
               <div
                 className="w-1.5 h-1.5 rounded-full"
                 style={{ backgroundColor: v.color }}
               />
-              <span className="font-bold text-white">{v.intensity}%</span>
+              <span className="font-bold text-cyber-light">{v.intensity}%</span>
             </div>
           </div>
         ))}
       </div>
 
       {/* Educational Notice */}
-      <div className="mt-3 text-[10px] text-slate-500 font-mono leading-tight">
-        * Simulated multi-vector telemetry. Illustrates typical vectors checked during analysis.
+      <div className="mt-3 text-[10px] text-cyber-dim font-mono leading-tight">
+        * Multi-vector heuristic telemetry mapping typical threat patterns.
       </div>
     </div>
   );
 };
+

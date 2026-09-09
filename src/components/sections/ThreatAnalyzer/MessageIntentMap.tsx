@@ -36,7 +36,7 @@ export const MessageIntentMap: React.FC<MessageIntentMapProps> = ({ intents }) =
       case 'Financial Scam':
         return 'text-amber-400 border-amber-500/40 bg-amber-950/40';
       case 'Phishing':
-        return 'text-cyan-400 border-cyan-500/40 bg-cyan-950/40 shadow-neon-cyan';
+        return 'text-blue-400 border-blue-500/40 bg-blue-950/40 shadow-neon-blue';
       case 'Social Engineering':
         return 'text-purple-400 border-purple-500/40 bg-purple-950/40 shadow-neon-purple';
       case 'Impersonation':
@@ -73,12 +73,12 @@ export const MessageIntentMap: React.FC<MessageIntentMapProps> = ({ intents }) =
         </div>
 
         {/* Connecting Vertical Stem */}
-        <div className="w-0.5 h-6 bg-gradient-to-b from-purple-500 to-cyan-500/40 my-1" />
+        <div className="w-0.5 h-6 bg-gradient-to-b from-purple-500 to-blue-500/40 my-1" />
 
         {/* Branch Splitter Bar */}
         {activeIntents.length > 1 && (
-          <div className="w-4/5 h-0.5 bg-cyan-500/30 mb-4 relative">
-            <div className="absolute left-1/2 -top-1 -translate-x-1/2 w-2 h-2 rounded-full bg-cyan-400" />
+          <div className="w-4/5 h-0.5 bg-blue-500/30 mb-4 relative">
+            <div className="absolute left-1/2 -top-1 -translate-x-1/2 w-2 h-2 rounded-full bg-blue-400" />
           </div>
         )}
 

@@ -14,7 +14,7 @@ export const AttackAnatomy: React.FC = () => {
   };
 
   return (
-    <section id="attack-anatomy" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-cyan-500/20">
+    <section id="attack-anatomy" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-blue-500/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         <SectionHeader
           badge="KILL-CHAIN DISSECTION"
@@ -31,8 +31,8 @@ export const AttackAnatomy: React.FC = () => {
               onClick={() => handleSelect(m.id)}
               className={`px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all border ${
                 selectedModelId === m.id
-                  ? 'bg-cyan-500 text-slate-950 border-cyan-400 shadow-neon-cyan scale-105'
-                  : 'bg-cyber-navy/80 text-slate-400 border-slate-800 hover:border-cyan-500/40 hover:text-white'
+                  ? 'bg-blue-500 text-slate-950 border-blue-400 shadow-neon-blue scale-105'
+                  : 'bg-cyber-navy/80 text-slate-400 border-slate-800 hover:border-blue-500/40 hover:text-white'
               }`}
             >
               {m.name}

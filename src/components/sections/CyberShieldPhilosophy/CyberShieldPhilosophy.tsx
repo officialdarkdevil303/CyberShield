@@ -19,7 +19,7 @@ export const CyberShieldPhilosophy: React.FC = () => {
       tagline: 'Question unexpected requests.',
       description: 'Pause whenever a communication demands urgent action, offers unrealistic rewards, or invokes fear.',
       icon: Brain,
-      color: 'border-cyan-500/40 text-cyan-400 bg-cyan-950/20'
+      color: 'border-blue-500/40 text-blue-400 bg-blue-950/20'
     },
     {
       step: '02',
@@ -40,7 +40,7 @@ export const CyberShieldPhilosophy: React.FC = () => {
   ];
 
   return (
-    <section id="philosophy" className="relative py-24 bg-gradient-to-b from-cyber-void via-cyber-dark to-cyber-void border-t border-cyan-500/20 overflow-hidden">
+    <section id="philosophy" className="relative py-24 bg-gradient-to-b from-cyber-void via-cyber-dark to-cyber-void border-t border-blue-500/20 overflow-hidden">
       {/* Background Glowing Shield */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20 transform scale-125">
         <GlowingShield size="hero" />
@@ -49,14 +49,14 @@ export const CyberShieldPhilosophy: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
         {/* Core Statement Banner */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-xs font-mono text-cyan-300">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-500/10 border border-blue-500/30 text-xs font-mono text-blue-300">
+            <Sparkles className="w-3.5 h-3.5 text-blue-400" />
             <span className="font-bold tracking-wider">CYBERSHIELD PHILOSOPHY</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl font-display font-extrabold text-white tracking-tight leading-tight">
             "SECURITY IS NOT A PRODUCT.<br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500">
               IT'S A HABIT."
             </span>
           </h2>
@@ -105,9 +105,9 @@ export const CyberShieldPhilosophy: React.FC = () => {
         </div>
 
         {/* Final Shield Moment Card */}
-        <div className="p-8 sm:p-12 rounded-3xl bg-cyber-navy/95 border border-cyan-500/40 glass-panel shadow-2xl text-center space-y-6 max-w-4xl mx-auto">
-          <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-0.5 shadow-neon-cyan flex items-center justify-center">
-            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-cyan-400">
+        <div className="p-8 sm:p-12 rounded-3xl bg-cyber-navy/95 border border-blue-500/40 glass-panel shadow-2xl text-center space-y-6 max-w-4xl mx-auto">
+          <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-tr from-blue-500 via-blue-600 to-purple-600 p-0.5 shadow-neon-blue flex items-center justify-center">
+            <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-blue-400">
               <ShieldCheck className="w-10 h-10 animate-pulse" />
             </div>
           </div>
@@ -116,7 +116,7 @@ export const CyberShieldPhilosophy: React.FC = () => {
             <h3 className="text-2xl sm:text-4xl font-display font-extrabold text-white">
               THE INTERNET IS FULL OF SIGNALS.
             </h3>
-            <p className="text-base sm:text-xl font-display font-bold text-cyan-300">
+            <p className="text-base sm:text-xl font-display font-bold text-blue-300">
               LEARN TO RECOGNIZE THE DANGER.
             </p>
           </div>
@@ -126,7 +126,7 @@ export const CyberShieldPhilosophy: React.FC = () => {
             <button
               onClick={() => handleScroll('#threat-analyzer')}
               onMouseEnter={() => playSound('hover')}
-              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-display font-extrabold text-xs shadow-neon-cyan hover:shadow-neon-cyan-lg transition-all flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-gradient-to-r from-blue-500 to-blue-600 text-slate-950 font-display font-extrabold text-xs shadow-neon-blue hover:shadow-neon-blue-lg transition-all flex items-center gap-2"
             >
               <Globe className="w-4 h-4 text-slate-950" />
               <span>SCAN SOMETHING (URL/MSG)</span>
@@ -135,7 +135,7 @@ export const CyberShieldPhilosophy: React.FC = () => {
             <button
               onClick={() => handleScroll('#cyber-escape')}
               onMouseEnter={() => playSound('hover')}
-              className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-display font-extrabold text-xs border border-slate-700 hover:border-cyan-400 transition-all flex items-center gap-2"
+              className="px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-display font-extrabold text-xs border border-slate-700 hover:border-blue-400 transition-all flex items-center gap-2"
             >
               <Trophy className="w-4 h-4 text-emerald-400" />
               <span>START A CHALLENGE (ESCAPE ROOM)</span>

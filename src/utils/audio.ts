@@ -11,7 +11,7 @@ const getAudioContext = () => {
     }
   }
   if (audioCtx && audioCtx.state === 'suspended') {
-    audioCtx.resume();
+    audioCtx.resume().catch(() => {});
   }
   return audioCtx;
 };
@@ -27,7 +27,7 @@ export const toggleAudio = (enable?: boolean): boolean => {
 
 export const isAudioEnabled = () => soundEnabled;
 
-export const playSound = (type: 'hover' | 'click' | 'success' | 'alert' | 'scan' | 'pop') => {
+export const playSound = (type: 'hover' | 'click' | 'success' | 'alert' | 'scan' | 'pop' | 'shield') => {
   if (!soundEnabled) return;
   try {
     const ctx = getAudioContext();
@@ -100,6 +100,16 @@ export const playSound = (type: 'hover' | 'click' | 'success' | 'alert' | 'scan'
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
         osc.start(now);
         osc.stop(now + 0.05);
+        break;
+
+      case 'shield':
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(580, now);
+        osc.frequency.exponentialRampToValueAtTime(1180, now + 0.18);
+        gain.gain.setValueAtTime(0.04, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
+        osc.start(now);
+        osc.stop(now + 0.2);
         break;
     }
   } catch {

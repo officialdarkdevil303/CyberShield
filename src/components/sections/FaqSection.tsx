@@ -3,10 +3,12 @@ import { HelpCircle, ChevronDown, Search, ShieldCheck } from 'lucide-react';
 import { faqData, FaqItem } from '../../data/faqData';
 import { SectionHeader } from '../common/SectionHeader';
 import { playSound } from '../../utils/audio';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 
 export const FaqSection: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>('faq-1');
   const [searchTerm, setSearchTerm] = useState<string>('');
+  const [ref, isVisible] = useScrollReveal({ threshold: 0.08 });
 
   const filteredFaqs = faqData.filter(
     (item) =>
@@ -21,24 +23,32 @@ export const FaqSection: React.FC = () => {
   };
 
   return (
-    <section id="faq" className="relative py-24 bg-cyber-void border-t border-cyan-500/10">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <section id="faq" className="relative py-20 bg-cyber-void border-b border-cyber-border cyber-grid-dots">
+      <div
+        ref={ref as React.RefObject<HTMLDivElement>}
+        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10"
+        style={{
+          opacity: isVisible ? 1 : 0,
+          transform: isVisible ? 'translateY(0)' : 'translateY(24px)',
+          transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
+        }}
+      >
         <SectionHeader
-          badge="Knowledge Base"
+          badge="KNOWLEDGE BASE"
           title="FREQUENTLY ASKED QUESTIONS"
-          subtitle="Clear, jargon-free answers to the most common cybersecurity, privacy, and incident containment questions."
-          glowColor="purple"
+          subtitle="Clear, precise answers to common cybersecurity, authentication, and incident triage questions."
+          badgeVariant="blue"
         />
 
         {/* Search filter input */}
-        <div className="relative mb-8 max-w-md mx-auto">
-          <Search className="w-4 h-4 text-cyan-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <div className="relative mb-6 max-w-md mx-auto">
+          <Search className="w-4 h-4 text-cyber-dim absolute left-3.5 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search FAQs (e.g. MFA, phone, hacked, ransomware)..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-cyber-navy/90 border border-slate-700 focus:border-cyan-400 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none glass-panel"
+            placeholder="Search FAQs (e.g. MFA, malware, passwords)..."
+            className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-cyber-surface border border-cyber-border focus:border-sec-blue text-xs sm:text-sm text-cyber-light placeholder-cyber-dim focus:outline-none transition-all font-mono shadow-xs"
           />
         </div>
 
@@ -49,39 +59,39 @@ export const FaqSection: React.FC = () => {
             return (
               <div
                 key={faq.id}
-                className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
+                className={`rounded-xl border transition-all duration-200 overflow-hidden ${
                   isExpanded
-                    ? 'bg-cyber-navy/95 border-purple-500/60 shadow-[0_0_20px_rgba(168,85,247,0.2)]'
-                    : 'bg-cyber-slate/30 border-slate-700/60 hover:border-purple-500/40 hover:bg-cyber-navy/50'
+                    ? 'bg-cyber-card border-sec-blue shadow-sec-card'
+                    : 'bg-cyber-surface border-cyber-border hover:border-cyber-border/80'
                 }`}
               >
                 <button
                   onClick={() => toggleFaq(faq.id)}
                   onMouseEnter={() => playSound('hover')}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 focus:outline-none"
+                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 focus:outline-none cursor-pointer"
                   aria-expanded={isExpanded}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-purple-500/10 text-purple-300 border border-purple-500/30 shrink-0">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-cyber-card text-cyber-dim border border-cyber-border shrink-0">
                       {faq.category}
                     </span>
-                    <h3 className="text-base sm:text-lg font-display font-bold text-white">
+                    <h3 className="text-sm sm:text-base font-display font-bold text-cyber-light">
                       {faq.question}
                     </h3>
                   </div>
 
-                  <div className="w-8 h-8 rounded-xl bg-slate-900 border border-slate-700 flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-md bg-cyber-card border border-cyber-border flex items-center justify-center shrink-0">
                     <ChevronDown
-                      className={`w-4 h-4 text-purple-400 transition-transform duration-300 ${
-                        isExpanded ? 'rotate-180' : ''
+                      className={`w-3.5 h-3.5 text-cyber-dim transition-transform duration-200 ${
+                        isExpanded ? 'rotate-180 text-sec-blue' : ''
                       }`}
                     />
                   </div>
                 </button>
 
                 {isExpanded && (
-                  <div className="px-5 sm:px-6 pb-6 pt-1 border-t border-slate-800 animate-fadeIn">
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                  <div className="px-5 sm:px-6 pb-5 pt-1 border-t border-cyber-border animate-fadeIn">
+                    <p className="text-xs sm:text-sm text-cyber-muted leading-relaxed font-sans">
                       {faq.answer}
                     </p>
                   </div>
@@ -91,9 +101,9 @@ export const FaqSection: React.FC = () => {
           })}
 
           {filteredFaqs.length === 0 && (
-            <div className="text-center py-10 text-slate-400">
-              <HelpCircle className="w-10 h-10 mx-auto text-slate-600 mb-2" />
-              <p className="text-sm">No FAQ entries match "{searchTerm}".</p>
+            <div className="text-center py-10 text-cyber-muted font-mono text-xs">
+              <HelpCircle className="w-8 h-8 mx-auto text-cyber-dim mb-2" />
+              <p>No FAQ entries match "{searchTerm}".</p>
             </div>
           )}
         </div>
@@ -101,3 +111,4 @@ export const FaqSection: React.FC = () => {
     </section>
   );
 };
+

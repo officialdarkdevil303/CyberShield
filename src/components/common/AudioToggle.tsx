@@ -16,23 +16,23 @@ export const AudioToggle: React.FC = () => {
   return (
     <button
       onClick={handleToggle}
-      className={`relative inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-mono transition-all border ${
+      className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono transition-all border whitespace-nowrap shrink-0 cursor-pointer ${
         enabled
-          ? 'bg-cyan-950/60 border-cyan-500/50 text-cyan-300 shadow-[0_0_12px_rgba(0,240,255,0.3)] hover:border-cyan-400'
-          : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:text-slate-200'
+          ? 'bg-[#161616] hover:bg-[#20201E] border-[#FF5500]/40 text-[#FF5500]'
+          : 'bg-[#161616] hover:bg-[#20201E] border-[#262624] text-[#9A9A95]'
       }`}
       title={enabled ? 'Mute Cyber Audio FX' : 'Enable Cyber Audio FX'}
       aria-label="Toggle sound effects"
     >
       {enabled ? (
         <>
-          <Volume2 className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-          <span className="hidden sm:inline">SFX ON</span>
+          <Volume2 className="w-3.5 h-3.5 text-[#FF5500] shrink-0" />
+          <span className="hidden sm:inline whitespace-nowrap text-[11px] font-bold">SFX ON</span>
         </>
       ) : (
         <>
-          <VolumeX className="w-3.5 h-3.5 text-slate-400" />
-          <span className="hidden sm:inline">SFX OFF</span>
+          <VolumeX className="w-3.5 h-3.5 text-[#9A9A95] shrink-0" />
+          <span className="hidden sm:inline whitespace-nowrap text-[11px]">MUTED</span>
         </>
       )}
     </button>

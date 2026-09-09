@@ -97,7 +97,7 @@ export const EmergencyResponse: React.FC = () => {
 
           {/* Don't Panic Summary Box */}
           <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 text-xs sm:text-sm text-slate-300 font-sans leading-relaxed">
-            <strong className="text-cyan-300 font-mono block mb-1">Reality Check: </strong>
+            <strong className="text-blue-300 font-mono block mb-1">Reality Check: </strong>
             {activeRunbook.dontPanicSummary}
           </div>
 
@@ -120,9 +120,9 @@ export const EmergencyResponse: React.FC = () => {
             </div>
 
             {/* Next Step */}
-            <div className="p-5 rounded-xl bg-cyan-950/20 border border-cyan-500/40 space-y-2 flex flex-col justify-between">
+            <div className="p-5 rounded-xl bg-blue-950/20 border border-blue-500/40 space-y-2 flex flex-col justify-between">
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono font-extrabold text-cyan-400 uppercase tracking-widest block">
+                <span className="text-[10px] font-mono font-extrabold text-blue-400 uppercase tracking-widest block">
                   STEP 02: NEXT STEP (CONTAINMENT)
                 </span>
                 <h4 className="text-sm font-display font-bold text-white">
@@ -132,7 +132,7 @@ export const EmergencyResponse: React.FC = () => {
                   {activeRunbook.nextStep.details}
                 </p>
               </div>
-              <div className="pt-2 text-[10px] font-mono text-cyan-300">🛡️ Enforce session revocation</div>
+              <div className="pt-2 text-[10px] font-mono text-blue-300">🛡️ Enforce session revocation</div>
             </div>
 
             {/* When to Get Help */}

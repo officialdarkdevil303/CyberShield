@@ -30,7 +30,7 @@ export const CyberEvolutionTimeline: React.FC = () => {
   };
 
   return (
-    <section id="cyber-evolution" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-cyan-500/20">
+    <section id="cyber-evolution" className="relative py-24 bg-cyber-void cyber-grid-bg border-t border-blue-500/20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
         <SectionHeader
           badge="HISTORICAL CHRONOLOGY"

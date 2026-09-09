@@ -25,7 +25,7 @@ export const phishingScenarios: PhishingScenario[] = [
       <p>Our automated systems detected multiple unauthorized login attempts originating from an unverified IP address in Eastern Europe. To prevent unauthorized data breach, your university portal access will be permanently locked within <strong>4 hours</strong>.</p>
       <p>You must immediately verify your login credentials and synchronize your security key by clicking the secure link below:</p>
       <div class="my-4 p-3 bg-red-950/40 border border-red-500/40 rounded text-center">
-        <a href="#demo-link" class="text-cyan-400 underline font-mono text-sm hover:text-cyan-300">https://campus-sso.univ-portal-auth-service.net/verify-now?id=98412</a>
+        <a href="#demo-link" class="text-blue-400 underline font-mono text-sm hover:text-blue-300">https://campus-sso.univ-portal-auth-service.net/verify-now?id=98412</a>
       </div>
       <p>Failure to complete verification will result in immediate suspension of email, library, and examination portal privileges.</p>
       <p class="text-xs text-slate-400 mt-4">Campus Cyber Infrastructure Team &bull; Ticket #SYS-88491</p>
@@ -109,7 +109,7 @@ export const phishingScenarios: PhishingScenario[] = [
           <span class="font-bold text-slate-100">DocuSign Envelope Service</span>
         </div>
         <p class="text-sm">Human Resources sent you a document to review and complete:</p>
-        <p class="font-medium text-cyan-300 mt-2">"Q3_Compensation_&_Remote_Work_Policy_Update.pdf"</p>
+        <p class="font-medium text-blue-300 mt-2">"Q3_Compensation_&_Remote_Work_Policy_Update.pdf"</p>
         <div class="my-4 text-center">
           <span class="inline-block px-5 py-2.5 bg-yellow-500 text-slate-950 font-bold rounded cursor-pointer hover:bg-yellow-400">
             REVIEW DOCUMENT NOW

@@ -8,7 +8,7 @@ export const StudentCyber: React.FC = () => {
   const getStudentIcon = (iconName: string) => {
     switch (iconName) {
       case 'GraduationCap': return <GraduationCap className="w-6 h-6 text-purple-400" />;
-      case 'Laptop': return <Laptop className="w-6 h-6 text-cyan-400" />;
+      case 'Laptop': return <Laptop className="w-6 h-6 text-blue-400" />;
       case 'Wifi': return <Wifi className="w-6 h-6 text-blue-400" />;
       case 'BadgeDollarSign': return <BadgeDollarSign className="w-6 h-6 text-amber-400" />;
       case 'DownloadCloud': return <DownloadCloud className="w-6 h-6 text-rose-400" />;
@@ -73,7 +73,7 @@ export const StudentCyber: React.FC = () => {
         </div>
 
         {/* Free Student Resources Promo Banner */}
-        <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-purple-950/40 via-cyber-navy to-cyan-950/40 border border-purple-500/40 glass-panel flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
+        <div className="mt-12 p-6 rounded-2xl bg-gradient-to-r from-purple-950/40 via-cyber-navy to-blue-950/40 border border-purple-500/40 glass-panel flex flex-col sm:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="space-y-1 text-center sm:text-left">
             <h4 className="text-lg font-display font-bold text-white flex items-center justify-center sm:justify-start gap-2">
               <ShieldCheck className="w-5 h-5 text-purple-400" />

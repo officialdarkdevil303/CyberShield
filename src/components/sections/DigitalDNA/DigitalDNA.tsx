@@ -18,7 +18,7 @@ const ARCHETYPES: Archetype[] = [
     id: 'watchful-defender',
     name: 'THE WATCHFUL DEFENDER',
     badge: 'TOP TIER VIGILANCE',
-    color: 'from-cyan-400 to-blue-600',
+    color: 'from-blue-400 to-blue-600',
     description: 'You instinctively question unsolicited urgency, enforce hardware 2FA, and maintain long unique passphrases across all platforms.',
     dnaSequence: '0xCYBER_PASS_MFA_BACKUP_AIRGAP_VERIFIED',
     strengths: ['Phishing Triage', 'FIDO2 Hardware Auth', 'Zero-Trust Mindset']
@@ -76,7 +76,7 @@ export const DigitalDNA: React.FC = () => {
           <div className="lg:col-span-6 rounded-2xl bg-cyber-navy/95 border border-purple-500/40 p-8 glass-panel shadow-2xl flex flex-col items-center justify-center relative min-h-[420px]">
             {/* Concentric DNA Matrix Circles */}
             <div className="relative w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-purple-500/30 flex items-center justify-center animate-spin" style={{ animationDuration: '24s' }}>
-              <div className="w-5/6 h-5/6 rounded-full border border-dashed border-cyan-500/30 flex items-center justify-center">
+              <div className="w-5/6 h-5/6 rounded-full border border-dashed border-blue-500/30 flex items-center justify-center">
                 <div className="w-4/6 h-4/6 rounded-full border border-purple-500/40 flex items-center justify-center">
                   <div className="w-3/6 h-3/6 rounded-full border border-dotted border-emerald-500/40" />
                 </div>
@@ -85,12 +85,12 @@ export const DigitalDNA: React.FC = () => {
 
             {/* Glowing Central Fingerprint Core */}
             <div className="absolute inset-0 flex flex-col items-center justify-center z-10 pointer-events-none space-y-2">
-              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-cyan-400 p-0.5 shadow-neon-purple flex items-center justify-center">
+              <div className="w-20 h-20 rounded-2xl bg-gradient-to-tr from-purple-500 via-pink-500 to-blue-400 p-0.5 shadow-neon-purple flex items-center justify-center">
                 <div className="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center text-purple-300">
                   <Fingerprint className="w-10 h-10 animate-pulse" />
                 </div>
               </div>
-              <span className="text-[9px] font-mono font-bold text-cyan-300 bg-black/60 px-2 py-0.5 rounded border border-cyan-500/30">
+              <span className="text-[9px] font-mono font-bold text-blue-300 bg-black/60 px-2 py-0.5 rounded border border-blue-500/30">
                 DNA HASH SYNCHRONIZED
               </span>
             </div>
@@ -117,7 +117,7 @@ export const DigitalDNA: React.FC = () => {
               {currentArchetype.description}
             </p>
 
-            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono text-[11px] text-cyan-300 space-y-1">
+            <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 font-mono text-[11px] text-blue-300 space-y-1">
               <span className="text-[10px] text-slate-500 block uppercase">Cryptographic DNA Sequence:</span>
               <div className="truncate">{currentArchetype.dnaSequence}</div>
             </div>
@@ -143,7 +143,7 @@ export const DigitalDNA: React.FC = () => {
               <span className="text-[10px] font-mono text-slate-500">* Educational archetype profile</span>
               <button
                 onClick={handleNextArchetype}
-                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-cyan-300 border border-slate-700 text-xs font-mono flex items-center gap-1.5 transition-all"
+                className="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-200 hover:text-blue-300 border border-slate-700 text-xs font-mono flex items-center gap-1.5 transition-all"
               >
                 <span>Cycle Archetype</span>
                 <RefreshCw className="w-3 h-3" />

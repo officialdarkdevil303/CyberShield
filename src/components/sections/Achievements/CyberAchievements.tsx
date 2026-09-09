@@ -19,7 +19,7 @@ export const CyberAchievements: React.FC = () => {
       desc: 'Tested deceptive phishing messages and spotted social engineering triggers.',
       icon: 'Shield',
       unlocked: true,
-      color: 'text-cyan-400 border-cyan-500/40 bg-cyan-950/30'
+      color: 'text-blue-400 border-blue-500/40 bg-blue-950/30'
     },
     {
       id: 'link-checker',
@@ -65,15 +65,15 @@ export const CyberAchievements: React.FC = () => {
   };
 
   return (
-    <div className="rounded-2xl bg-cyber-navy/90 border border-slate-700/80 p-6 sm:p-8 glass-panel shadow-2xl space-y-6">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-4">
+    <div className="rounded-3xl bg-[#FFFFFF] border border-black/10 p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="flex items-center justify-between border-b border-black/10 pb-4">
         <div className="flex items-center gap-2.5">
-          <Trophy className="w-5 h-5 text-amber-400" />
-          <h4 className="text-base sm:text-lg font-display font-bold text-white">
+          <Trophy className="w-5 h-5 text-amber-500" />
+          <h4 className="text-base sm:text-lg font-display font-bold text-[#0C0C0C]">
             CYBERDEFENDER ACHIEVEMENTS
           </h4>
         </div>
-        <span className="text-xs font-mono text-cyan-300 font-bold">
+        <span className="text-xs font-mono text-[#FF5500] font-bold">
           {unlockedCount} of {badges.length} Badges Unlocked
         </span>
       </div>
@@ -83,26 +83,28 @@ export const CyberAchievements: React.FC = () => {
           <button
             key={badge.id}
             onClick={() => handleUnlockToggle(badge.id)}
-            className={`p-4 rounded-xl border text-left transition-all flex flex-col justify-between gap-2.5 ${
+            className={`p-4 rounded-2xl border text-left transition-all flex flex-col justify-between gap-2.5 cursor-pointer ${
               badge.unlocked
-                ? `${badge.color} shadow-lg scale-[1.02]`
-                : 'bg-slate-950/60 border-slate-800 text-slate-500 opacity-60 hover:opacity-100'
+                ? 'bg-[#E8E6DF]/70 border-black/15 shadow-xs scale-[1.02]'
+                : 'bg-[#E8E6DF]/30 border-black/5 text-[#555550] opacity-60 hover:opacity-100'
             }`}
           >
             <div className="flex items-center justify-between">
-              <span className="w-8 h-8 rounded-lg bg-black/40 border border-current flex items-center justify-center font-bold text-xs">
+              <span className={`w-8 h-8 rounded-lg border flex items-center justify-center font-bold text-xs ${
+                badge.unlocked ? 'bg-white border-black/10 text-[#FF5500]' : 'bg-transparent border-black/10 text-[#555550]'
+              }`}>
                 {badge.unlocked ? <CheckCircle2 className="w-4 h-4" /> : <Lock className="w-4 h-4" />}
               </span>
-              <span className="text-[9px] font-mono font-bold uppercase">
+              <span className="text-[9px] font-mono font-bold uppercase text-[#555550]">
                 {badge.unlocked ? 'UNLOCKED' : 'LOCKED'}
               </span>
             </div>
 
             <div>
-              <div className="text-xs font-display font-bold text-white">
+              <div className="text-xs font-display font-bold text-[#0C0C0C]">
                 {badge.name}
               </div>
-              <p className="text-[11px] text-slate-400 font-sans mt-1 leading-snug">
+              <p className="text-[11px] text-[#555550] font-sans mt-1 leading-snug">
                 {badge.desc}
               </p>
             </div>
@@ -110,7 +112,7 @@ export const CyberAchievements: React.FC = () => {
         ))}
       </div>
 
-      <div className="text-[10px] font-mono text-slate-500 flex items-center justify-between pt-1">
+      <div className="text-[10px] font-mono text-[#555550] flex items-center justify-between pt-1">
         <span>Session-based gamification badges. Interacting with learning modules unlocks defense ranks.</span>
       </div>
     </div>
