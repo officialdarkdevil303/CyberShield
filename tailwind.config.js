@@ -8,74 +8,91 @@ export default {
   theme: {
     extend: {
       colors: {
+        // Theme-reactive colors using CSS variables
+        cs: {
+          bg:              'var(--cs-bg)',
+          surface:         'var(--cs-surface)',
+          'surface-el':    'var(--cs-surface-elevated)',
+          'surface-card':  'var(--cs-surface-card)',
+          'surface-hover': 'var(--cs-surface-hover)',
+          'surface-modal': 'var(--cs-surface-modal)',
+
+          'text-primary':   'var(--cs-text-primary)',
+          'text-secondary': 'var(--cs-text-secondary)',
+          'text-muted':     'var(--cs-text-muted)',
+          'text-dim':       'var(--cs-text-dim)',
+          'text-inverse':   'var(--cs-text-inverse)',
+
+          border:        'var(--cs-border)',
+          'border-hover': 'var(--cs-border-hover)',
+          'border-active':'var(--cs-border-active)',
+
+          primary:        'var(--cs-primary)',
+          'primary-hover':'var(--cs-primary-hover)',
+          'primary-text': 'var(--cs-primary-text)',
+          accent:         'var(--cs-accent)',
+
+          success:  'var(--cs-success)',
+          warning:  'var(--cs-warning)',
+          danger:   'var(--cs-danger)',
+          info:     'var(--cs-info)',
+        },
+
+        // Legacy color aliases (backwards compat for components not yet updated)
         cyber: {
-          // Editorial Monochromatic Foundations
-          void:         '#0C0C0C',
-          charcoal:     '#121212',
-          surface:      '#161616',
-          panel:        '#181818',
-          'panel-hover':'#222220',
-          dark:         '#0C0C0C',
-          navy:         '#111111',
-          slate:        '#1A1A18',
-          border:       '#262624',
-          card:         '#141414',
-          subtle:       '#161615',
-
-          // Typography Tones
-          light: '#F2F0EA',
-          warm:  '#E8E6DF',
-          muted: '#9A9A95',
-          dim:   '#666662',
-
-          // High Contrast Editorial Light Inversion
-          bone:  '#F2F0EA',
-          paper: '#EAE8E1',
-          ink:   '#0C0C0C',
-
-          // Tactile Security Accents
-          accent: '#FF5500', // Signal Orange / Main Security Accent
-          amber:  '#FFB800', // Warning / Suspicious
-          lime:   '#CCFF00', // Active Protocol / Electric Lime
-          green:  '#22C55E', // Secure / Verified
-          red:    '#FF3B30', // Threat / Blocked
-          blue:   '#FF5500', // Replaced blue with signal security accent
-          cyan:   '#CCFF00', // Replaced cyan with electric lime
-          purple: '#A855F7',
+          void:     'var(--cs-bg)',
+          charcoal: 'var(--cs-surface)',
+          surface:  'var(--cs-surface)',
+          panel:    'var(--cs-surface-card)',
+          dark:     'var(--cs-bg)',
+          border:   'var(--cs-border)',
+          card:     'var(--cs-surface-card)',
+          light:    'var(--cs-text-primary)',
+          warm:     'var(--cs-text-primary)',
+          muted:    'var(--cs-text-secondary)',
+          dim:      'var(--cs-text-muted)',
+          accent:   'var(--cs-primary)',
+          amber:    'var(--cs-warning)',
+          lime:     '#22D3EE',
+          green:    'var(--cs-success)',
+          red:      'var(--cs-danger)',
+          blue:     'var(--cs-primary)',
+          cyan:     'var(--cs-info)',
+          purple:   'var(--cs-accent)',
         },
         sec: {
-          navy:     '#0C0C0C',
-          surface:  '#141414',
-          elevated: '#1A1A18',
-          card:     '#141414',
-          border:   '#262624',
-          primary:  '#F2F0EA',
-          secondary:'#9A9A95',
-          muted:    '#666662',
-          green:    '#22C55E',
-          amber:    '#FFB800',
-          red:      '#FF3B30',
-          blue:     '#FF5500', // Signal Security Accent
-          cyan:     '#CCFF00', // Electric Lime Accent
-          purple:   '#A855F7',
-          accent:   '#FF5500',
+          navy:      'var(--cs-bg)',
+          surface:   'var(--cs-surface-card)',
+          elevated:  'var(--cs-surface-elevated)',
+          card:      'var(--cs-surface-card)',
+          border:    'var(--cs-border)',
+          primary:   'var(--cs-text-primary)',
+          secondary: 'var(--cs-text-secondary)',
+          muted:     'var(--cs-text-muted)',
+          green:     'var(--cs-success)',
+          amber:     'var(--cs-warning)',
+          red:       'var(--cs-danger)',
+          blue:      'var(--cs-primary)',
+          cyan:      'var(--cs-info)',
+          purple:    'var(--cs-accent)',
+          accent:    'var(--cs-primary)',
         }
       },
       fontFamily: {
-        sans:    ['"Inter"', '"Manrope"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-        display: ['"Outfit"', '"Syne"', '"Inter"', 'sans-serif'],
-        mono:    ['"JetBrains Mono"', 'monospace'],
+        sans:    ['"Inter"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+        display: ['"Inter"', 'system-ui', 'sans-serif'],
+        serif:   ['"Instrument Serif"', 'Georgia', '"Times New Roman"', 'serif'],
+        mono:    ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
       },
       boxShadow: {
-        // Matte Studio Depth system
-        'depth-1':    '0 2px 8px rgba(0,0,0,0.6)',
-        'depth-2':    '0 8px 24px rgba(0,0,0,0.7)',
-        'depth-3':    '0 16px 48px rgba(0,0,0,0.85)',
-        'studio':     '0 24px 64px -12px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.06)',
-        'studio-light': '0 24px 64px -12px rgba(0,0,0,0.1), 0 0 0 1px rgba(0,0,0,0.08)',
-        'tactile':    '0 2px 0 rgba(255,255,255,0.05) inset, 0 4px 12px rgba(0,0,0,0.4)',
-        'accent-glow':'0 0 24px rgba(255,85,0,0.25)',
-        'lime-glow':  '0 0 24px rgba(204,255,0,0.2)',
+        'depth-1':      'var(--cs-shadow-sm)',
+        'depth-2':      'var(--cs-shadow-md)',
+        'depth-3':      'var(--cs-shadow-lg)',
+        'studio':       'var(--cs-shadow-xl)',
+        'studio-light': 'var(--cs-shadow-lg)',
+        'tactile':      'var(--cs-shadow-sm)',
+        'accent-glow':  'var(--cs-shadow-glow)',
+        'lime-glow':    'var(--cs-shadow-accent-glow)',
       },
       letterSpacing: {
         tightest: '-0.05em',
@@ -85,14 +102,19 @@ export default {
         widest:   '0.15em',
       },
       animation: {
-        'pulse-subtle':   'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-        'float':          'float 5s ease-in-out infinite',
-        'float-slow':     'floatSlow 8s ease-in-out infinite',
-        'scan':           'scanBeam 2.5s ease-in-out infinite',
-        'threat-pulse':   'threatPulse 2s ease-out infinite',
-        'reveal-up':      'revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
-        'marquee':        'marquee 28s linear infinite',
-        'marquee-reverse':'marqueeReverse 28s linear infinite',
+        'pulse-subtle':    'pulseSubtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+        'float':           'float 5s ease-in-out infinite',
+        'float-slow':      'float 8s ease-in-out infinite',
+        'scan':            'scanBeam 2.5s ease-in-out infinite',
+        'threat-pulse':    'threatPulse 2s ease-out infinite',
+        'reveal-up':       'revealUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'marquee':         'marquee 28s linear infinite',
+        'marquee-reverse': 'marqueeReverse 28s linear infinite',
+        'fadeIn':          'fadeIn 0.3s ease forwards',
+        'fadeInUp':        'fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'slideDown':       'slideDown 0.2s ease forwards',
+        'cinematic':       'cinematicReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'subtle-float':    'subtleFloat 6s ease-in-out infinite',
       },
       keyframes: {
         pulseSubtle: {
@@ -102,10 +124,6 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%':      { transform: 'translateY(-6px)' },
-        },
-        floatSlow: {
-          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
-          '50%':      { transform: 'translateY(-4px) rotate(0.3deg)' },
         },
         scanBeam: {
           '0%':   { transform: 'translateX(-100%)', opacity: '0' },
@@ -128,6 +146,27 @@ export default {
         marqueeReverse: {
           '0%': { transform: 'translateX(-50%)' },
           '100%': { transform: 'translateX(0%)' },
+        },
+        fadeIn: {
+          from: { opacity: '0' },
+          to: { opacity: '1' },
+        },
+        fadeInUp: {
+          from: { opacity: '0', transform: 'translateY(20px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        slideDown: {
+          from: { opacity: '0', transform: 'translateY(-8px)' },
+          to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        cinematicReveal: {
+          from: { opacity: '0', transform: 'translateY(60px) scale(0.97)' },
+          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        subtleFloat: {
+          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+          '33%': { transform: 'translateY(-4px) rotate(0.3deg)' },
+          '66%': { transform: 'translateY(2px) rotate(-0.2deg)' },
         },
       },
       transitionTimingFunction: {

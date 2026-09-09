@@ -17,10 +17,14 @@ export const ScrollProgress: React.FC = () => {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-[2.5px] z-50 pointer-events-none bg-slate-950/40">
+    <div className="fixed top-0 left-0 right-0 h-px z-50 pointer-events-none" style={{ background: 'transparent' }}>
       <div
-        className="h-full bg-gradient-to-r from-blue-400 via-blue-500 to-purple-500 shadow-[0_0_10px_rgba(0,240,255,0.7)] transition-all duration-75"
-        style={{ width: `${scrollProgress}%` }}
+        className="h-full transition-all duration-75"
+        style={{
+          width: `${scrollProgress}%`,
+          background: 'var(--cs-text-primary)',
+          opacity: 0.4,
+        }}
         aria-hidden="true"
       />
     </div>

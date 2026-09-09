@@ -1,68 +1,205 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  Shield, 
-  Menu, 
-  X, 
-  Search, 
-  Box,
+import React, { useState, useEffect, useRef } from 'react';
+import {
+  Shield,
+  Menu,
+  X,
+  Search,
+  ChevronDown,
+  ArrowUpRight,
   Globe,
+  Terminal,
+  Box,
+  Target,
+  BookOpen,
   Compass,
+  Crosshair,
+  ShieldCheck,
+  Cpu,
+  Activity,
+  FileSearch,
   Award,
-  ArrowUpRight
+  Puzzle,
+  Brain,
+  Layers,
+  Info,
 } from 'lucide-react';
+import { ThemeToggle } from '../common/ThemeToggle';
 import { playSound } from '../../utils/audio';
-import { AudioToggle } from '../common/AudioToggle';
 
 interface NavbarProps {
   onOpenSearch: () => void;
   onOpenLab?: () => void;
   onOpenAssist?: () => void;
+  onOpenFounder?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ 
-  onOpenSearch, 
+interface NavDropdownItem {
+  label: string;
+  sectionId: string;
+  icon: React.ElementType;
+  description?: string;
+}
+
+interface NavItem {
+  label: string;
+  sectionId?: string;
+  children?: NavDropdownItem[];
+}
+
+const NAV_ITEMS: NavItem[] = [
+  {
+    label: 'Threats',
+    children: [
+      { label: 'Threat Intelligence', sectionId: 'threat-landscape', icon: Globe, description: 'Interactive threat landscape' },
+      { label: 'Attack Types', sectionId: 'threat-database', icon: Layers, description: 'Encyclopedia of attack vectors' },
+      { label: 'Kill Chain', sectionId: 'lifecycle', icon: Target, description: '6-stage attack lifecycle anatomy' },
+    ],
+  },
+  {
+    label: 'Tools',
+    children: [
+      { label: 'Scanner', sectionId: 'threat-analyzer', icon: FileSearch, description: 'Client-side URL & message analysis' },
+      { label: 'Analyzer', sectionId: 'threat-analyzer', icon: Activity, description: 'Deep threat analysis engine' },
+      { label: 'Readiness', sectionId: 'cyber-readiness', icon: ShieldCheck, description: 'Personal security assessment' },
+    ],
+  },
+  {
+    label: 'Lab',
+    children: [
+      { label: '3D Lab', sectionId: '3d-lab-trigger', icon: Box, description: '3D cybersecurity exploration' },
+      { label: 'Simulator', sectionId: 'attack-simulator', icon: Terminal, description: 'Interactive attack drill scenarios' },
+      { label: 'Challenges', sectionId: 'spot-the-attack', icon: Crosshair, description: 'Deception triage challenge' },
+    ],
+  },
+  {
+    label: 'Learn',
+    children: [
+      { label: 'Attack Journey', sectionId: 'journey', icon: Compass, description: '5-stage learning roadmap' },
+      { label: 'Security Concepts', sectionId: 'what-is-attack', icon: Brain, description: 'How attacks work' },
+      { label: 'Rankings', sectionId: 'prevention', icon: Award, description: 'Defense strategies & rankings' },
+    ],
+  },
+  {
+    label: 'About',
+    children: [
+      { label: 'About CyberShield', sectionId: 'about', icon: Info, description: 'Platform capabilities & mission' },
+      { label: 'Founder: Dark Devil', sectionId: 'founder-trigger', icon: Shield, description: 'Behind The Shield • Creator Profile' },
+      { label: 'Genesis Story', sectionId: 'behind-the-shield', icon: Terminal, description: 'Why CyberShield was built' },
+    ],
+  },
+];
+
+// Dropdown component
+const NavDropdown: React.FC<{
+  item: NavItem;
+  onNavigate: (sectionId: string) => void;
+  onOpenLab?: () => void;
+  onOpenFounder?: () => void;
+}> = ({ item, onNavigate, onOpenLab, onOpenFounder }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const timeoutRef = useRef<NodeJS.Timeout>();
+
+  const handleMouseEnter = () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setIsOpen(true);
+  };
+
+  const handleMouseLeave = () => {
+    timeoutRef.current = setTimeout(() => setIsOpen(false), 150);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
+
+  if (!item.children) {
+    return (
+      <button
+        onClick={() => onNavigate(item.sectionId!)}
+        className="text-[var(--cs-text-muted)] hover:text-[var(--cs-text-primary)] transition-colors text-[13px] font-medium cursor-pointer px-1 py-1 tracking-tight"
+      >
+        {item.label}
+      </button>
+    );
+  }
+
+  return (
+    <div ref={ref} className="relative" onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave}>
+      <button
+        className="flex items-center gap-1 text-[var(--cs-text-muted)] hover:text-[var(--cs-text-primary)] transition-colors text-[13px] font-medium cursor-pointer px-1 py-1 tracking-tight"
+        onClick={() => setIsOpen(!isOpen)}
+      >
+        <span>{item.label}</span>
+        <ChevronDown className={`w-3 h-3 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+
+      {isOpen && (
+        <div
+          className="absolute top-full left-1/2 -translate-x-1/2 pt-3 z-50"
+          onMouseEnter={handleMouseEnter}
+          onMouseLeave={handleMouseLeave}
+        >
+          <div className="w-60 rounded-xl bg-[var(--cs-surface-modal)] border border-[var(--cs-border)] shadow-[var(--cs-shadow-lg)] backdrop-blur-2xl p-1.5 animate-slideDown">
+            {item.children.map((child) => {
+              const Icon = child.icon;
+              const isLabTrigger = child.sectionId === '3d-lab-trigger';
+              const isFounderTrigger = child.sectionId === 'founder-trigger';
+
+              return (
+                <button
+                  key={child.label}
+                  onClick={() => {
+                    if (isFounderTrigger && onOpenFounder) {
+                      onOpenFounder();
+                    } else if (isLabTrigger && onOpenLab) {
+                      onOpenLab();
+                    } else {
+                      onNavigate(child.sectionId);
+                    }
+                    setIsOpen(false);
+                  }}
+                  className="w-full flex items-start gap-3 p-2.5 rounded-lg text-left hover:bg-[var(--cs-surface-hover)] transition-colors cursor-pointer group"
+                >
+                  <div className="p-1.5 rounded-md bg-[var(--cs-surface-hover)] text-[var(--cs-text-muted)] group-hover:text-[var(--cs-text-primary)] shrink-0 mt-0.5 transition-colors">
+                    <Icon className="w-3.5 h-3.5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[var(--cs-text-primary)] group-hover:text-[var(--cs-text-primary)] transition-colors tracking-tight">
+                      {child.label}
+                    </div>
+                    {child.description && (
+                      <div className="text-[11px] text-[var(--cs-text-dim)] leading-tight mt-0.5">
+                        {child.description}
+                      </div>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+};
+
+export const Navbar: React.FC<NavbarProps> = ({
+  onOpenSearch,
   onOpenLab,
-  onOpenAssist
+  onOpenAssist,
+  onOpenFounder,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('hero');
+  const [expandedMobileSection, setExpandedMobileSection] = useState<string | null>(null);
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 24);
-
-      const sections = [
-        'hero',
-        'threat-marquee',
-        'about',
-        'threat-radar',
-        'lifecycle',
-        'featured-threat',
-        'threat-analyzer',
-        'cyber-lab',
-        'attack-simulator',
-        'spot-the-attack',
-        'journey',
-        'cyber-readiness',
-        'leaderboard',
-        'statistics',
-        'prevention',
-        'faq',
-      ];
-
-      const current = sections.find((section) => {
-        const el = document.getElementById(section);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          return rect.top <= 200 && rect.bottom >= 150;
-        }
-        return false;
-      });
-
-      if (current) setActiveSection(current);
     };
-
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -70,6 +207,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   const handleNavClick = (sectionId: string) => {
     playSound('click');
     setMobileMenuOpen(false);
+    setExpandedMobileSection(null);
+
+    if (sectionId === 'founder-trigger') {
+      onOpenFounder?.();
+      return;
+    }
+
+    if (sectionId === '3d-lab-trigger') {
+      onOpenLab?.();
+      return;
+    }
+
     const el = document.getElementById(sectionId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -79,163 +228,91 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-500 ${
           isScrolled
-            ? 'bg-[#0C0C0C]/90 backdrop-blur-xl border-b border-[#262624] py-3 shadow-depth-2'
+            ? 'bg-[var(--cs-nav-bg)] backdrop-blur-2xl border-b border-[var(--cs-nav-border)] py-3'
             : 'bg-transparent py-5 sm:py-6'
         }`}
       >
-        <div className="max-w-[1487px] mx-auto px-4 sm:px-8 flex items-center justify-between">
-          
-          {/* 1. Left: Editorial Brand Emblem */}
-          <div className="flex items-center gap-3">
-            <a
-              href="#hero"
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick('hero');
-              }}
-              className="group flex items-center gap-3 cursor-pointer"
-              aria-label="CyberShield Defense Platform"
-            >
-              <div className="w-8 h-8 rounded-lg bg-[#181816] border border-[#2E2E2C] flex items-center justify-center text-[#F2F0EA] group-hover:border-[#FF5500] group-hover:text-[#FF5500] transition-all">
-                <Shield className="w-4 h-4" />
-              </div>
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-8 flex items-center justify-between">
 
-              <div className="flex flex-col">
-                <span className="font-display font-extrabold text-sm tracking-tight text-[#F2F0EA]">
-                  CYBER<span className="text-[#FF5500]">SHIELD</span>
-                </span>
-                <span className="text-[9px] font-mono text-[#9A9A95] tracking-widest uppercase font-semibold">
-                  SECURITY 3D CORE
-                </span>
-              </div>
-            </a>
-          </div>
+          {/* Logo */}
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('hero');
+            }}
+            className="group flex items-center gap-2.5 cursor-pointer shrink-0"
+            aria-label="CyberShield"
+          >
+            <div className="w-7 h-7 rounded-md bg-[var(--cs-primary)] flex items-center justify-center text-white">
+              <Shield className="w-3.5 h-3.5" />
+            </div>
+            <span className="font-display font-extrabold text-sm tracking-tighter text-[var(--cs-text-primary)]">
+              CYBERSHIELD
+            </span>
+          </a>
 
-          {/* 2. Center: Minimal Editorial Nav */}
-          <nav className="hidden lg:flex items-center gap-7 text-[13px] font-sans font-medium text-[#9A9A95]">
-            <button
-              onClick={() => handleNavClick('about')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer ${
-                activeSection === 'about' ? 'text-[#F2F0EA] font-bold' : ''
-              }`}
-            >
-              About
-            </button>
+          {/* Desktop Navigation — Minimal */}
+          <nav className="hidden lg:flex items-center gap-5">
+            {NAV_ITEMS.map((item) => (
+              <NavDropdown
+                key={item.label}
+                item={item}
+                onNavigate={handleNavClick}
+                onOpenLab={onOpenLab}
+                onOpenFounder={onOpenFounder}
+              />
+            ))}
 
-            <button
-              onClick={() => handleNavClick('threat-radar')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer flex items-center gap-1.5 ${
-                activeSection === 'threat-radar' ? 'text-[#FF5500] font-bold' : ''
-              }`}
-            >
-              <Globe className="w-3.5 h-3.5" />
-              <span>Radar</span>
-            </button>
-
-            <button
-              onClick={() => handleNavClick('lifecycle')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer ${
-                activeSection === 'lifecycle' ? 'text-[#FF5500] font-bold' : ''
-              }`}
-            >
-              Kill Chain
-            </button>
-
-            <button
-              onClick={() => handleNavClick('threat-analyzer')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer ${
-                activeSection === 'threat-analyzer' ? 'text-[#FF5500] font-bold' : ''
-              }`}
-            >
-              Scanner
-            </button>
-
+            {/* Direct Founder Navigation Pill */}
             <button
               onClick={() => {
                 playSound('click');
-                onOpenLab?.();
+                onOpenFounder?.();
               }}
-              className="hover:text-[#F2F0EA] transition-colors cursor-pointer flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#181816] border border-[#2E2E2C] text-[#F2F0EA] font-semibold text-xs"
+              className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-sec-blue/10 hover:bg-sec-blue/20 border border-sec-blue/30 text-sec-blue hover:text-[var(--cs-text-primary)] text-xs font-mono font-bold tracking-wider transition-all cursor-pointer shadow-xs group"
+              title="Dark Devil — Founder of CyberShield"
             >
-              <Box className="w-3.5 h-3.5 text-[#CCFF00]" />
-              <span>3D Lab</span>
-            </button>
-
-            <button
-              onClick={() => handleNavClick('attack-simulator')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer ${
-                activeSection === 'attack-simulator' ? 'text-[#FF5500] font-bold' : ''
-              }`}
-            >
-              Simulator
-            </button>
-
-            <button
-              onClick={() => handleNavClick('journey')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer flex items-center gap-1.5 ${
-                activeSection === 'journey' ? 'text-[#FF5500] font-bold' : ''
-              }`}
-            >
-              <Compass className="w-3.5 h-3.5" />
-              <span>Journey</span>
-            </button>
-
-            <button
-              onClick={() => handleNavClick('cyber-readiness')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer ${
-                activeSection === 'cyber-readiness' ? 'text-[#22C55E] font-bold' : ''
-              }`}
-            >
-              Readiness
-            </button>
-
-            <button
-              onClick={() => handleNavClick('leaderboard')}
-              className={`hover:text-[#F2F0EA] transition-colors cursor-pointer flex items-center gap-1.5 ${
-                activeSection === 'leaderboard' ? 'text-[#FFB800] font-bold' : ''
-              }`}
-            >
-              <Award className="w-3.5 h-3.5" />
-              <span>Rankings</span>
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>FOUNDER</span>
+              <ArrowUpRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
           </nav>
 
-          {/* 3. Right: Quick Search, Audio & Tactile CTA */}
-          <div className="flex items-center gap-2 sm:gap-2.5">
-            {/* Audio SFX Toggle */}
-            <AudioToggle />
+          {/* Right Actions */}
+          <div className="flex items-center gap-2">
+            {/* Theme Toggle */}
+            <ThemeToggle isCompact />
 
-            {/* Quick Search Shortcut Button */}
+            {/* Search */}
             <button
-              onClick={() => {
-                onOpenSearch();
-              }}
-              className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#161616] hover:bg-[#20201E] border border-[#262624] text-xs font-mono text-[#9A9A95] hover:text-[#F2F0EA] transition-all cursor-pointer"
+              onClick={onOpenSearch}
+              className="hidden sm:flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-transparent hover:bg-[var(--cs-surface-hover)] border border-[var(--cs-border-subtle)] text-xs font-mono text-[var(--cs-text-dim)] hover:text-[var(--cs-text-primary)] transition-all cursor-pointer"
               title="Search CyberShield (⌘K)"
             >
-              <Search className="w-3.5 h-3.5 text-[#FF5500]" />
-              <span>Search</span>
-              <kbd className="px-1.5 py-0.5 text-[10px] bg-[#101010] rounded border border-[#262624]">⌘K</kbd>
+              <Search className="w-3.5 h-3.5" />
+              <span className="hidden md:inline text-[11px]">Search</span>
+              <kbd className="px-1.5 py-0.5 text-[10px] bg-[var(--cs-surface)] rounded border border-[var(--cs-border)] hidden md:inline">⌘K</kbd>
             </button>
 
-            {/* Primary Tactile CTA */}
+            {/* Primary CTA */}
             <button
               onClick={() => handleNavClick('threat-analyzer')}
-              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4.5 py-2 rounded-full bg-[#F2F0EA] hover:bg-white text-[#0C0C0C] font-display font-bold text-xs tracking-tight transition-transform active:scale-95 shadow-sm cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--cs-text-primary)] text-[var(--cs-bg)] font-semibold text-xs tracking-tight transition-all hover:opacity-90 active:scale-95 cursor-pointer"
             >
-              <span>Scan a URL</span>
+              <span>Scan URL</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
 
-            {/* Mobile Drawer Trigger */}
+            {/* Mobile menu toggle */}
             <button
               onClick={() => {
                 playSound('pop');
                 setMobileMenuOpen(!mobileMenuOpen);
               }}
-              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-full bg-[#161616] border border-[#262624] text-[#F2F0EA] cursor-pointer"
+              className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-[var(--cs-text-primary)] cursor-pointer hover:bg-[var(--cs-surface-hover)] transition-colors"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -245,65 +322,98 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Menu — Full screen overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 bg-[#0C0C0C]/98 backdrop-blur-2xl p-6 flex flex-col justify-between animate-fadeIn lg:hidden">
-          <div className="flex items-center justify-between pb-4 border-b border-[#262624]">
-            <div className="flex items-center gap-2">
-              <Shield className="w-5 h-5 text-[#FF5500]" />
-              <span className="text-xs font-mono text-[#9A9A95] uppercase tracking-wider font-bold">
-                CYBERSHIELD DIRECTORY
+        <div className="fixed inset-0 z-50 bg-[var(--cs-backdrop)] backdrop-blur-2xl flex flex-col animate-fadeIn lg:hidden overflow-y-auto">
+          {/* Mobile Header */}
+          <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--cs-border)]">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-md bg-[var(--cs-primary)] flex items-center justify-center text-white">
+                <Shield className="w-3.5 h-3.5" />
+              </div>
+              <span className="text-sm font-display font-extrabold text-[var(--cs-text-primary)] tracking-tighter">
+                CYBERSHIELD
               </span>
             </div>
             <button
               onClick={() => setMobileMenuOpen(false)}
-              className="p-2 text-[#F2F0EA] cursor-pointer"
+              className="p-2 text-[var(--cs-text-primary)] cursor-pointer"
             >
               <X className="w-6 h-6" />
             </button>
           </div>
 
-          <div className="space-y-3 py-6 flex-1 overflow-y-auto">
-            {[
-              { label: '01 About CyberShield', id: 'about' },
-              { label: '02 Threat Landscape Radar', id: 'threat-radar' },
-              { label: '03 Attack Lifecycle (Kill Chain)', id: 'lifecycle' },
-              { label: '04 URL & Message Scanner', id: 'threat-analyzer' },
-              { label: '05 Interactive Simulator Drills', id: 'attack-simulator' },
-              { label: '06 Spot The Attack (Triage)', id: 'spot-the-attack' },
-              { label: '07 Security Learning Journey', id: 'journey' },
-              { label: '08 Personal Readiness Audit', id: 'cyber-readiness' },
-              { label: '09 Defense Pillars & Prevention', id: 'prevention' },
-              { label: '10 Defense Rankings', id: 'leaderboard' },
-              { label: '11 Threat Encyclopedia', id: 'threat-database' },
-              { label: '12 FAQ', id: 'faq' },
-            ].map((item) => (
-              <button
-                key={item.id}
-                onClick={() => handleNavClick(item.id)}
-                className="w-full text-left py-2 text-base font-display font-bold text-[#F2F0EA] hover:text-[#FF5500] flex items-center justify-between border-b border-[#262624]/40 cursor-pointer"
-              >
-                <span>{item.label}</span>
-                <span className="text-[#9A9A95]">&rarr;</span>
-              </button>
-            ))}
+          {/* Mobile Nav Items — Large typography */}
+          <div className="px-6 py-8 flex-1 space-y-1">
+            {NAV_ITEMS.map((item) => {
+              if (!item.children) {
+                return (
+                  <button
+                    key={item.label}
+                    onClick={() => handleNavClick(item.sectionId!)}
+                    className="w-full text-left py-4 text-2xl font-display font-bold text-[var(--cs-text-primary)] hover:text-[var(--cs-text-secondary)] transition-colors cursor-pointer tracking-tight"
+                  >
+                    {item.label}
+                  </button>
+                );
+              }
+
+              const isExpanded = expandedMobileSection === item.label;
+
+              return (
+                <div key={item.label}>
+                  <button
+                    onClick={() => setExpandedMobileSection(isExpanded ? null : item.label)}
+                    className="w-full text-left py-4 text-2xl font-display font-bold text-[var(--cs-text-primary)] hover:text-[var(--cs-text-secondary)] transition-colors flex items-center justify-between cursor-pointer tracking-tight"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown className={`w-5 h-5 text-[var(--cs-text-dim)] transition-transform duration-300 ${isExpanded ? 'rotate-180' : ''}`} />
+                  </button>
+
+                  {isExpanded && (
+                    <div className="pl-4 space-y-1 pb-3 animate-slideDown">
+                      {item.children.map((child) => {
+                        const Icon = child.icon;
+                        return (
+                          <button
+                            key={child.label}
+                            onClick={() => handleNavClick(child.sectionId)}
+                            className="w-full flex items-center gap-3 py-3 px-3 rounded-lg text-left hover:bg-[var(--cs-surface-hover)] transition-colors cursor-pointer"
+                          >
+                            <Icon className="w-4 h-4 text-[var(--cs-text-muted)] shrink-0" />
+                            <div>
+                              <div className="text-base font-medium text-[var(--cs-text-secondary)]">{child.label}</div>
+                              {child.description && (
+                                <div className="text-xs text-[var(--cs-text-dim)] mt-0.5">{child.description}</div>
+                              )}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
           </div>
 
-          <div className="pt-4 border-t border-[#262624] space-y-3">
+          {/* Mobile Bottom Actions */}
+          <div className="px-6 py-6 border-t border-[var(--cs-border)] space-y-3">
             {onOpenLab && (
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenLab();
                 }}
-                className="w-full py-3 rounded-full bg-[#161616] border border-[#2E2E2C] text-[#F2F0EA] font-bold text-center block text-sm"
+                className="w-full py-3.5 rounded-xl bg-[var(--cs-surface)] border border-[var(--cs-border)] text-[var(--cs-text-primary)] font-semibold text-center text-sm cursor-pointer flex items-center justify-center gap-2"
               >
+                <Box className="w-4 h-4 text-[var(--cs-text-muted)]" />
                 Launch 3D Defense Lab
               </button>
             )}
             <button
               onClick={() => handleNavClick('threat-analyzer')}
-              className="w-full py-3 rounded-full bg-[#FF5500] text-white font-bold text-center block text-sm shadow-accent-glow"
+              className="w-full py-3.5 rounded-xl bg-[var(--cs-text-primary)] text-[var(--cs-bg)] font-semibold text-center text-sm cursor-pointer"
             >
               Scan a URL Now
             </button>

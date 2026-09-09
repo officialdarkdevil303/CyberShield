@@ -51,19 +51,19 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
   };
 
   return (
-    <div className="rounded-2xl bg-[#E8E6DF] border border-black/10 p-6 sm:p-8 space-y-6 shadow-sm">
+    <div className="rounded-xl bg-cyber-card border border-cyber-border p-6 sm:p-7 space-y-6 shadow-sec-card">
       
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-black/10 pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyber-border pb-4">
         <div>
-          <h3 className="text-base sm:text-lg font-display font-black text-[#0C0C0C]">
+          <h3 className="text-base sm:text-lg font-display font-extrabold text-cyber-light">
             URL HEURISTIC INSPECTION
           </h3>
-          <p className="text-xs text-[#555550] font-sans mt-0.5">
+          <p className="text-xs text-cyber-muted font-sans mt-0.5">
             Evaluates: Typosquatting &bull; Protocol &bull; TLD Risk &bull; Hostnames &bull; Redirect Chains
           </p>
         </div>
-        <span className="text-[10px] font-mono text-emerald-700 bg-emerald-100/60 px-2.5 py-1 rounded-full border border-emerald-600/30 font-bold self-start sm:self-center">
+        <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/20 font-bold self-start sm:self-center">
           HEURISTIC TRIAGE READY
         </span>
       </div>
@@ -72,7 +72,7 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#555550] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-cyber-dim absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={urlInput}
@@ -82,16 +82,16 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
               }}
               placeholder="https://example.com/login?token=..."
               disabled={isLoading}
-              className="w-full pl-11 pr-24 py-3.5 rounded-xl bg-[#FFFFFF] border border-black/15 focus:border-[#FF5500] text-sm text-[#0C0C0C] placeholder-[#8C8C85] focus:outline-none font-mono transition-all shadow-xs"
+              className="w-full pl-11 pr-24 py-3.5 rounded-lg bg-cyber-surface border border-cyber-border focus:border-sec-blue text-sm text-cyber-light placeholder-cyber-dim focus:outline-none font-mono transition-all shadow-xs"
             />
             <button
               type="button"
               onClick={handlePaste}
               disabled={isLoading}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-lg bg-[#E8E6DF] hover:bg-[#DDD9D0] text-[#555550] hover:text-[#0C0C0C] text-xs font-mono border border-black/10 flex items-center gap-1.5 transition-all cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-md bg-cyber-card hover:bg-cyber-surface text-cyber-muted hover:text-cyber-light text-xs font-mono border border-cyber-border flex items-center gap-1.5 transition-all cursor-pointer"
               title="Paste from Clipboard"
             >
-              <Clipboard className="w-3 h-3 text-[#555550]" />
+              <Clipboard className="w-3 h-3 text-cyber-dim" />
               <span>Paste</span>
             </button>
           </div>
@@ -100,7 +100,7 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
             type="submit"
             disabled={isLoading || !urlInput.trim()}
             onMouseEnter={() => playSound('hover')}
-            className="btn-tactile btn-accent px-6 py-3.5 text-xs font-mono font-bold tracking-wide transition-all shrink-0 cursor-pointer shadow-accent-glow"
+            className="w-full sm:w-auto px-6 py-3.5 rounded-lg bg-sec-blue hover:bg-blue-600 disabled:opacity-40 text-white font-mono font-bold text-xs tracking-wide transition-all shrink-0 flex items-center justify-center gap-2 cursor-pointer shadow-xs"
           >
             <span>ANALYZE URL</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -108,7 +108,7 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
         </div>
 
         {validationError && (
-          <div className="text-xs font-mono text-[#DC2626] flex items-center gap-1.5 pt-1 animate-fadeIn">
+          <div className="text-xs font-mono text-sec-red flex items-center gap-1.5 pt-1 animate-fadeIn">
             <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
             <span>{validationError}</span>
           </div>
@@ -116,8 +116,8 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
       </form>
 
       {/* Preset Test Scenarios */}
-      <div className="pt-2">
-        <span className="text-[11px] font-mono text-[#555550] font-bold uppercase tracking-wider block mb-2">
+      <div className="pt-2 border-t border-cyber-border">
+        <span className="text-[11px] font-mono text-cyber-dim font-bold uppercase tracking-wider block mb-2">
           1-Click Preset Test Links:
         </span>
         <div className="flex flex-wrap items-center gap-2">
@@ -132,10 +132,10 @@ export const UrlScanner: React.FC<UrlScannerProps> = ({ onScan, isLoading, initi
                 onScan(s.url);
               }}
               disabled={isLoading}
-              className="px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#EAE8E1] border border-black/10 hover:border-[#FF5500]/50 text-xs font-mono text-[#0C0C0C] transition-all flex items-center gap-1.5 cursor-pointer shadow-xs"
+              className="px-3 py-1.5 rounded-lg bg-cyber-surface hover:bg-cyber-card border border-cyber-border hover:border-sec-blue/40 text-xs font-mono text-cyber-light transition-all flex items-center gap-1.5 cursor-pointer shadow-xs group"
             >
               <span>{s.label}</span>
-              <ArrowRight className="w-3 h-3 text-[#555550]" />
+              <ArrowRight className="w-3 h-3 text-cyber-dim group-hover:text-sec-blue transition-colors" />
             </button>
           ))}
         </div>

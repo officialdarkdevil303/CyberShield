@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Moon, Sun, Monitor, ChevronDown, Check, Sparkles } from 'lucide-react';
+import { Moon, Sun, Monitor, ChevronDown, Check } from 'lucide-react';
 import { useTheme, ThemeMode } from '../../context/ThemeContext';
 import { playSound } from '../../utils/audio';
 
@@ -33,24 +33,24 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '', isComp
   }, [isOpen]);
 
   const options: { mode: ThemeMode; label: string; description: string; icon: typeof Moon }[] = [
-    { 
-      mode: 'dark', 
-      label: 'Dark Mode', 
-      description: 'Cinematic zero-trust void',
-      icon: Moon 
+    {
+      mode: 'dark',
+      label: 'Dark',
+      description: 'Deep navy interface',
+      icon: Moon,
     },
-    { 
-      mode: 'light', 
-      label: 'Light Mode', 
-      description: 'High-clarity editorial daylight',
-      icon: Sun 
+    {
+      mode: 'light',
+      label: 'Light',
+      description: 'Clean professional mode',
+      icon: Sun,
     },
-    { 
-      mode: 'system', 
-      label: 'System Default', 
-      description: `Follow OS (${resolvedTheme === 'dark' ? 'Dark' : 'Light'})`,
-      icon: Monitor 
-    }
+    {
+      mode: 'system',
+      label: 'System',
+      description: `Follows OS (${resolvedTheme === 'dark' ? 'Dark' : 'Light'})`,
+      icon: Monitor,
+    },
   ];
 
   const handleSelect = (mode: ThemeMode) => {
@@ -68,26 +68,24 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '', isComp
           playSound('click');
           setIsOpen(!isOpen);
         }}
-        onMouseEnter={() => playSound('hover')}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-200/80 hover:bg-slate-300 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-slate-300 dark:border-white/[0.1] text-xs font-mono text-slate-700 dark:text-[#a7a6a6] hover:text-slate-900 dark:hover:text-white transition-all shadow-sm cursor-pointer whitespace-nowrap"
-        title="Change Appearance Theme (Dark / Light / System)"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--cs-surface)] hover:bg-[var(--cs-surface-hover)] border border-[var(--cs-border)] text-xs font-mono text-[var(--cs-text-muted)] hover:text-[var(--cs-text-primary)] transition-all cursor-pointer"
+        title="Change theme"
         aria-label="Theme settings"
         aria-expanded={isOpen}
       >
-        <CurrentIcon className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
+        <CurrentIcon className="w-3.5 h-3.5 text-[var(--cs-primary-text)] shrink-0" />
         {!isCompact && (
-          <span className="capitalize text-[11px] font-semibold text-slate-800 dark:text-slate-200">
+          <span className="capitalize text-[11px] font-medium">
             {theme === 'system' ? 'System' : theme}
           </span>
         )}
-        <ChevronDown className={`w-3 h-3 text-slate-500 dark:text-slate-400 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
+        <ChevronDown className={`w-3 h-3 transition-transform duration-200 shrink-0 ${isOpen ? 'rotate-180' : ''}`} />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 top-full mt-2 w-56 rounded-2xl bg-white/95 dark:bg-[#0c0e12]/95 backdrop-blur-xl border border-slate-200 dark:border-white/[0.12] shadow-2xl p-1.5 space-y-1 animate-fadeIn z-50">
-          <div className="px-3 py-1.5 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-100 dark:border-white/[0.06] flex items-center justify-between">
-            <span>APPEARANCE</span>
-            <span className="text-[9px] text-blue-600 dark:text-blue-400 font-normal">Active: {theme}</span>
+        <div className="absolute right-0 top-full mt-2 w-52 rounded-xl bg-[var(--cs-surface-modal)] border border-[var(--cs-border)] shadow-[var(--cs-shadow-lg)] backdrop-blur-xl p-1.5 space-y-0.5 animate-slideDown z-50">
+          <div className="px-3 py-1.5 text-[10px] font-mono font-semibold text-[var(--cs-text-muted)] uppercase tracking-wider border-b border-[var(--cs-border)] mb-1">
+            Appearance
           </div>
 
           {options.map((opt) => {
@@ -98,33 +96,30 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '', isComp
               <button
                 key={opt.mode}
                 onClick={() => handleSelect(opt.mode)}
-                onMouseEnter={() => playSound('hover')}
-                className={`w-full flex items-center justify-between p-2 rounded-xl text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between p-2 rounded-lg text-left transition-all cursor-pointer ${
                   isSelected
-                    ? 'bg-blue-50 dark:bg-blue-600/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30'
-                    : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-white/[0.06] hover:text-slate-900 dark:hover:text-white border border-transparent'
+                    ? 'bg-[var(--cs-primary-subtle)] text-[var(--cs-primary-text)]'
+                    : 'text-[var(--cs-text-secondary)] hover:bg-[var(--cs-surface-hover)] hover:text-[var(--cs-text-primary)]'
                 }`}
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className={`p-1.5 rounded-lg shrink-0 ${
-                    isSelected 
-                      ? 'bg-blue-600 text-white' 
-                      : 'bg-slate-100 dark:bg-white/[0.05] text-slate-600 dark:text-slate-400'
-                  }`}>
+                  <div
+                    className={`p-1.5 rounded-md shrink-0 ${
+                      isSelected
+                        ? 'bg-[var(--cs-primary)] text-white'
+                        : 'bg-[var(--cs-surface-hover)] text-[var(--cs-text-muted)]'
+                    }`}
+                  >
                     <Icon className="w-3.5 h-3.5" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-sans font-bold leading-tight truncate">
-                      {opt.label}
-                    </div>
-                    <div className="text-[10px] font-mono text-slate-500 dark:text-slate-400 leading-tight truncate">
+                    <div className="text-xs font-semibold leading-tight truncate">{opt.label}</div>
+                    <div className="text-[10px] font-mono text-[var(--cs-text-muted)] leading-tight truncate">
                       {opt.description}
                     </div>
                   </div>
                 </div>
-                {isSelected && (
-                  <Check className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 ml-1" />
-                )}
+                {isSelected && <Check className="w-4 h-4 text-[var(--cs-primary)] shrink-0 ml-1" />}
               </button>
             );
           })}
@@ -133,4 +128,3 @@ export const ThemeToggle: React.FC<ThemeToggleProps> = ({ className = '', isComp
     </div>
   );
 };
-

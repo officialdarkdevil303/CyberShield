@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Sparkles } from 'lucide-react';
+import { Bot } from 'lucide-react';
 import { playSound } from '../../utils/audio';
 
 interface CyberAssistLauncherProps {
@@ -15,29 +15,24 @@ export const CyberAssistLauncher: React.FC<CyberAssistLauncherProps> = ({ isOpen
           playSound('pop');
           onToggle();
         }}
-        onMouseEnter={() => playSound('hover')}
-        className={`group relative flex items-center gap-2.5 px-4 py-3 rounded-full border transition-all duration-300 shadow-2xl ${
+        className={`group relative flex items-center gap-2 px-3 py-2.5 rounded-full border transition-all duration-300 cursor-pointer ${
           isOpen
-            ? 'bg-blue-500 text-slate-950 border-blue-300 shadow-neon-blue scale-105'
-            : 'bg-cyber-navy/95 border-blue-500/50 hover:border-blue-400 text-white hover:shadow-neon-blue backdrop-blur-xl'
+            ? 'bg-[var(--cs-text-primary)] text-[var(--cs-bg)] border-[var(--cs-text-primary)]'
+            : 'bg-[var(--cs-surface)] border-[var(--cs-border)] text-[var(--cs-text-primary)] hover:border-[var(--cs-border-hover)] backdrop-blur-xl'
         }`}
+        style={{ boxShadow: 'var(--cs-shadow-lg)' }}
         aria-label="Toggle Cyber-Assist AI Assistant"
       >
         <div className="relative">
-          <div className="w-7 h-7 rounded-full bg-slate-950/80 border border-blue-400 flex items-center justify-center text-blue-400 group-hover:scale-110 transition-transform">
-            <Bot className="w-4 h-4" />
+          <div className="w-6 h-6 rounded-full bg-[var(--cs-surface-hover)] border border-[var(--cs-border)] flex items-center justify-center text-[var(--cs-text-muted)] group-hover:text-[var(--cs-text-primary)] transition-colors">
+            <Bot className="w-3.5 h-3.5" />
           </div>
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-slate-950 animate-ping" />
+          <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-[var(--cs-success)]" />
         </div>
 
-        <div className="text-left font-mono">
-          <div className="text-xs font-bold font-display tracking-wide uppercase leading-tight">
-            {isOpen ? 'CLOSE ASSIST' : 'SHIELD AI'}
-          </div>
-          <div className="text-[9px] text-blue-300 font-semibold opacity-90 hidden sm:block">
-            STATUS: ONLINE
-          </div>
-        </div>
+        <span className="text-[11px] font-mono font-semibold tracking-wider uppercase hidden sm:block">
+          {isOpen ? 'Close' : 'Assist'}
+        </span>
       </button>
     </div>
   );

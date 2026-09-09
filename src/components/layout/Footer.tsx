@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { Shield, ArrowUp, X, FileText, ShieldAlert } from 'lucide-react';
 import { playSound } from '../../utils/audio';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenFounder?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenFounder }) => {
   const [showPrivacyModal, setShowPrivacyModal] = useState(false);
   const [showDisclaimerModal, setShowDisclaimerModal] = useState(false);
 
@@ -11,126 +15,161 @@ export const Footer: React.FC = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const scrollTo = (id: string) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <footer className="relative bg-[#0C0C0C] border-t border-[#262624] pt-16 pb-12 overflow-hidden text-[#F2F0EA]">
-      <div className="max-w-[1487px] mx-auto px-4 sm:px-8 space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-10 border-b border-[#262624]">
-          
-          {/* Col 1: Brand & Mission */}
+    <footer className="relative border-t border-[var(--cs-border)] pt-16 pb-10 overflow-hidden" style={{ background: 'var(--cs-bg)' }}>
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
+
+        {/* Top: Brand + Links */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[var(--cs-border-subtle)]">
+
+          {/* Col 1: Brand */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl bg-[#161616] border border-[#262624] flex items-center justify-center text-[#FF5500]">
-                <Shield className="w-5 h-5" />
+              <div className="relative w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-500 via-blue-600 to-purple-600 p-0.5 shadow-md flex items-center justify-center shrink-0">
+                <img
+                  src="/dark-devil.jpg"
+                  alt="Dark Devil"
+                  className="w-full h-full object-cover rounded-full"
+                />
+                <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-black" />
               </div>
               <div>
-                <span className="font-display text-lg font-black text-[#F2F0EA] tracking-wide">
-                  CYBER<span className="text-[#FF5500]">SHIELD</span>
+                <span className="font-display text-sm font-extrabold text-[var(--cs-text-primary)] tracking-tighter block">
+                  CYBERSHIELD
                 </span>
-                <span className="text-[10px] font-mono text-[#9A9A95] block">
-                  DEFENSE INTELLIGENCE LAB
-                </span>
+                <button
+                  onClick={() => {
+                    playSound('click');
+                    onOpenFounder?.();
+                  }}
+                  className="text-[10px] font-mono text-sec-blue hover:text-[var(--cs-text-primary)] font-bold transition-colors cursor-pointer text-left block"
+                >
+                  FOUNDER: DARK DEVIL &bull; BEHIND THE SHIELD &rarr;
+                </button>
               </div>
             </div>
 
-            <p className="text-[#9A9A95] text-xs sm:text-sm leading-relaxed max-w-sm font-sans">
-              An interactive 3D cybersecurity laboratory engineered for sovereign digital defense awareness, live heuristic inspection, and verifiable kill chain education.
+            <p className="text-[var(--cs-text-muted)] text-xs leading-relaxed max-w-sm">
+              Interactive cybersecurity education. Learn how threats work, analyze URLs client-side, 
+              simulate attacks, and build practical defensive skills.
             </p>
 
-            <div className="flex items-center gap-2 text-xs font-mono text-[#9A9A95]">
-              <span className="w-2 h-2 rounded-full bg-[#22C55E] animate-pulse" />
-              <span className="text-[#22C55E] font-bold">Client Defense Engine Operational</span>
+            <div className="flex items-center gap-2 text-[10px] font-mono text-[var(--cs-text-dim)]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--cs-success)]" />
+              <span>Zero Data Collection &bull; 100% Client-Side</span>
             </div>
           </div>
 
-          {/* Col 2: Threat Intelligence */}
+          {/* Col 2: Threats */}
           <div>
-            <h4 className="text-xs font-mono font-bold text-[#F2F0EA] uppercase tracking-wider mb-4">
-              Threat Intelligence
+            <h4 className="text-[10px] font-mono font-bold text-[var(--cs-text-muted)] uppercase tracking-widest mb-4">
+              Threats
             </h4>
-            <ul className="space-y-2.5 text-xs font-mono text-[#9A9A95]">
+            <ul className="space-y-2.5 text-xs text-[var(--cs-text-dim)]">
               <li>
-                <a href="#threat-marquee" className="hover:text-[#FF5500] transition-colors">
-                  Threat Catalog
-                </a>
+                <button onClick={() => scrollTo('threat-landscape')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  Threat Intelligence
+                </button>
               </li>
               <li>
-                <a href="#threat-radar" className="hover:text-[#FF5500] transition-colors">
-                  Live Radar Map
-                </a>
+                <button onClick={() => scrollTo('lifecycle')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  Kill Chain
+                </button>
               </li>
               <li>
-                <a href="#lifecycle" className="hover:text-[#FF5500] transition-colors">
-                  Kill Chain Anatomy
-                </a>
-              </li>
-              <li>
-                <a href="#attack-simulator" className="hover:text-[#FF5500] transition-colors">
+                <button onClick={() => scrollTo('attack-simulator')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
                   Attack Simulator
-                </a>
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('threat-database')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  Threat Database
+                </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Interactive Tools */}
+          {/* Col 3: Tools */}
           <div>
-            <h4 className="text-xs font-mono font-bold text-[#F2F0EA] uppercase tracking-wider mb-4">
-              Defense Suite
+            <h4 className="text-[10px] font-mono font-bold text-[var(--cs-text-muted)] uppercase tracking-widest mb-4">
+              Tools
             </h4>
-            <ul className="space-y-2.5 text-xs font-mono text-[#9A9A95]">
+            <ul className="space-y-2.5 text-xs text-[var(--cs-text-dim)]">
               <li>
-                <a href="#threat-analyzer" className="hover:text-[#FF5500] transition-colors flex items-center gap-1.5">
-                  <span>URL Scanner</span>
-                  <span className="text-[9px] bg-[#FF5500]/15 text-[#FF5500] px-1.5 py-0.2 rounded font-bold">LIVE</span>
-                </a>
+                <button onClick={() => scrollTo('analyzer')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  URL Scanner
+                </button>
               </li>
               <li>
-                <a href="#prevention" className="hover:text-[#FF5500] transition-colors">
-                  9 Defense Pillars
-                </a>
+                <button onClick={() => scrollTo('journey')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  Security Journey
+                </button>
               </li>
               <li>
-                <a href="#journey" className="hover:text-[#FF5500] transition-colors">
-                  Learning Journey
-                </a>
-              </li>
-              <li>
-                <a href="#cyber-readiness" className="hover:text-[#FF5500] transition-colors">
+                <button onClick={() => scrollTo('cyber-readiness')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
                   Readiness Audit
-                </a>
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('prevention')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  Defense Strategies
+                </button>
               </li>
             </ul>
           </div>
 
-          {/* Col 4: Defense Resources & Legal */}
+          {/* Col 4: About */}
           <div>
-            <h4 className="text-xs font-mono font-bold text-[#F2F0EA] uppercase tracking-wider mb-4">
-              Governance & Policies
+            <h4 className="text-[10px] font-mono font-bold text-[var(--cs-text-muted)] uppercase tracking-widest mb-4">
+              About
             </h4>
-            <ul className="space-y-2.5 text-xs font-mono text-[#9A9A95]">
+            <ul className="space-y-2.5 text-xs text-[var(--cs-text-dim)]">
               <li>
-                <a href="#about" className="hover:text-[#FF5500] transition-colors">
-                  About CyberShield
-                </a>
+                <button
+                  onClick={() => {
+                    playSound('click');
+                    onOpenFounder?.();
+                  }}
+                  className="text-sec-blue hover:text-[var(--cs-text-primary)] font-semibold transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  <span>Founder: Dark Devil</span>
+                </button>
               </li>
               <li>
-                <a href="#faq" className="hover:text-[#FF5500] transition-colors">
-                  FAQ & Protocols
-                </a>
+                <button onClick={() => scrollTo('behind-the-shield')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  Behind The Shield
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('about')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  About CyberShield
+                </button>
+              </li>
+              <li>
+                <button onClick={() => scrollTo('faq')} className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer">
+                  FAQ
+                </button>
               </li>
               <li>
                 <button
                   onClick={() => setShowDisclaimerModal(true)}
-                  className="hover:text-[#FF5500] transition-colors text-left cursor-pointer"
+                  className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer"
                 >
-                  Educational Disclaimer
+                  Disclaimer
                 </button>
               </li>
               <li>
                 <button
                   onClick={() => setShowPrivacyModal(true)}
-                  className="hover:text-[#FF5500] transition-colors text-left cursor-pointer"
+                  className="hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer"
                 >
-                  Zero Data Collection
+                  Privacy
                 </button>
               </li>
             </ul>
@@ -138,42 +177,40 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#666662] font-mono">
-          <div className="space-y-0.5 text-center sm:text-left">
-            <div>&copy; 2026 CyberShield. Sovereign cybersecurity education. Zero user telemetry collected or transmitted.</div>
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 text-[10px] text-[var(--cs-text-dim)] font-mono">
+          <div>
+            &copy; 2026 CyberShield. Cybersecurity education project.
           </div>
 
-          <div className="flex items-center gap-4">
-            <button
-              onClick={scrollToTop}
-              className="px-3.5 py-2 rounded-xl bg-[#161616] border border-[#262624] hover:border-[#FF5500]/50 text-[#9A9A95] hover:text-[#F2F0EA] transition-all flex items-center gap-2 cursor-pointer"
-              title="Back to top"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>TOP</span>
-            </button>
-          </div>
+          <button
+            onClick={scrollToTop}
+            className="px-3 py-1.5 rounded-md border border-[var(--cs-border-subtle)] text-[var(--cs-text-dim)] hover:text-[var(--cs-text-primary)] hover:border-[var(--cs-border-hover)] transition-all flex items-center gap-1.5 cursor-pointer text-[10px] font-mono"
+            title="Back to top"
+          >
+            <ArrowUp className="w-3 h-3" />
+            <span>TOP</span>
+          </button>
         </div>
       </div>
 
       {/* Educational Disclaimer Modal */}
       {showDisclaimerModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="relative w-full max-w-lg bg-[#141414] border border-[#262624] rounded-2xl p-6 sm:p-8 shadow-studio">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--cs-overlay)] backdrop-blur-sm animate-fadeIn">
+          <div className="relative w-full max-w-lg bg-[var(--cs-surface-modal)] border border-[var(--cs-border)] rounded-2xl p-6 sm:p-8 shadow-[var(--cs-shadow-xl)]">
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2 text-[#F2F0EA] font-mono font-bold text-sm">
-                <ShieldAlert className="w-4 h-4 text-[#FF5500]" /> Educational Disclaimer
+              <div className="flex items-center gap-2 text-[var(--cs-text-primary)] font-mono font-bold text-sm">
+                <ShieldAlert className="w-4 h-4 text-[var(--cs-warning)]" /> Educational Disclaimer
               </div>
               <button
                 onClick={() => setShowDisclaimerModal(false)}
-                className="text-[#9A9A95] hover:text-[#F2F0EA] cursor-pointer"
+                className="text-[var(--cs-text-muted)] hover:text-[var(--cs-text-primary)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="text-xs text-[#9A9A95] space-y-3 leading-relaxed font-sans">
+            <div className="text-xs text-[var(--cs-text-muted)] space-y-3 leading-relaxed">
               <p>
-                CyberShield is an educational project created strictly for cyber defense awareness, academic demonstration, and sovereign cyber hygiene training.
+                CyberShield is an educational project created strictly for cyber defense awareness, academic demonstration, and cyber hygiene training.
               </p>
               <p>
                 All threat intelligence telemetry, live statistics counters, and simulator scenarios are simulated models designed to teach defensive concepts without compromising live infrastructure.
@@ -182,9 +219,9 @@ export const Footer: React.FC = () => {
             <div className="mt-6 text-right">
               <button
                 onClick={() => setShowDisclaimerModal(false)}
-                className="btn-tactile btn-accent px-4 py-2 text-xs font-mono font-bold cursor-pointer"
+                className="btn-tactile btn-primary px-4 py-2 text-xs font-mono font-semibold cursor-pointer"
               >
-                Understood & Acknowledged
+                Understood
               </button>
             </div>
           </div>
@@ -193,22 +230,22 @@ export const Footer: React.FC = () => {
 
       {/* Privacy Policy Modal */}
       {showPrivacyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fadeIn">
-          <div className="relative w-full max-w-lg bg-[#141414] border border-[#262624] rounded-2xl p-6 sm:p-8 shadow-studio">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[var(--cs-overlay)] backdrop-blur-sm animate-fadeIn">
+          <div className="relative w-full max-w-lg bg-[var(--cs-surface-modal)] border border-[var(--cs-border)] rounded-2xl p-6 sm:p-8 shadow-[var(--cs-shadow-xl)]">
             <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2 text-[#F2F0EA] font-mono font-bold text-sm">
-                <FileText className="w-4 h-4 text-[#FF5500]" /> Privacy & Zero-Data Collection
+              <div className="flex items-center gap-2 text-[var(--cs-text-primary)] font-mono font-bold text-sm">
+                <FileText className="w-4 h-4 text-[var(--cs-primary)]" /> Privacy & Zero-Data Collection
               </div>
               <button
                 onClick={() => setShowPrivacyModal(false)}
-                className="text-[#9A9A95] hover:text-[#F2F0EA] cursor-pointer"
+                className="text-[var(--cs-text-muted)] hover:text-[var(--cs-text-primary)] cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="text-xs text-[#9A9A95] space-y-3 leading-relaxed font-sans">
+            <div className="text-xs text-[var(--cs-text-muted)] space-y-3 leading-relaxed">
               <p>
-                <strong>Zero Personal Data Stored:</strong> The interactive tools (URL Scanner, Message Inspector, Phishing Simulator & Security Score Checker) run 100% locally inside your client web browser.
+                <strong className="text-[var(--cs-text-primary)]">Zero Personal Data Stored:</strong> The interactive tools (URL Scanner, Message Inspector, Phishing Simulator & Security Score Checker) run 100% locally inside your client web browser.
               </p>
               <p>
                 No URLs, message texts, quiz responses, or scores are transmitted to any remote database. No advertising trackers are deployed.
@@ -217,9 +254,9 @@ export const Footer: React.FC = () => {
             <div className="mt-6 text-right">
               <button
                 onClick={() => setShowPrivacyModal(false)}
-                className="btn-tactile btn-accent px-4 py-2 text-xs font-mono font-bold cursor-pointer"
+                className="btn-tactile btn-primary px-4 py-2 text-xs font-mono font-semibold cursor-pointer"
               >
-                Close Policy
+                Close
               </button>
             </div>
           </div>

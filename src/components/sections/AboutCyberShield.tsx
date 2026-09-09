@@ -1,158 +1,149 @@
-import React from 'react';
-import { Eye, Cpu, Terminal, ArrowUpRight, Lock } from 'lucide-react';
+import React, { useRef, useEffect, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { playSound } from '../../utils/audio';
-import { OffWhiteSculpture3D } from '../3d/OffWhiteSculpture3D';
 
-export const AboutCyberShield: React.FC = () => {
+const CAPABILITIES = [
+  { label: 'Interactive Simulations', detail: 'Attack drill scenarios with real-time feedback' },
+  { label: 'Client-Side Analysis', detail: 'URL & message scanning with zero data collection' },
+  { label: '3D Threat Models', detail: 'Spatial visualization of attack mechanics' },
+  { label: 'Kill Chain Education', detail: 'Step-by-step attack lifecycle understanding' },
+  { label: 'Defense Readiness', detail: 'Personal security assessment & scoring' },
+];
+
+interface AboutCyberShieldProps {
+  onOpenFounder?: () => void;
+}
+
+export const AboutCyberShield: React.FC<AboutCyberShieldProps> = ({ onOpenFounder }) => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.15 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollTo = (id: string) => {
+    playSound('click');
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <section
       id="about"
-      className="editorial-light-section w-full py-24 sm:py-32 border-b border-black/10 select-none overflow-hidden"
+      ref={sectionRef}
+      className="relative w-full py-32 sm:py-40 overflow-hidden border-t border-[var(--cs-border)]"
+      style={{ background: 'var(--cs-surface-elevated)' }}
     >
-      <div className="max-w-[1487px] mx-auto px-4 sm:px-8">
-        
-        {/* Editorial Section Number & Tag */}
-        <div className="flex items-center justify-between pb-8 border-b border-black/10 mb-12">
-          <div className="flex items-center gap-3">
-            <span className="font-mono text-sm font-black text-[#FF5500]">03</span>
-            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#555550]">
-              // PHILOSOPHY & CAPABILITIES
-            </span>
-          </div>
-          <span className="text-xs font-mono text-[#555550] uppercase tracking-wider font-semibold">
-            SOVEREIGN DEFENSE PROTOCOL
-          </span>
-        </div>
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
 
-        {/* Editorial Headline + Physical 3D Obsidian Monolith Canvas */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-16">
-          <div className="lg:col-span-7 space-y-6">
-            <h2 className="headline-editorial headline-section text-[#0C0C0C]">
-              SECURITY SHOULD BE UNDERSTANDABLE.
+          {/* Left — Editorial typography */}
+          <div
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+              transition: 'all 1s cubic-bezier(0.16,1,0.3,1)',
+            }}
+          >
+            <span className="chapter-num">05 — ABOUT</span>
+
+            <h2 className="headline-editorial headline-section mt-4 mb-8">
+              CYBERSECURITY<br />
+              <span className="serif-emphasis text-[var(--cs-text-secondary)]">MADE</span><br />
+              TANGIBLE.
             </h2>
-            <p className="text-xl sm:text-2xl font-sans font-medium text-[#40403C] leading-snug tracking-tight">
-              Most cybersecurity platforms hide behind cryptic jargon, generic dashboards, and fear tactics. CyberShield demystifies cyber threats through physical 3D simulations, real client-side analysis, and actionable defensive protocols.
-            </p>
-          </div>
 
-          {/* Physical 3D Sculpture on Off-White Ground with Soft Contact Shadows */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            <div className="w-full max-w-[420px] relative">
-              <OffWhiteSculpture3D height={320} />
-              <div className="text-center mt-2">
-                <span className="text-[10px] font-mono text-[#666660] uppercase tracking-wider">
-                  PHYSICAL CRYPTOGRAPHIC MONOLITH &bull; REAL-TIME CONTACT SHADOW
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 4 Editorial Core Pillars */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 pt-6">
-          
-          {/* Pillar 01 */}
-          <div
-            onClick={() => playSound('pop')}
-            className="p-8 rounded-2xl bg-[#E8E6DF] border border-black/10 hover:border-black/30 transition-all cursor-pointer group flex flex-col justify-between min-h-[280px]"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-black text-[#0C0C0C]">01</span>
-                <div className="w-8 h-8 rounded-full bg-[#0C0C0C] text-[#F2F0EA] flex items-center justify-center group-hover:bg-[#FF5500] transition-colors">
-                  <Eye className="w-4 h-4" />
-                </div>
-              </div>
-              <h3 className="font-display font-extrabold text-xl text-[#0C0C0C] mb-2 group-hover:text-[#FF5500] transition-colors">
-                Anatomy of an Attack
-              </h3>
-              <p className="text-sm text-[#555550] font-sans leading-relaxed">
-                Step inside the 6-stage Kill Chain to see exactly how attackers weaponize deceptive payloads and harvest credentials.
+            <div className="space-y-5 max-w-lg">
+              <p className="text-base text-[var(--cs-text-secondary)] leading-relaxed">
+                CyberShield is an educational platform that makes cybersecurity concepts 
+                understandable through interactive simulations, client-side analysis tools, 
+                and hands-on learning experiences.
+              </p>
+              <p className="text-sm text-[var(--cs-text-muted)] leading-relaxed">
+                No jargon walls. No fear tactics. Just clear, practical knowledge about how 
+                digital threats work and how to defend against them. Built as an academic project 
+                to demonstrate that security education can be engaging without being intimidating.
+              </p>
+              <p className="text-xs font-mono text-[var(--cs-text-dim)] leading-relaxed">
+                Every tool runs locally in your browser — no data is collected, stored, or transmitted.
               </p>
             </div>
-            <div className="pt-4 border-t border-black/10 flex items-center justify-between text-xs font-mono text-[#0C0C0C] font-semibold">
-              <span>VISUAL DRILLS</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+
+            {/* CTA */}
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <button
+                onClick={() => scrollTo('threat-landscape')}
+                className="text-xs font-mono font-semibold tracking-widest uppercase text-[var(--cs-text-primary)] hover:text-[var(--cs-primary-text)] transition-colors cursor-pointer flex items-center gap-2"
+              >
+                <span>Explore Threats</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+              <button
+                onClick={() => scrollTo('analyzer')}
+                className="text-xs font-mono tracking-widest uppercase text-[var(--cs-text-dim)] hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer"
+              >
+                Try Scanner
+              </button>
+              {onOpenFounder && (
+                <button
+                  onClick={() => {
+                    playSound('click');
+                    onOpenFounder();
+                  }}
+                  className="text-xs font-mono font-bold tracking-widest uppercase text-sec-blue hover:text-[var(--cs-text-primary)] transition-colors cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>Meet The Founder</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Pillar 02 */}
+          {/* Right — Capabilities list */}
           <div
-            onClick={() => playSound('pop')}
-            className="p-8 rounded-2xl bg-[#E8E6DF] border border-black/10 hover:border-black/30 transition-all cursor-pointer group flex flex-col justify-between min-h-[280px]"
+            className="space-y-0"
+            style={{
+              opacity: isVisible ? 1 : 0,
+              transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+              transition: 'all 1s 0.2s cubic-bezier(0.16,1,0.3,1)',
+            }}
           >
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-black text-[#0C0C0C]">02</span>
-                <div className="w-8 h-8 rounded-full bg-[#0C0C0C] text-[#F2F0EA] flex items-center justify-center group-hover:bg-[#FF5500] transition-colors">
-                  <Terminal className="w-4 h-4" />
+            {CAPABILITIES.map((cap, index) => (
+              <div
+                key={cap.label}
+                className="group py-6 border-b border-[var(--cs-border)] first:border-t"
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateX(0)' : 'translateX(20px)',
+                  transition: `all 0.6s ${0.3 + index * 0.08}s cubic-bezier(0.16,1,0.3,1)`,
+                }}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-display font-bold text-lg text-[var(--cs-text-primary)] tracking-tight group-hover:text-[var(--cs-text-primary)] transition-colors">
+                      {cap.label}
+                    </h3>
+                    <p className="text-sm text-[var(--cs-text-muted)] mt-1">
+                      {cap.detail}
+                    </p>
+                  </div>
+                  <span className="font-mono text-[10px] text-[var(--cs-text-dim)] font-semibold mt-1 shrink-0">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                 </div>
               </div>
-              <h3 className="font-display font-extrabold text-xl text-[#0C0C0C] mb-2 group-hover:text-[#FF5500] transition-colors">
-                Client-Side Engine
-              </h3>
-              <p className="text-sm text-[#555550] font-sans leading-relaxed">
-                Zero data sent to remote servers. Inspect URLs, detect obfuscated domains, and evaluate risk scores 100% in your browser.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-black/10 flex items-center justify-between text-xs font-mono text-[#0C0C0C] font-semibold">
-              <span>ZERO-LOGGING</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
-          </div>
-
-          {/* Pillar 03 */}
-          <div
-            onClick={() => playSound('pop')}
-            className="p-8 rounded-2xl bg-[#E8E6DF] border border-black/10 hover:border-black/30 transition-all cursor-pointer group flex flex-col justify-between min-h-[280px]"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-black text-[#0C0C0C]">03</span>
-                <div className="w-8 h-8 rounded-full bg-[#0C0C0C] text-[#F2F0EA] flex items-center justify-center group-hover:bg-[#FF5500] transition-colors">
-                  <Cpu className="w-4 h-4" />
-                </div>
-              </div>
-              <h3 className="font-display font-extrabold text-xl text-[#0C0C0C] mb-2 group-hover:text-[#FF5500] transition-colors">
-                Interactive 3D Matrix
-              </h3>
-              <p className="text-sm text-[#555550] font-sans leading-relaxed">
-                Experience real-time interactive threat mechanics with tactile controls, orbital radars, and dynamic attack physics.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-black/10 flex items-center justify-between text-xs font-mono text-[#0C0C0C] font-semibold">
-              <span>3D EXPLORATION</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
-          </div>
-
-          {/* Pillar 04 */}
-          <div
-            onClick={() => playSound('pop')}
-            className="p-8 rounded-2xl bg-[#E8E6DF] border border-black/10 hover:border-black/30 transition-all cursor-pointer group flex flex-col justify-between min-h-[280px]"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <span className="font-mono text-xs font-black text-[#0C0C0C]">04</span>
-                <div className="w-8 h-8 rounded-full bg-[#0C0C0C] text-[#F2F0EA] flex items-center justify-center group-hover:bg-[#FF5500] transition-colors">
-                  <Lock className="w-4 h-4" />
-                </div>
-              </div>
-              <h3 className="font-display font-extrabold text-xl text-[#0C0C0C] mb-2 group-hover:text-[#FF5500] transition-colors">
-                Defense & Prevention
-              </h3>
-              <p className="text-sm text-[#555550] font-sans leading-relaxed">
-                Actionable zero-trust checklists, password entropy standards, and verified mitigation strategies for individuals and teams.
-              </p>
-            </div>
-            <div className="pt-4 border-t border-black/10 flex items-center justify-between text-xs font-mono text-[#0C0C0C] font-semibold">
-              <span>MITRE STANDARDS</span>
-              <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </div>
+            ))}
           </div>
 
         </div>
-
       </div>
     </section>
   );

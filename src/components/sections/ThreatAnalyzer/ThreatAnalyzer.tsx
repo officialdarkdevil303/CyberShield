@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Globe, MessageSquareText, Shield, Sparkles, Activity, ArrowRight, Lock } from 'lucide-react';
+import { Globe, MessageSquareText, Shield, Activity, Lock } from 'lucide-react';
 import { playSound } from '../../../utils/audio';
-import { 
-  analyzeUrlSafely, analyzeMessageSafely, 
-  UrlScanResult, MessageScanResult, ScanHistoryItem 
+import {
+  analyzeUrlSafely, analyzeMessageSafely,
+  UrlScanResult, MessageScanResult, ScanHistoryItem
 } from '../../../utils/threatEngine';
 
 import { BeforeYouClickBanner } from './BeforeYouClickBanner';
@@ -122,37 +122,44 @@ export const ThreatAnalyzer: React.FC = () => {
   };
 
   return (
-    <section id="threat-analyzer" className="editorial-light-section relative py-24 sm:py-32 border-b border-black/10">
-      <div className="max-w-[1487px] mx-auto px-4 sm:px-8 space-y-12">
-        
-        {/* Editorial Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-black/10">
+    <section
+      id="threat-analyzer"
+      className="relative py-24 sm:py-32 border-b border-[var(--cs-border)]"
+      style={{ background: 'var(--cs-surface-elevated)' }}
+    >
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 space-y-12">
+
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b" style={{ borderColor: 'var(--cs-border)' }}>
           <div>
-            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#FF5500] font-bold mb-2">
+            <div className="flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest font-semibold mb-2" style={{ color: 'var(--cs-primary)' }}>
+              <Shield className="w-3.5 h-3.5" />
               <span>05 // IN-BROWSER INSPECTION ENGINE</span>
             </div>
-            <h2 className="headline-editorial headline-section text-[#0C0C0C]">
-              IS THIS LINK SAFE?
+            <h2 className="headline-editorial headline-section">
+              IS THIS LINK<br />
+              <span style={{ color: 'var(--cs-primary-text)' }}>SAFE?</span>
             </h2>
           </div>
-          <p className="text-sm sm:text-base font-sans text-[#555550] max-w-lg leading-relaxed">
-            Real-time client-side heuristic inspection engine. Paste any suspicious link, URL shortener, or phishing message to detect deceptive redirects and typosquatting without sending data to third parties.
+          <p className="text-sm sm:text-base max-w-lg leading-relaxed" style={{ color: 'var(--cs-text-secondary)' }}>
+            Real-time client-side heuristic inspection. Paste any suspicious link or message to detect deceptive redirects and typosquatting — without sending data to third parties.
           </p>
         </div>
 
-        {/* Tab Switcher: URL Inspector vs Message Inspector */}
+        {/* Tab Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <div className="inline-flex p-1 rounded-full bg-[#E8E6DF] border border-black/10 shadow-xs">
+          <div className="inline-flex p-1 rounded-lg border" style={{ background: 'var(--cs-surface)', borderColor: 'var(--cs-border)' }}>
             <button
               onClick={() => {
                 playSound('click');
                 setActiveTab('url');
               }}
-              className={`px-5 py-2 rounded-full font-display font-bold text-xs tracking-tight transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === 'url'
-                  ? 'bg-[#0C0C0C] text-white shadow-sm'
-                  : 'text-[#555550] hover:text-[#0C0C0C]'
-              }`}
+              className="px-5 py-2 rounded-lg font-display font-semibold text-xs tracking-tight transition-all cursor-pointer flex items-center gap-2"
+              style={{
+                background: activeTab === 'url' ? 'var(--cs-primary)' : 'transparent',
+                color: activeTab === 'url' ? '#FFFFFF' : 'var(--cs-text-muted)',
+                boxShadow: activeTab === 'url' ? 'var(--cs-shadow-glow)' : 'none',
+              }}
             >
               <Globe className="w-3.5 h-3.5" />
               <span>URL & Domain Scanner</span>
@@ -163,30 +170,29 @@ export const ThreatAnalyzer: React.FC = () => {
                 playSound('click');
                 setActiveTab('message');
               }}
-              className={`px-5 py-2 rounded-full font-display font-bold text-xs tracking-tight transition-all cursor-pointer flex items-center gap-2 ${
-                activeTab === 'message'
-                  ? 'bg-[#0C0C0C] text-white shadow-sm'
-                  : 'text-[#555550] hover:text-[#0C0C0C]'
-              }`}
+              className="px-5 py-2 rounded-lg font-display font-semibold text-xs tracking-tight transition-all cursor-pointer flex items-center gap-2"
+              style={{
+                background: activeTab === 'message' ? 'var(--cs-primary)' : 'transparent',
+                color: activeTab === 'message' ? '#FFFFFF' : 'var(--cs-text-muted)',
+                boxShadow: activeTab === 'message' ? 'var(--cs-shadow-glow)' : 'none',
+              }}
             >
               <MessageSquareText className="w-3.5 h-3.5" />
               <span>Message & SMS Triage</span>
             </button>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-[#555550]">
-            <span className="w-2 h-2 rounded-full bg-[#22C55E]" />
+          <div className="flex items-center gap-2 text-xs font-mono" style={{ color: 'var(--cs-text-muted)' }}>
+            <span className="w-2 h-2 rounded-full" style={{ background: 'var(--cs-success)' }} />
             <span>ZERO-DATA RETAINED &bull; 100% CLIENT SIDE</span>
           </div>
         </div>
 
-        {/* Scanning Workflow Canvas Area */}
+        {/* Scanner Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Main Inspection Viewport (8 Cols) */}
+
+          {/* Main viewport */}
           <div className="lg:col-span-8 space-y-6">
-            
-            {/* Interactive 3D Analytical Scanner Core (WOW Moment 04) */}
             <ScannerCore3D
               isScanning={activeTab === 'url' ? isScanningUrl : isScanningMessage}
               verdict={activeTab === 'url' ? urlResult?.verdict : messageResult?.verdict}
@@ -195,14 +201,12 @@ export const ThreatAnalyzer: React.FC = () => {
 
             {activeTab === 'url' ? (
               <>
-                {/* 1. URL Input Form */}
                 <UrlScanner
                   onScan={handleStartUrlScan}
                   isLoading={isScanningUrl}
                   initialValue={urlInput}
                 />
 
-                {/* 2. Scanning Progress Simulation */}
                 {isScanningUrl && (
                   <ScanningAnimation
                     targetPreview={urlScanTarget}
@@ -211,7 +215,6 @@ export const ThreatAnalyzer: React.FC = () => {
                   />
                 )}
 
-                {/* 3. Deep Analysis Results */}
                 {urlResult && !isScanningUrl && (
                   <UrlResultView
                     result={urlResult}
@@ -224,14 +227,12 @@ export const ThreatAnalyzer: React.FC = () => {
               </>
             ) : (
               <>
-                {/* 1. Message Input Form */}
                 <MessageScanner
                   onAnalyze={handleStartMessageScan}
                   isLoading={isScanningMessage}
                   initialValue={messageInput}
                 />
 
-                {/* 2. Message Scanning Progress */}
                 {isScanningMessage && (
                   <ScanningAnimation
                     targetPreview={messageScanTarget.slice(0, 40) + '...'}
@@ -240,7 +241,6 @@ export const ThreatAnalyzer: React.FC = () => {
                   />
                 )}
 
-                {/* 3. Deep Message Results */}
                 {messageResult && !isScanningMessage && (
                   <MessageResultView
                     result={messageResult}
@@ -257,13 +257,11 @@ export const ThreatAnalyzer: React.FC = () => {
               </>
             )}
 
-            {/* Educational Trust & Zero-Log Notice */}
             <TrustLayer />
           </div>
 
-          {/* Sidebar Telemetry & History (4 Cols) */}
+          {/* Sidebar */}
           <div className="lg:col-span-4 space-y-6">
-            {/* Recent Analysis History */}
             <RecentAnalysisHistory
               history={history}
               onClearHistory={handleClearHistory}
@@ -279,10 +277,8 @@ export const ThreatAnalyzer: React.FC = () => {
               }}
             />
 
-            {/* Client Privacy Notice */}
             <PrivacyNoticeCard />
 
-            {/* Quick Defensive Checklist */}
             <BeforeYouClickBanner onCheckFirstClick={() => {
               playSound('click');
               setActiveTab('url');

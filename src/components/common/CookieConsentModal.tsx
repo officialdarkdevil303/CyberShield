@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Shield, ShieldCheck, Lock, EyeOff, Sliders, X } from 'lucide-react';
+import { ShieldCheck, EyeOff } from 'lucide-react';
 
 const STORAGE_KEY = 'cybershield_cookie_consent_v1';
 
@@ -7,7 +7,6 @@ export const CookieConsentModal: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [showPreferences, setShowPreferences] = useState(false);
   const [analyticsAllowed, setAnalyticsAllowed] = useState(true);
-  const [sfxAllowed, setSfxAllowed] = useState(true);
 
   useEffect(() => {
     try {
@@ -29,7 +28,6 @@ export const CookieConsentModal: React.FC = () => {
           essential: true,
           drills: true,
           analytics: analyticsAllowed,
-          sfx: sfxAllowed,
           timestamp: Date.now(),
         })
       );
@@ -45,7 +43,6 @@ export const CookieConsentModal: React.FC = () => {
           essential: true,
           drills: analyticsAllowed,
           analytics: analyticsAllowed,
-          sfx: sfxAllowed,
           timestamp: Date.now(),
         })
       );
@@ -56,42 +53,51 @@ export const CookieConsentModal: React.FC = () => {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 z-50 max-w-[420px] w-[calc(100vw-3rem)] animate-revealUp select-none">
-      <div className="bg-[#141414] border border-[#2E2E2C] rounded-2xl p-6 shadow-2xl text-[#F2F0EA]">
-        
-        {/* Main Banner Body */}
+    <div className="fixed bottom-6 left-6 z-50 max-w-[420px] w-[calc(100vw-3rem)] animate-fadeInUp select-none">
+      <div
+        className="rounded-xl p-6 border"
+        style={{
+          background: 'var(--cs-surface-modal)',
+          borderColor: 'var(--cs-border)',
+          boxShadow: 'var(--cs-shadow-xl)',
+          color: 'var(--cs-text-primary)',
+        }}
+      >
         <div className="space-y-3">
-          <p className="text-xs sm:text-[13px] font-sans text-[#D4D2CB] leading-relaxed">
-            We use essential cookies to make our site work. With your consent, we may also use non-essential session storage to improve user experience and record cyber attack simulator drills. By clicking &apos;Accept&apos;, you agree to our website&apos;s cookie use. You can change your cookie settings at any time by clicking &ldquo;Preferences&rdquo;.
+          <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'var(--cs-text-secondary)' }}>
+            We use essential cookies to make our site work. With your consent, we may also use non-essential session storage to improve user experience and record simulator drill results. Click &apos;Accept&apos; to agree, or &ldquo;Preferences&rdquo; to customize.
           </p>
 
-          {/* Preferences Accordion */}
           {showPreferences && (
-            <div className="pt-3 space-y-2 border-t border-[#262624] text-xs font-mono text-[#9A9A95] animate-fadeIn">
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#181816] border border-[#262624]">
+            <div className="pt-3 space-y-2 text-xs font-mono animate-fadeIn" style={{ borderTop: '1px solid var(--cs-border)' }}>
+              <div
+                className="flex items-center justify-between p-2.5 rounded-lg border"
+                style={{ background: 'var(--cs-surface)', borderColor: 'var(--cs-border)' }}
+              >
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#22C55E]" />
-                  <span className="text-[#F2F0EA] text-[11px] font-semibold">Essential Security Telemetry</span>
+                  <ShieldCheck className="w-3.5 h-3.5" style={{ color: 'var(--cs-success)' }} />
+                  <span className="text-[11px] font-semibold" style={{ color: 'var(--cs-text-primary)' }}>Essential Storage</span>
                 </div>
-                <span className="text-[9px] text-[#22C55E] uppercase font-bold">Required</span>
+                <span className="text-[9px] uppercase font-semibold" style={{ color: 'var(--cs-success)' }}>Required</span>
               </div>
 
-              <div className="flex items-center justify-between p-2.5 rounded-lg bg-[#181816] border border-[#262624]">
+              <div
+                className="flex items-center justify-between p-2.5 rounded-lg border"
+                style={{ background: 'var(--cs-surface)', borderColor: 'var(--cs-border)' }}
+              >
                 <div className="flex items-center gap-2">
-                  <EyeOff className="w-3.5 h-3.5 text-[#FF5500]" />
-                  <span className="text-[#F2F0EA] text-[11px] font-semibold">Drill Scores & Audit History</span>
+                  <EyeOff className="w-3.5 h-3.5" style={{ color: 'var(--cs-primary)' }} />
+                  <span className="text-[11px] font-semibold" style={{ color: 'var(--cs-text-primary)' }}>Drill Scores & History</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setAnalyticsAllowed(!analyticsAllowed)}
-                  className={`w-8 h-4.5 rounded-full transition-colors relative cursor-pointer ${
-                    analyticsAllowed ? 'bg-[#FF5500]' : 'bg-[#2E2E2C]'
-                  }`}
+                  className="w-8 h-[18px] rounded-full transition-colors relative cursor-pointer"
+                  style={{ background: analyticsAllowed ? 'var(--cs-primary)' : 'var(--cs-border)' }}
                 >
                   <span
-                    className={`absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-white transition-transform ${
-                      analyticsAllowed ? 'translate-x-3.5' : 'translate-x-0'
-                    }`}
+                    className="absolute top-0.5 left-0.5 w-3.5 h-3.5 rounded-full bg-white transition-transform"
+                    style={{ transform: analyticsAllowed ? 'translateX(14px)' : 'translateX(0)' }}
                   />
                 </button>
               </div>
@@ -99,7 +105,6 @@ export const CookieConsentModal: React.FC = () => {
           )}
         </div>
 
-        {/* Action Buttons */}
         <div className="mt-5 flex items-center gap-3">
           <button
             type="button"
@@ -110,7 +115,12 @@ export const CookieConsentModal: React.FC = () => {
                 setShowPreferences(true);
               }
             }}
-            className="flex-1 py-2.5 px-4 rounded-xl border border-[#3E3E3A] hover:border-[#555550] bg-transparent text-[#F2F0EA] text-xs font-sans font-semibold transition-all cursor-pointer text-center"
+            className="flex-1 py-2.5 px-4 rounded-lg border text-xs font-semibold transition-all cursor-pointer text-center"
+            style={{
+              borderColor: 'var(--cs-border-hover)',
+              color: 'var(--cs-text-primary)',
+              background: 'transparent',
+            }}
           >
             {showPreferences ? 'Save Choices' : 'Preferences'}
           </button>
@@ -118,12 +128,15 @@ export const CookieConsentModal: React.FC = () => {
           <button
             type="button"
             onClick={handleAccept}
-            className="flex-1 py-2.5 px-4 rounded-xl bg-[#0055FF] hover:bg-[#0044DD] text-white text-xs font-sans font-bold transition-all active:scale-95 shadow-md cursor-pointer text-center"
+            className="flex-1 py-2.5 px-4 rounded-lg text-xs font-semibold transition-all active:scale-95 cursor-pointer text-center"
+            style={{
+              background: 'var(--cs-text-primary)',
+              color: 'var(--cs-bg)',
+            }}
           >
             Accept
           </button>
         </div>
-
       </div>
     </div>
   );
